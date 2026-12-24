@@ -213,8 +213,7 @@
 3ulada0
 8s0
 7o0
-2c2
-3esso1
+2cesso1
 7s1
 3issa0
 7s0
@@ -257,8 +256,7 @@
 6r1
 7am0
 6u0
-2e2
-3ce0=abecê
+2ece0=abecê
 5dario1=abecedário
 3gao0=abegão
 3ira0
@@ -506,8 +504,7 @@
 7ura0
 6r1
 3u1
-2r2
-3a2
+2ra2
 4amica0=abraâmica
 9s0=abraâmicas
 5o2=abraão
@@ -612,7 +609,8 @@
 5m1
 6os0=abríamos
 4co1=abricó
-4dor1
+4do0
+6r1
 7es1
 4ga2
 6da1
@@ -764,8 +762,7 @@
 7s2
 6o2
 7s2
-2u2
-3da1
+2uda1
 3l1
 4ia0
 3na1=abunã
@@ -1714,8 +1711,7 @@
 8s1
 6ndo0
 6r0
-4ta2
-6do0
+4tado0
 6gem1
 6r0
 5uma2
@@ -1922,14 +1918,12 @@
 7o2=acústico
 8s1=acústicos
 3tilante0
-1da2
-3ga2
+1daga2
 5s1
 4io1
 6s0=adágios
 3il1
-3m2
-4a1
+3ma1
 5ntina1
 5s0
 6tor1
@@ -1986,8 +1980,6 @@
 3je0
 3l1
 4a1
-5ide2
-4e2
 4ita1
 3m1
 4a0
@@ -2040,6 +2032,7 @@
 8s2
 7o2
 8s2
+6m1
 6ndo1
 6r2
 7a0=adequará
@@ -2050,6 +2043,8 @@
 9m0
 6va1
 8m0
+5e1
+6m1
 5ou1
 3re2
 5cista0
@@ -3082,8 +3077,7 @@
 3ente1
 4sco1
 7s1
-3ica2=áfrica
-6na2
+3icana2
 8s2
 7der0=africânder
 7er1=africâner
@@ -3373,7 +3367,6 @@
 2na0
 3e0
 4lo1
-4s2
 3o0
 4s0
 5ia1
@@ -3676,7 +3669,8 @@
 6ou0
 4o2
 5s2
-3enta2
+3em1
+4nta2
 7do1
 7m2
 8os1
@@ -3722,7 +3716,6 @@
 5inha0
 5oes0=agulhões
 3stina1
-1hn1
 1ia1
 3i1
 3la0
@@ -3945,7 +3938,10 @@
 8s1
 6s2
 5u1
-3manda0
+3i1
+4s1
+3m1
+4anda0
 5r0
 6es0
 4bique1
@@ -3955,10 +3951,10 @@
 6e0
 4eda2
 7s1
-4o1=álamo
-5s1=álamos
+4os1=álamos
 3na2
-4droal1
+4do0
+5roal1
 4ina1
 4o1
 5s0
@@ -4049,8 +4045,7 @@
 7a1
 8s0
 7es1
-5o1
-6s0
+5os0
 4rda0
 4troz1
 8es1
@@ -4078,8 +4073,7 @@
 4na1
 6s1
 5ismo1
-5o2
-6s1
+5os1
 4s0
 4ta0
 3o1
@@ -4152,8 +4146,7 @@
 5do1=alçando
 5o0
 6s0
-5tara2=alcântara
-9s0=alcântaras
+5taras0=alcântaras
 6il0
 4pao1=alçapão
 6rra1
@@ -4304,7 +4297,8 @@
 4ue1
 6i0
 6m1
-3ia0
+3i0
+4a0
 5s0
 4ja0
 6da1
@@ -4379,7 +4373,8 @@
 6m1
 5o1
 6u2
-3se1
+3s1
+4e1
 3ta1
 5s1
 4ria1
@@ -4387,8 +4382,7 @@
 8r0
 4ino0
 7s1
-3xia2
-5timia1
+3xitimia1
 2fa2
 4betica2=alfabética
 9o1=alfabético
@@ -4432,7 +4426,9 @@
 7ou0
 3o0
 4nsina0
-4rje1
+4rge0
+7s0
+5je1
 7s1
 5reca0
 9s1
@@ -4513,6 +4509,7 @@
 4mbra1
 3eada0
 6o1
+5mento1
 5r0
 4ia2
 6s2
@@ -4526,8 +4523,7 @@
 4s1
 3ures1
 2i2
-3a1
-4da2
+3ada2
 6s2
 5o2
 6s2
@@ -4550,8 +4546,7 @@
 6m0
 3bi1=álibi
 5s1=álibis
-3cante1
-5te1
+3cate1
 7s1
 4erca0=alicerça
 8da1=alicerçada
@@ -4561,8 +4556,7 @@
 7e1
 8s2
 7ou0=alicerçou
-4ia2
-6cao0=aliciação
+4iacao0=aliciação
 6da0
 8s0
 7o0
@@ -4748,8 +4742,7 @@
 4s2
 3ecegas0=almécegas
 4dina1
-4ida2
-7s0
+4idas0
 6inha0
 5ra0
 7o0=almeirão
@@ -4869,7 +4862,6 @@
 5ue1
 7i0
 7m0
-4so2
 3patia0
 7ca0=alopática
 4ecia1
@@ -4883,7 +4875,8 @@
 6te0
 3r1
 3ssauro0
-3urada0
+3u1
+4rada0
 7o0
 6r0
 2paca1
@@ -5086,7 +5079,8 @@
 6m1
 6r2
 7es1
-3ir0
+3imento0
+4r0
 3m1
 4a0
 5r0
@@ -5121,7 +5115,6 @@
 4o1=alvão
 4r1
 5a2=alvará
-6do1
 6s1=alvarás
 5elhos0
 6nga1
@@ -5253,8 +5246,7 @@
 4o1
 5s2
 3na1
-4da2
-5e0
+4de0
 5o2
 4e1
 4ha2=amanhã
@@ -5550,8 +5542,7 @@
 5ial0
 6nha0
 5oeira0
-3lia2=amélia
-6s0=amélias
+3lias0=amélias
 5o1=amélio
 3m2=amém
 4o0
@@ -5602,8 +5593,7 @@
 9s1=ameríndias
 8o1=ameríndio
 9s1=ameríndios
-3s1
-4trada0
+3strada0
 9s0
 8o1
 9s1
@@ -5664,8 +5654,7 @@
 5se0
 3m1
 4ais0
-3na1
-5cao0=aminação
+3nacao0=aminação
 5s1
 4e1
 4o1
@@ -6264,16 +6253,14 @@
 8am1
 7va0
 6ou1
-3el2
-5ica2=angélica
+3elica2=angélica
 8is1
 8l1
 8s1=angélicas
 7o1=angélico
 8s1=angélicos
 6m1
-6na2
-7o1
+6no1
 6ta1
 5us1=ângelus
 4ologia0
@@ -6297,8 +6284,7 @@
 8o1=anglófono
 9s1=anglófonos
 5s1
-3ola2
-6na2
+3olana2
 8s1
 7o2
 8s2
@@ -6325,8 +6311,7 @@
 7a0
 8s0
 7o0
-4s2
-5tia2=angústia
+4stia2=angústia
 8da1
 9o1
 8r1
@@ -6444,8 +6429,7 @@
 7r1
 7s0
 6ou0
-3ta2
-5s0
+3tas0
 2ja1
 4s0
 3i1
@@ -6682,6 +6666,8 @@
 6s2
 5enica0=antigênica
 9o0=antigênico
+8o0=antigénio
+9s0=antigénios
 7o1=antígeno
 8s1=antígenos
 5o2
@@ -6706,12 +6692,15 @@
 5oda0=antípoda
 8s1=antípodas
 5roton0=antipróton
-4quada1
+4qua1
+7da1
 9s1
 8o1
 9s1
 7ria0=antiquária
 9o1=antiquário
+6e1
+7s1
 4rroubo0
 4ssoro0
 4tabaco0
@@ -6737,7 +6726,6 @@
 8s1=antônimos
 6na1
 7o1
-6o2=antônio
 4s0
 3racite0
 8o0
@@ -7881,6 +7869,7 @@
 3e0
 3idao2=aptidão
 5oes1=aptidões
+4tude0
 3o2
 4s2
 2ui1=apuí
@@ -8317,8 +8306,7 @@
 7ria0
 6e0
 7a0=argêntea
-6ina2
-9s2
+6inas2
 8e0
 8o2
 9s2
@@ -8333,8 +8321,7 @@
 4nina1
 4ssolo0
 9s0
-3o1
-4la1
+3ola1
 6s2
 5inha1
 9s0
@@ -8371,12 +8358,10 @@
 3yll1
 2ia2
 4dne2
-4na2
-6s1
+4nas1
 5ismo1
 5o2
 6s1
-4s2
 3be0=aribé
 3ca1
 3da1=árida
@@ -8468,11 +8453,9 @@
 5ro1
 7s1
 4m1
-4nia2=armênia
-7s0=armênias
+4nias0=armênias
 6o2=armênio
 7s2=armênios
-4s1
 3ilar1
 4nha1
 7s0
@@ -9095,6 +9078,7 @@
 6o1=arsênio
 2te2
 4facto1
+9s1
 6to2
 8s2
 4ira1
@@ -9286,8 +9270,7 @@
 2gardiana1
 9o1
 2i1
-3a2=ásia
-4na1
+3ana1
 4tica2=asiática
 8s2=asiáticas
 7o2=asiático
@@ -10120,6 +10103,7 @@
 4s2
 3ve1
 2i1
+3a1
 3baiense0
 3ca1=atiça
 5da1=atiçada
@@ -10262,8 +10246,7 @@
 4o2
 5s2
 5u1
-2lanta2
-6e1
+2lante1
 7s1
 6ica2=atlântica
 9s1=atlânticas
@@ -10722,8 +10705,7 @@
 4ra1
 5io1=augúrio
 7s1=augúrios
-4sta2
-7s0
+4stas0
 6ina0
 8ho1
 8o0
@@ -10772,8 +10754,7 @@
 3e0
 4a2=áurea
 5s0=áureas
-4lia1=aurélia
-7no1
+4liano1
 4o1=áureo
 5la1=auréola
 7da0
@@ -10835,9 +10816,7 @@
 7s1
 4rais1
 6l2
-7ia2=austrália
-5ia2=áustria
-7ca2=austríaca
+5iaca2=austríaca
 9s1=austríacas
 8o2=austríaco
 9s1=austríacos
@@ -11001,8 +10980,7 @@
 7u1
 4na0
 6s0
-1va2
-3calha0
+1vacalha0
 8da0
 9o0
 8r1
@@ -11168,9 +11146,11 @@
 3rbacao0=averbação
 7oes0=averbações
 5ou0
-4iguada1
+4igua1
+8da1
 9o1
 8r2
+7e0
 7ou1
 4melhar0
 4no0
@@ -11223,8 +11203,7 @@
 3e0
 4iros0
 3fauna1
-3la2=ávila
-5s0=ávilas
+3las0=ávilas
 4tada0
 7o0
 6ndo0
@@ -11469,7 +11448,6 @@
 4zinho1
 3ra1
 5ra1
-4e1
 4ita0
 4ra1
 0baal1
@@ -11577,8 +11555,7 @@
 6s1
 3lofeno0
 3o1=baço
-4n2
-5s1
+4ns1
 4pa0
 4s1=baços
 3teremia0
@@ -11939,8 +11916,7 @@
 3ha0
 5m0
 4o0
-3i2
-4do0
+3ido0
 4nes1=balinês
 7a1
 8s0
@@ -11964,6 +11940,7 @@
 6m1
 6r1
 6s1
+3let2
 3near1
 7es1
 7ia1=balneária
@@ -11976,6 +11953,7 @@
 4ica0=baloiça
 7r1=baloiçar
 6o1=baloiço
+7s1=baloiços
 4nismo1
 7ta0
 4o1
@@ -11995,7 +11973,6 @@
 7s0=bálticas
 6o1=báltico
 7s1=bálticos
-5more2
 3uarte1
 8s1
 4rdio0=balúrdio
@@ -12275,7 +12252,6 @@
 7s0
 6iana0
 6o1
-7s2
 5lha1
 7o1
 5nte1
@@ -12338,7 +12314,6 @@
 5s1
 4elense0
 6o0
-7na2
 7s2
 4o2
 5s2
@@ -12360,8 +12335,7 @@
 8r1
 8s1
 5s0
-3i1
-4atrica1=bariátrica
+3iatrica1=bariátrica
 4centro0
 4ga0
 5ui1
@@ -12497,7 +12471,6 @@
 7s0
 6elas1
 6inho0
-6o2
 5te1
 7s1
 5u1
@@ -12699,8 +12672,7 @@
 6sta2
 9s1
 5mos1
-4s2
-5se1
+4sse1
 7m1
 5te1
 4u2
@@ -12727,8 +12699,7 @@
 7l1
 6o2
 7s1
-5ta2
-7o1=batistão
+5tao1=batistão
 7s1
 6erio1=batistério
 6inha0
@@ -13131,7 +13102,6 @@
 7o0
 8r1
 9a1
-4ica2
 3ga1
 5la2
 7da0
@@ -13233,7 +13203,9 @@
 6s0
 4mbau1
 8s0
-4njela1
+4ngela1
+9s1
+5jela1
 9s1
 3lengas1
 4inda1
@@ -13244,8 +13216,7 @@
 8s1
 3ma1
 5s1
-4uda2
-7o1=bermudão
+4udao1=bermudão
 7s2
 6inha0
 6oes0=bermudões
@@ -13254,8 +13225,7 @@
 8o0=bernardão
 8s0
 7ina1
-7o2
-8s0
+7os0
 5s0
 4e1
 5s0
@@ -13284,8 +13254,7 @@
 4o1
 5s1
 5u1
-3ta2
-4oldo1
+3toldo1
 3u1
 4s0
 2santes1
@@ -13355,8 +13324,6 @@
 3oar0
 1ia2
 3na0
-4ca2
-5o1
 4uais0
 6l1
 3r0
@@ -13557,7 +13524,6 @@
 2mba1
 5da0
 5s0
-4o1
 3ensal1
 4strais1
 8l1
@@ -13805,6 +13771,7 @@
 7s1
 2t2
 3a1
+4ites1
 4r1
 3e1
 4lo0
@@ -14068,8 +14035,7 @@
 4que0
 7na1
 3um0
-2e1
-3ing2
+2eing2
 6s1
 4ra1
 5o0
@@ -14382,6 +14348,9 @@
 8s1
 4o1
 2o2
+3leana1
+8s1
+7o1
 3m2
 3ns0
 2que1
@@ -14430,7 +14399,6 @@
 5s2
 5va0
 4e1
-5aux2
 5i0
 6ra0
 6s1=bordéis
@@ -14461,7 +14429,6 @@
 3i1
 4cada0
 5o1=bórico
-4s2
 3la1
 5s1
 3na0
@@ -14521,8 +14488,7 @@
 4o1
 5es1=borrões
 5u1
-2s1
-3a1
+2sa1
 4o1=bosão
 3ca0
 3i1
@@ -14632,7 +14598,6 @@
 4s2
 3ista1
 2zo1=bozó
-1ps1
 1raba1
 5nte0
 5s0
@@ -14702,8 +14667,7 @@
 5e1
 6is1
 6s1
-5i1
-6a0
+5ia0
 6ndo1
 6r1
 6s1
@@ -14835,7 +14799,6 @@
 5o0=bridão
 4e1
 5s1
-4ge2
 3e1
 3ga2
 5da2
@@ -15111,6 +15074,8 @@
 5s2
 5u1
 3wniano0
+4ser2
+7s1
 3xa1
 5da0
 5nte1
@@ -15140,7 +15105,6 @@
 4e1
 5te1
 4i1
-4o2
 3sca2
 6s1
 5o1
@@ -15251,6 +15215,7 @@
 5s1
 4ina0
 6o0
+3s2
 2i1
 3a0
 3u0
@@ -15296,6 +15261,7 @@
 4ndo0
 4r1
 3ldozer1
+9s1
 4ying2
 3o0
 2m2
@@ -15348,7 +15314,6 @@
 5s0
 5u0
 4o1
-5s2
 4ues2=burguês
 7a2
 8s1
@@ -15565,7 +15530,8 @@
 9s1
 6nha2
 9s1
-5oes0=cabeções
+5o1=cabeço
+6es0=cabeções
 6rra0=cabeçorra
 6s1=cabeços
 6te1=cabeçote
@@ -15626,8 +15592,7 @@
 4xi0
 3lagem1
 7ns0
-4e2
-5s1
+4es1
 3o2
 4chao0=cabochão
 5la1
@@ -15928,6 +15893,8 @@
 4s2=cafés
 4ta0=cafetã
 6o1=cafetão
+6ria1
+9s0
 5eira2
 9s1
 6ria2
@@ -16074,7 +16041,6 @@
 4ia2
 6m1
 4mos1
-4o2
 4ucu0=cairuçu
 3s2
 4se2=caísse
@@ -16260,6 +16226,7 @@
 7u1
 3da2
 5ica0
+5ra1
 5s2
 4eia0
 6ra2
@@ -16318,8 +16285,7 @@
 4orda1
 8s1
 5u1
-3i1
-4bra1
+3ibra1
 7cao1=calibração
 7da1
 9s1
@@ -16576,8 +16542,8 @@
 5ino0
 6sta0
 5lengo1
-3ila2
-5iana0
+3iao2=camião
+4liana0
 8os0
 4nha2
 7da2
@@ -16611,7 +16577,8 @@
 7es2=caminhões
 7s2
 7u2
-4onagem1
+4oes2=camiões
+5nagem1
 6eta1
 9s1
 8e1
@@ -16712,8 +16679,7 @@
 5upim0
 2na2
 4bis1=canábis
-4da2
-6s0
+4das0
 5ense2
 9s2
 5iana1
@@ -16815,6 +16781,8 @@
 5al1
 5eiro1
 9s1
+5ia1
+7s1
 5la1
 7bro1
 7ria2=candelária
@@ -16955,8 +16923,7 @@
 5sta1=canoísta
 8s1=canoístas
 4la1
-4n1=cânon
-5e1=cânone
+4ne1=cânone
 6s1=cânones
 5ica1=canônica
 8l1
@@ -17378,7 +17345,6 @@
 4ca1
 6l1
 7a0
-6s2
 5o0
 6is2=caracóis
 6l2
@@ -17452,8 +17418,7 @@
 8ia1=carbonária
 7to1
 9s1
-6e1
-7to1
+6eto1
 9s0
 6ica1=carbônica
 9s0=carbônicas
@@ -17626,8 +17591,7 @@
 6o2
 7s1
 7u1
-4na2
-5ha2
+4nha2
 7s1
 6o2
 7s1
@@ -17676,7 +17640,6 @@
 5lina1
 7ta1
 9s1
-6o2
 5s0
 6im1
 4ica1=cármica
@@ -17685,7 +17648,6 @@
 7s0=cármicos
 5m1
 5na1
-6e1
 6o0
 4ona2
 3na1
@@ -17742,8 +17704,7 @@
 4la1
 6s0
 5ice0
-6na2
-8s1
+6nas1
 7gia0=carolíngia
 9o0=carolíngio
 7o1
@@ -17917,7 +17878,6 @@
 5l2
 6a1
 7s1
-5r1=cárter
 5s1
 6iana1
 9o1
@@ -18007,6 +17967,8 @@
 5s2
 4l2
 5e1
+5inho1
+9s0
 5zao0=casalzão
 6inho1
 4m2
@@ -18018,8 +17980,7 @@
 5o0
 6s1
 4ndo2
-5ova2
-8s0
+5ovas0
 4o1=casão
 4quinho1
 4r2
@@ -18053,6 +18014,7 @@
 5is2
 5lho2
 8s1
+5o1=cascão
 5r1
 6a0=cáscara
 5s2
@@ -18126,7 +18088,6 @@
 7s1
 5m0
 5ndo1
-7ra2
 5r1
 6am1
 5va0
@@ -18269,8 +18230,7 @@
 6s1=catalãs
 7e0
 5epsia1
-5ina2
-6sa1
+5isa1
 8da1
 9o0
 8m1
@@ -18343,8 +18303,7 @@
 4va1
 5ento1
 9s1
-3e1
-4cismo2
+3ecismo2
 9s1
 5ol0
 5umeno0=catecúmeno
@@ -18369,7 +18328,7 @@
 7sta1
 7zar1
 4rete0=cateretê
-5ina1
+5ing1
 5va1
 4s1
 4te1
@@ -18420,8 +18379,7 @@
 5o1
 6s2
 6u1
-3o1
-4dica1=catódica
+3odica1=catódica
 7o0=catódico
 8s1=catódicos
 5o1=cátodo
@@ -18430,6 +18388,7 @@
 7o2=católico
 8s2=católicos
 4rze2
+4s1
 4ta0
 5o0
 4u1
@@ -18663,8 +18622,7 @@
 2ca1
 4l0
 3eio0
-3ilia2=cecília
-6o1=cecílio
+3ilio1=cecílio
 3o1
 2da1
 4m1
@@ -18934,8 +18892,6 @@
 7ria2=centenária
 9o2=centenário
 7s2
-5r2
-6s2
 5sima1=centésima
 9l0
 9s0=centésimas
@@ -19478,8 +19434,7 @@
 5sco1
 4o1
 5u0
-3ra1
-5da1
+3rada1
 7s1
 5nga1
 5o1=charão
@@ -19499,8 +19454,6 @@
 7oes1=charlatões
 5e1
 6i0
-6s2
-7ton2
 5ote1
 4me2
 6s1
@@ -19817,12 +19770,10 @@
 3huahua1
 9s1
 3la1
-4e2
-5na2
+4ena2
 7s1
 6o2
 7s2
-5s1
 4i2
 5que1
 8s1
@@ -19839,8 +19790,7 @@
 4panze2=chimpanzé
 9s2=chimpanzés
 4u0
-3na2
-5s1
+3nas1
 4cha1
 6ila1
 9s1
@@ -19932,7 +19882,6 @@
 5u2
 3fer1
 4re0
-3i1
 3la1
 5s0
 4dra1
@@ -20043,8 +19992,7 @@
 4ia1
 6m0
 5do1
-2u1
-3a1=chuá
+2ua1=chuá
 3ca1
 4ha1
 6r0
@@ -20151,6 +20099,7 @@
 5m1
 5s2
 4o1
+5s0
 5u2
 3va2
 5da1
@@ -20770,8 +20719,7 @@
 7o1
 8s0
 6s1
-5ssa2
-8s1
+5ssas1
 7ima1=claríssima
 9o1=claríssimo
 5ta1
@@ -21097,7 +21045,8 @@
 4i2
 5a2
 6m1
-5dor0
+5do0
+7r0
 5mento0
 6os1
 5ndo2
@@ -21179,6 +21128,7 @@
 5nilha1
 5s0
 3iente0
+3ktail1
 3lea1=cóclea
 6r1
 7es1
@@ -21227,8 +21177,7 @@
 7s1
 6iz1
 8es1
-2e1
-3dicao0=coedição
+2edicao0=coedição
 5tor0
 8a0
 3lha1
@@ -21355,6 +21304,7 @@
 5s1
 4bra1=coimbrã
 7o0=coimbrão
+6oes0=coimbrões
 3na1
 4cida1
 8m1
@@ -21534,8 +21484,7 @@
 8s0=coléricas
 7o1=colérico
 8s0=coléricos
-4s1
-5tase1
+4stase1
 6erol2
 4ta2
 6da2
@@ -21738,7 +21687,6 @@
 7na1
 9s0
 8o0
-6o2
 4n2=cólon
 5a1
 6to0
@@ -22533,6 +22481,7 @@
 7u1
 3um2
 5ente2
+5mente1
 4na2
 6is1
 6l1
@@ -22612,6 +22561,8 @@
 9s2
 7vel1=concebível
 6o1
+5cao1=conceção
+6oes1=conceções
 5da2
 7m1
 7s0
@@ -22961,8 +22912,10 @@
 6es2=conexões
 6s1
 3fabular0
-4eccao2=confecção
+4ecao1=confeção
+6cao2=confecção
 7oes2=confecções
+6iona1
 5deral0
 5itado0
 8r1
@@ -23332,6 +23285,7 @@
 7u0
 3luio2
 7s0
+3nosco2
 3o1
 4sco2
 4ta0
@@ -23451,6 +23405,7 @@
 8va0
 7ou1
 6o2
+6ui1
 5nta1
 8s0
 7o1
@@ -23671,6 +23626,7 @@
 8i1
 8m1
 7o2
+8s2
 8u2
 5da2
 7s2
@@ -23892,6 +23848,8 @@
 8pa1
 7ena1
 7oes2=contrações
+7to1
+9s1
 6diga1
 9o0
 8ta0
@@ -24236,8 +24194,7 @@
 4l0
 4m0
 4s2
-3e1
-4i0
+3ei0
 5ra1
 6o1
 7s0
@@ -24316,6 +24273,7 @@
 6s0=cópulas
 3yleft1
 4right2
+9s1
 2que2
 5irais1
 8l1
@@ -24400,13 +24358,11 @@
 5alha0
 9s0
 6ria1
-5ba2=córdoba
 5es2=cordões
 5vil1
 4ula0=córdula
 5ra0
-3e2
-4ana2
+3eana2
 7s2
 6o2
 7s2
@@ -24426,6 +24382,7 @@
 3i1
 4a0
 5ceas0=coriáceas
+4feu0
 4na1
 5do0
 5e1
@@ -24442,6 +24399,8 @@
 6ica1=coriônica
 9s0=coriônicas
 4s0
+5co1
+7s0
 5ta1
 7s1
 4xos0
@@ -24467,7 +24426,6 @@
 5lio2=cornélio
 5o1=córneo
 6s0=córneos
-5r1=córner
 5ta1
 7s1
 6eiro1
@@ -24516,7 +24474,6 @@
 9s0=corolários
 6s0
 4na2
-6do1
 6l1
 6ria1=coronária
 9s1=coronárias
@@ -25044,6 +25001,8 @@
 4s1
 3o1
 4es0=covões
+2wboy2
+6s2
 2xa2
 4o1=coxão
 4s2
@@ -25380,6 +25339,7 @@
 3ca1
 5re0=cricaré
 4oide0
+4ri1
 3da1
 5s0
 4o1
@@ -25421,8 +25381,7 @@
 6nio0=criptônio
 6s0
 3quete2=críquete
-3s2
-4alida1=crisálida
+3salida1=crisálida
 9s0=crisálidas
 5ntemo1=crisântemo
 7o0
@@ -25459,8 +25418,7 @@
 5elo0
 5iana1
 6ca0=crística
-6na2
-7o1
+6no1
 5o2
 6s1
 3terio2=critério
@@ -25516,6 +25474,7 @@
 5dilo2
 9s2
 3issant1
+9s1
 3ma1
 5cio0=cromácio
 5da1
@@ -25767,8 +25726,7 @@
 9s2=culinárias
 8o1=culinário
 9s1=culinários
-3len2
-6s1
+3lens1
 3mina1
 7cao1=culminação
 7da0
@@ -26129,8 +26087,7 @@
 7s0
 6ia1
 6mos1
-5s2
-6se1
+5sse1
 8m0
 7ima1=curtíssima
 9o1=curtíssimo
@@ -26343,15 +26300,12 @@
 2i2=daí
 3s1
 2la1
-4i2
 4s1
 3gum0
 6a0
 7s0
 5ns0
-3i2
-4a1=dália
-5s1=dálias
+3ias1=dálias
 3mata1=dálmata
 7s1=dálmatas
 6ica0=dalmática
@@ -26458,8 +26412,7 @@
 5o1
 6s1
 4u1
-3te2
-5s2
+3tes2
 6ca1
 7o0
 2o2=dão
@@ -26708,7 +26661,8 @@
 8r1
 7ou1
 4tlo1
-3enais0
+3ecao1=deceção
+4nais0
 6l1
 5cia2=decência
 5io1=decênio
@@ -27174,6 +27128,7 @@
 6s1=défices
 5iente2
 6t1
+7s1
 4na2
 6m1
 5e2
@@ -27433,8 +27388,7 @@
 5u2
 2jeto1
 6s2
-2l2
-3a2
+2la2
 4cao2=delação
 5oes2=delações
 4pidada0
@@ -27518,11 +27472,9 @@
 6s0
 3gada1
 7s1
-6o2
-7s1
+6os1
 3i2
-4a1
-5s0
+4as0
 4bera1
 8da2
 9o2
@@ -28092,8 +28044,7 @@
 8s1
 7o2
 8s2
-2r2
-3a2
+2ra2
 4m2
 4s0
 3bi1=dérbi
@@ -28732,6 +28683,7 @@
 7i2
 8a1
 9m1
+8do0
 8mo0
 8r2
 9a2=descobrirá
@@ -30194,7 +30146,8 @@
 6o0
 7u2
 3e1=detê
-4ccao2=detecção
+4cao1=deteção
+5cao2=detecção
 6oes1=detecções
 5ta2
 7da2
@@ -30525,7 +30478,8 @@
 5o2
 6s2
 6u1
-2xtrano0
+2xtra1
+6no0
 5ina0
 5ose1
 2z2
@@ -30643,8 +30597,7 @@
 4etral0
 7o2=diâmetro
 8s1=diâmetros
-3na2
-5s0
+3nas0
 4etica1=dianética
 4te2
 6ira2
@@ -32035,8 +31988,7 @@
 5mente1
 4nho2
 7s2
-3tor2
-6a0
+3tora0
 6es0
 4rina0
 3umenta2
@@ -32136,7 +32088,6 @@
 7e0
 7ico0=dolomítico
 4r1
-5es2
 5ida1
 8s1
 7o2
@@ -32209,13 +32160,11 @@
 5ga1
 7o2=domingão
 7s1
-6o2
-7s2
+6os2
 6ues2
 5iais0
 7l0
-6ca0=domínica
-8is1
+6cais1
 8l2
 8na2
 9o1
@@ -32238,7 +32187,6 @@
 5istas0
 6vo1
 8s2
-5o1
 3da0
 4e2
 4inho0
@@ -32283,8 +32231,7 @@
 2r2
 3a2
 4da1
-5o1
-6s1
+5os1
 4s0
 4vante1
 3cas1
@@ -32292,7 +32239,6 @@
 4nse0
 4s2
 3i0=dóri
-4a2=dória
 4ca1=dórica
 6s0=dóricas
 5o0=dórico
@@ -32495,7 +32441,8 @@
 3peada0
 7o1
 8s0
-3stica2=drástica
+3s1
+4tica2=drástica
 8s2=drásticas
 7o1=drástico
 8s1=drásticos
@@ -32518,6 +32465,7 @@
 4o1
 5s1
 5u1
+3s0
 2iade0=dríade
 6s0=dríades
 3bla1
@@ -32536,6 +32484,7 @@
 3nque1
 7s1
 3ve2
+5rs1
 5s2
 2oga2
 5da2
@@ -32661,7 +32610,6 @@
 3oxetina0
 2m2
 3a2
-4s2
 3ba0
 4o1
 3o0
@@ -33440,8 +33388,7 @@
 4s0
 3o1
 4s2
-2ia0=élia
-3cia0
+2icia0
 5tacao0=elicitação
 3da1
 4e1
@@ -33557,7 +33504,6 @@
 7s0
 2vense0
 7s0
-3ira2
 2zevir0
 1ma2
 3greca1=emagreça
@@ -33570,6 +33516,8 @@
 8da0
 9o1
 7o1=emagreço
+3il2
+5s2
 3lhar0
 3na2
 5cao1=emanação
@@ -33923,10 +33871,8 @@
 6vam0
 5e0
 5ou1
-3lia2=emília
-6na1
+3liana1
 7o2
-5o2=emílio
 3nencia1=eminência
 9s1=eminências
 6te2
@@ -35625,8 +35571,7 @@
 8u0
 7ida0
 9o0
-4que2
-7ca1=enriqueça
+4queca1=enriqueça
 9m0=enriqueçam
 8e2
 9m1
@@ -36663,8 +36608,7 @@
 6o2
 7s1
 5mento0
-2ica2
-5da0=eriçada
+2icada0=eriçada
 7s0=eriçadas
 6o0=eriçado
 7s0=eriçados
@@ -37373,6 +37317,7 @@
 7a2
 8m1
 8s1
+7do0
 6o2
 4iba1
 7s1
@@ -38804,8 +38749,7 @@
 4ou0
 4pe1
 6s1
-4r1=éster
-5ase0
+4rase0
 5ca0=esterça
 7r0=esterçar
 6o1
@@ -39040,6 +38984,7 @@
 4niana1
 8o1
 9s1
+6o0=estónio
 5teada0
 8r0
 4pa1
@@ -39396,14 +39341,14 @@
 8s2=estúpidos
 5or1
 5ra1
-7da2
+7da1
 9s1
 8o1
-9r2
+9r1
 9s1
 7m1
 7ndo1
-7r2
+7r1
 8am1
 8em1
 8ia1
@@ -39413,7 +39358,7 @@
 6e1
 7i1
 7m0
-6ou2
+6ou1
 4que1
 7s0
 4rjao1=esturjão
@@ -39474,7 +39419,6 @@
 5o1=etário
 6s1=etários
 3s0
-2c2
 2e1=eté
 3no1
 3r1=éter
@@ -39571,8 +39515,7 @@
 7o1=eufórico
 8s1=eufóricos
 3rasia1=eufrásia
-2genia2
-6ca0=eugênica
+2genica0=eugênica
 8s0=eugênicas
 7o1=eugênico
 6smo0
@@ -39603,8 +39546,7 @@
 9s0=eutróficos
 2zinha1
 6o1
-1va2
-3cua1
+1vacua1
 6cao2=evacuação
 7oes1=evacuações
 6da1
@@ -39663,8 +39605,7 @@
 6o1
 7s1
 4oes1=evasões
-2e2
-3lina1
+2elina1
 3m0
 3nto2
 6s2
@@ -39718,8 +39659,7 @@
 6os1
 4o1
 5u2
-2o2
-3ca2
+2oca2
 5cao1=evocação
 6oes1=evocações
 5da1
@@ -41448,6 +41388,8 @@
 6es0
 2r2
 3a2=fará
+4d1
+5ay1
 4m1
 4ndola0=farândola
 4o2=farão
@@ -41974,8 +41916,7 @@
 3e0
 3gueira0
 9s1
-3icia1=felícia
-6dade2
+3icidade2
 6ta1
 8do0
 8m0
@@ -42031,7 +41972,6 @@
 3da2
 5s2
 4e0
-5r1
 4i1
 5da0
 7s0
@@ -42161,8 +42101,7 @@
 6te1
 5o2=ferrão
 5r2
-6a1
-7m1
+6am1
 6eis1
 7m1
 6ia1
@@ -42175,8 +42114,7 @@
 5a2=férrea
 6s1=férreas
 5i1
-6ra2
-8s1
+6ras1
 7o2
 8s2
 5m0
@@ -42258,8 +42196,7 @@
 8o1
 9s1
 4ura1
-2s1=fés
-3ta2
+2sta2
 5nca1=festança
 8s0=festanças
 6do0
@@ -42328,8 +42265,7 @@
 6ismo1
 4o1
 5s1
-2v2
-3ereiro2
+2vereiro2
 2z2
 3ada0
 3es2
@@ -42554,7 +42490,6 @@
 4ira2
 7s2
 4m0
-4s2
 4te1
 6s1
 5o0
@@ -42789,8 +42724,7 @@
 4o1
 5s1
 5u1
-3e2
-4m0
+3em0
 4s1
 4za1
 3ge2
@@ -43656,8 +43590,7 @@
 4teca0
 3tainha0
 9s1
-5na2
-7rio1=fontanário
+5nario1=fontanário
 6ela0
 9s0
 4e2
@@ -43982,8 +43915,7 @@
 8s1
 5na2
 7s2
-6e1
-7s0
+6es0
 3um2=fórum
 4ns2=fóruns
 2sca1
@@ -44063,8 +43995,7 @@
 5fera0
 4teca0
 2vea0=fóvea
-2x2
-3trote1
+2xtrote1
 2z2
 1raca2
 5mente1
@@ -44148,9 +44079,7 @@
 9s0
 5ia0=frância
 6o0=frâncio
-6sca2
-8o2
-9s0
+6scos0
 5o2
 6filo0=francófilo
 7ona1=francófona
@@ -44287,6 +44216,7 @@
 4lance1
 9r2
 9s0
+4ware1
 4zer2
 7s1
 3ge1
@@ -44561,7 +44491,6 @@
 8s0
 1talato0
 7s1
-2p1
 1ua1=fuá
 2ba1=fubá
 3ica0
@@ -45052,6 +44981,7 @@
 4s2
 3o0
 3ue1=fuzuê
+3zy1
 0gaba1
 4do0
 4m1
@@ -45098,6 +45028,8 @@
 3e1
 4lha1
 4s0
+3get1
+6s1
 3o2
 4linio1=gadolínio
 4s1
@@ -45117,7 +45049,6 @@
 8s0
 2ga2
 4s1
-3e1
 3o1
 4s1
 3ueira1
@@ -45324,8 +45255,7 @@
 5zinho0
 4elas0
 5ta0
-4ia2=gâmbia
-6na0
+4iana0
 7o0
 6rra1
 9s1
@@ -45350,6 +45280,7 @@
 6s1
 5ofito0=gametófito
 3o1
+4s0
 4u1
 2na2
 4daria1
@@ -45699,7 +45630,6 @@
 3e2
 4ira0
 6os0
-4s2
 3il0
 5ho2
 7s1
@@ -45774,8 +45704,7 @@
 2y2
 3s2
 2z1
-3a2
-4l0
+3al0
 3e1
 4bo1
 6s0
@@ -45952,9 +45881,9 @@
 7es1
 3o1
 4a1
-4cida2
+4cida1
 8s1
-7io2=genocídio
+7io1=genocídio
 9s1=genocídios
 4ma2
 6s1
@@ -46035,12 +45964,10 @@
 9s1
 3quimica1=geoquímica
 9o0=geoquímico
-3rgiana2
-9s1
+3rgianas1
 8o2
 9s1
 6cas0=geórgicas
-6na2
 3s0
 4fera0
 3tecnia1
@@ -46218,8 +46145,7 @@
 6smo0
 7ta0
 9s0
-1ia1
-3rdia1
+1iardia1
 7se0=giardíase
 2ba1
 4o1=gibão
@@ -46238,6 +46164,7 @@
 2ga1
 4byte1
 8s1
+4hertz0
 4nta1
 7o1=gigantão
 6e2
@@ -46473,6 +46400,7 @@
 2ucagon1
 4onato1
 5se1
+3glu0
 3ons0=glúons
 3tamato1
 6ico1=glutâmico
@@ -46497,8 +46425,7 @@
 8s1=gnósticos
 2u1
 3s1
-1oa2
-2belins0
+1obelins0
 3o0
 4s0
 2cha0
@@ -46621,7 +46548,6 @@
 3be0
 3e0
 4ra0
-4s2
 3is0
 3o1
 4s1
@@ -46685,8 +46611,7 @@
 9s1
 8o1
 9s1
-3e2
-4s0
+3es0
 3gas0
 4ona1=górgona
 7s0=górgonas
@@ -46832,7 +46757,7 @@
 6o2
 7s2
 7u2
-2za2
+2za1
 4cao1=gozação
 5oes1=gozações
 4da1
@@ -46982,8 +46907,7 @@
 4ha1
 6s1
 5eira0
-3m1
-4a2
+3ma2
 5da1
 7o0=gramadão
 7s0
@@ -47188,7 +47112,6 @@
 5m1
 6ente2
 6os0
-5s2
 5to1
 7s1
 4ida2=grávida
@@ -47231,8 +47154,7 @@
 4inha0
 4o1
 5s2
-2eco2
-3da0
+2eda0
 3ga2
 5ria0=gregária
 7o1=gregário
@@ -47663,8 +47585,7 @@
 5o1=guidão
 4e2
 5s1
-4o2
-5es0=guidões
+4oes0=guidões
 5m1
 3e1
 4i0
@@ -47761,8 +47682,7 @@
 3ra0
 3u2
 4s1
-2s2
-3a1
+2sa1
 4no1
 6s0
 3ta1
@@ -47901,6 +47821,7 @@
 3o2
 4gena0=halógena
 8s0=halógenas
+7eo0=halogéneo
 7io1=halogênio
 9s0=halogênios
 4s1
@@ -47920,8 +47841,7 @@
 3sa1
 4ter2
 7s1
-2n2
-3da1
+2nda1
 4ebol2
 3gar2
 6es1
@@ -47989,7 +47909,6 @@
 8s2
 7o1
 8s1
-4na2
 3e1=havê
 4is1
 4mos1
@@ -48052,9 +47971,7 @@
 3s1
 2la1
 3eboro0=heléboro
-4na2
-6s0
-5e1
+4nas0
 5ica1=helênica
 8s0=helênicas
 7o1=helênico
@@ -48128,7 +48045,6 @@
 4torax0=hemotórax
 2na1
 3e0=henê
-3ry2
 2pa1
 4rina1
 8s0
@@ -48172,6 +48088,7 @@
 6ea1=hercúlea
 7o1=hercúleo
 8s0=hercúleos
+7s2=hércules
 3da1
 5da2
 7s1
@@ -48604,6 +48521,7 @@
 8a2
 9s1
 8es2
+3ding2
 3erite1
 8s0
 3ismo1
@@ -48878,10 +48796,7 @@
 8m1
 2va1
 3ercraft1
-1ttp2
-4s2
-1ua1
-3mbo1
+1uambo1
 2bo0
 3ris0=húbris
 2des0
@@ -48889,8 +48804,7 @@
 6s1
 2guenote0
 9s1
-2i1
-3la1=huíla
+2ila1=huíla
 3s0
 2la1
 3ha1
@@ -48917,6 +48831,11 @@
 3icas0=húmicas
 5o1=húmico
 6s1=húmicos
+4da1=húmida
+6de2
+6s1=húmidas
+5o1=húmido
+6s1=húmidos
 4ldade2
 6e2
 7s2
@@ -48958,7 +48877,8 @@
 9s2
 4s0
 3us1=húmus
-2ngara2=húngara
+2na0
+3gara2=húngara
 7s1=húngaras
 6o2=húngaro
 7s2=húngaros
@@ -49038,8 +48958,7 @@
 4o2=ícaro
 5s0=ícaros
 3s0
-2e2
-3berg2
+2eberg2
 7s1
 7ue1
 9s1
@@ -49443,8 +49362,7 @@
 7s2
 6o0
 7u1
-1ma1=ímã
-3culada2
+1maculada2
 9s1
 8o2
 9s1
@@ -49491,7 +49409,8 @@
 4o1
 3me1
 5s0
-3nencia1=imanência
+3n1=íman
+4encia1=imanência
 6te1
 8s0
 5s1=ímanes
@@ -49635,9 +49554,12 @@
 5sta0
 7ia0=imodéstia
 7o0
-3lacao1=imolação
+3la1
+5cao1=imolação
 6oes0=imolações
+5do0
 5r1
+4ou0
 3rais1
 5l2
 4tais2
@@ -50480,7 +50402,8 @@
 9s1
 6upta0
 9o1
-3redula1=incrédula
+3ra1
+4edula1=incrédula
 9s0=incrédulas
 8o1=incrédulo
 9s1=incrédulos
@@ -50607,6 +50530,7 @@
 9a1=indenizará
 7e0
 7ou0
+5tacao0=indentação
 4pende1
 9m1
 9r0
@@ -50630,8 +50554,7 @@
 6r1
 5es0
 3i1
-4a2=índia
-5da0
+4ada0
 5na2
 7s2
 6ismo0
@@ -50770,8 +50693,7 @@
 8l1=indomável
 5ita1=indômita
 7o0=indômito
-4nesia2=indonésia
-9s1=indonésias
+4nesias1=indonésias
 8o2=indonésio
 9s1=indonésios
 3ucao2=indução
@@ -50863,8 +50785,7 @@
 6da0
 7o0
 6m0
-3s1=inés
-4ita0
+3sita0
 4perada2
 9o2
 4tetica0=inestética
@@ -51440,7 +51361,8 @@
 4ou1
 3x1
 4idavel1=inoxidável
-2puts1
+2put1
+5s1
 2querito2=inquérito
 9s2=inquéritos
 4ieta2
@@ -51963,7 +51885,8 @@
 9r1
 8o0
 9u0
-6eda1
+6ecao1=interceção
+7da1
 9m0
 8e1
 9i0
@@ -51973,6 +51896,7 @@
 7pta1
 9e0
 9o0
+7tar0
 6lube0
 6urso1
 5dicao2=interdição
@@ -52662,8 +52586,7 @@
 3m2
 4os2
 3na1
-4e2
-5s0
+4es0
 4io0=irênio
 4o0
 3re0=irerê
@@ -52677,7 +52600,6 @@
 4ologia0
 3e1
 4i0
-3na2
 3o0=írio
 3s2=íris
 3te0
@@ -52745,6 +52667,7 @@
 3eais1
 5l2
 6ismo0
+8ta1
 4gular2
 4ligiao0=irreligião
 4quieta1
@@ -52818,9 +52741,7 @@
 3upcao1=irrupção
 6oes0=irrupções
 2u1
-1sa2
-3bel2
-6a2
+1sabela2
 6ina0
 8ha0
 8o0
@@ -52834,6 +52755,7 @@
 9s1
 4s1
 3o1
+4s1
 2encao2=isenção
 5oes2=isenções
 4ta2
@@ -52948,8 +52870,7 @@
 4iatica0=isquiática
 9o0=isquiático
 5o0=ísquio
-2rael2
-6ense2
+2raelense2
 6i1
 7ta2
 9s2
@@ -53037,8 +52958,7 @@
 2pi1
 2ri1
 4s1
-1va2
-3i1=ivaí
+1vai1=ivaí
 1xa1
 2e1
 1za1
@@ -53126,8 +53046,7 @@
 6s1
 4s1
 2macaru0
-4ica2
-7na1
+4icana1
 9s1
 8o2
 9s1
@@ -53145,9 +53064,7 @@
 3elao1=jamelão
 3i1
 4s1
-2n2
-3a1
-4i0
+2nai0
 5na2=janaína
 4s0
 4uba1=janaúba
@@ -53155,8 +53072,7 @@
 5ia1
 6ra1=jandaíra
 4uis1=janduís
-3e2
-4i0
+3ei0
 5ra0
 7s1
 6o2
@@ -53378,16 +53294,13 @@
 8s0=jerônimos
 4piga0
 3sei1=jérsei
-3usalem2=jerusalém
-2sse1=jessé
-3u1
+2su1
 4ita2=jesuíta
 7s2=jesuítas
 6ica1=jesuítica
 9s1=jesuíticas
 8o0=jesuítico
 9s0=jesuíticos
-4s2
 2ta0
 1ia1
 2boia1
@@ -53524,9 +53437,7 @@
 3o0
 2mo1
 2na1
-4s2
 3e1
-4s2
 3go1
 3ia0=jônia
 4ca0=jônica
@@ -53545,8 +53456,7 @@
 9o1
 6o1
 7s0
-3ge2
-5s0
+3ges0
 4inho2
 3na1
 5da2
@@ -53595,8 +53505,6 @@
 5no0
 4niano0
 1ua1=juá
-3na2
-4ita1
 3res0
 3zeiro2
 2ba2
@@ -53689,10 +53597,8 @@
 3u1
 4ba1
 6s1
-2l1
-3a0
+2la0
 3e1
-4s2
 3ga2
 5da2
 7s1
@@ -53737,8 +53643,7 @@
 7os0
 6s1
 3ho2
-3iana2
-7s0
+3ianas0
 6o2
 7s0
 5o1=julião
@@ -53749,8 +53654,7 @@
 6inho1
 6o2
 7s1
-2n2
-3a1
+2na1
 3ca0
 5is0
 5l1
@@ -53949,21 +53853,25 @@
 3decismo1
 8ta1
 3t2
-4ismo0
+4ing1
+5smo0
 4odromo1=kartódromo
 4s1
-1bps1
 1etchup2
 2ynesiana1
 9o1
-1gf1
 1hmer2
 1ilobyte0
 8s1
 4watt1
 2t2
 3s2
-1omi0
+4ch1
+2wi1
+4s1
+1oala1
+5s1
+2mi0
 1ung2
 2waitiana0
 9o1
@@ -54199,8 +54107,7 @@
 7es0
 6s1
 5ense0
-2i1
-3a1
+2ia1
 4na0
 3ca1
 5do0
@@ -54232,8 +54139,7 @@
 3inha1
 3ota1
 6s1
-2la1
-4s0
+2las0
 4u1
 3e1
 3o1
@@ -54374,8 +54280,7 @@
 7ndo0
 7r0
 7s1=lamúrias
-2na2
-4i1
+2nai1
 3ca2=lança
 5da2=lançada
 7s2=lançadas
@@ -54444,9 +54349,7 @@
 4o2=lanço
 5s1=lanços
 5u2=lançou
-3da1
-5l0
-5u1
+3dal0
 4e0
 5iro0
 5s1
@@ -54457,8 +54360,7 @@
 5u1
 4u0
 5m0
-3e2
-4s1
+3es1
 3ga1
 5s0
 4o1
@@ -54488,9 +54390,7 @@
 8s2
 7e0
 3udo0
-2o1
-3s2
-4iano0
+2osiano0
 2pa2
 4da1
 6s0
@@ -54547,8 +54447,7 @@
 4pio1=larápio
 7s1=larápios
 3do0
-3edo1
-4ira2
+3eira2
 7s1
 4s2
 3ga2
@@ -54738,8 +54637,7 @@
 4o2
 5s2
 3lau0
-3ra2
-4ea1=láurea
+3rea1=láurea
 6da1
 8s0
 7o1
@@ -54877,6 +54775,7 @@
 7s0
 3o2=leão
 4zinho1=leãozinho
+3sing1
 2ba0
 3ensraum0
 3rao1=lebrão
@@ -55023,8 +54922,7 @@
 5s1
 4o2
 5s2
-3la2
-5o2=leilão
+3lao2=leilão
 4oa1
 6da1
 8s1
@@ -55212,8 +55110,7 @@
 3cadio1=leocádio
 3es2=leões
 4zinhos0=leõezinhos
-3ne2
-5s1
+3nes1
 6a0
 6es0
 4ico0=leônico
@@ -55262,8 +55159,7 @@
 3mos1
 3na0
 3o1
-2s1=lês
-3a1
+2sa1
 4da1
 6s1
 5o1
@@ -55451,6 +55347,7 @@
 4s2
 4za2
 5inha0
+8o1
 3iana1
 7s1
 6dade1
@@ -55557,8 +55454,7 @@
 5e1
 6i1
 6m1
-5ia2=libéria
-7na0
+5iana0
 8o1
 9s0
 6o1=libério
@@ -55814,7 +55710,6 @@
 2la1
 4s2=lilás
 5es1
-3i2
 2ma2
 4da0
 5o0
@@ -55943,8 +55838,7 @@
 3usina1
 7e1
 8s1
-2na2
-4lol0
+2nalol0
 4s0
 3ca0
 5do0
@@ -56133,8 +56027,7 @@
 8s1
 5nense1
 3ca1
-3e1
-4rgica0=lisérgica
+3ergica0=lisérgica
 8o1=lisérgico
 3ias1=lísias
 4metro1=lisímetro
@@ -56263,8 +56156,7 @@
 3e2
 4lo0
 4s2
-3ia2=lívia
-4da0=lívida
+3ida0=lívida
 5ez0
 5o1=lívido
 3o1
@@ -56353,8 +56245,7 @@
 4es1=lixões
 4s2
 4u1
-2za1
-3e1
+2ze1
 3o0
 1oa1
 3s1
@@ -56542,8 +56433,7 @@
 5lgia1
 5r2
 6da1
-7o1
-8s1
+7os1
 6es1
 5s1
 4inho1
@@ -56601,7 +56491,6 @@
 4s1
 4tadina1
 4zepam1
-3ca2
 3da0
 4e2
 5s2
@@ -56610,7 +56499,6 @@
 4na2
 4ta1
 3iga1
-4s0=lóris
 3o1
 4ta1
 6s1
@@ -56764,8 +56652,7 @@
 4na0
 5o0
 4o1=lucão
-4s2
-5iano0
+4siano0
 3ena2
 4rna1
 6e1
@@ -56774,9 +56661,7 @@
 8es0
 5n0
 4o1
-3ia2=lúcia
-5na2
-4da2=lúcida
+3ida2=lúcida
 6s1=lúcidas
 5ez2
 5o2=lúcido
@@ -56788,8 +56673,7 @@
 5ia1=lucília
 4na1
 5ha1
-4o2=lúcio
-5la1=lucíola
+4ola1=lucíola
 5s0=lúcios
 4te0
 3o1
@@ -56860,8 +56744,7 @@
 3ubre1=lúgubre
 7s1=lúgubres
 2ia0
-3s2=luís
-4iana1
+3siana1
 5ta0
 3zense0
 2la2
@@ -56872,8 +56755,7 @@
 5ta1
 7s1
 3o1
-3u2
-4s0
+3us0
 2mbago0
 3e2
 4n1=lúmen
@@ -56894,8 +56776,7 @@
 8s1
 7o2
 8s1
-2na2
-4cao0=lunação
+2nacao0=lunação
 4r2
 5es1
 4s1
@@ -57024,8 +56905,7 @@
 3inha0
 7s1
 4ta0
-2x2
-3a1
+2xa1
 4cao1=luxação
 5oes1=luxações
 3e1
@@ -57272,7 +57152,6 @@
 4xi1
 6s0
 2da1
-4gascar2
 4la0
 5ena2
 8s1
@@ -57297,8 +57176,7 @@
 4s0
 3ona1
 6s0
-5na2
-7s0
+5nas0
 3raca0=madraça
 7s0=madraças
 5goa0
@@ -57373,7 +57251,6 @@
 4tama0
 4zine2
 8s1
-3da2
 3eense0
 4la1
 4nta1
@@ -57568,8 +57445,7 @@
 6ra0
 4faia2
 8s0
-4ga2=málaga
-5ueira1
+4gueira1
 7nha0
 7ta1
 9s1
@@ -57628,8 +57504,7 @@
 7s1
 6o2
 7s1
-3e1
-4ato0
+3eato0
 5veis1=maleáveis
 7l1=maleável
 4fica1=maléfica
@@ -57692,8 +57567,7 @@
 4o1
 5s0
 5u1
-3i2
-4ana1
+3iana1
 7s0
 6o1
 7s0
@@ -57972,8 +57846,11 @@
 8s1
 6te1
 8s0
-5taria1=mandatária
+5tada0
+8o1
+7ria1=mandatária
 9o2=mandatário
+6e1
 6o2
 7ria1=mandatória
 9o1=mandatório
@@ -58140,8 +58017,7 @@
 8o2
 9s1
 9u2
-4la2
-5ha1
+4lha1
 7s1
 4na1
 5gue0
@@ -58298,8 +58174,7 @@
 5is2
 5l2
 4brio0=manúbrio
-4el2
-6ina1
+4elina1
 9s0
 8o1
 9s0
@@ -58362,8 +58237,7 @@
 3ia0=mapiá
 4nguari0
 5ha1
-3le1
-5s1
+3les1
 3oteca0
 3uche1
 7s1
@@ -58565,8 +58439,7 @@
 9s1
 5o0
 6u1
-4ia2=márcia
-6is2
+4iais2
 6l2
 6na1
 8s1
@@ -58614,8 +58487,7 @@
 9s1
 8o0
 5s0
-4e2
-5ada0
+4eada0
 8s0
 7o0
 6ndo1
@@ -58631,23 +58503,19 @@
 7l2
 8ia0=marginália
 6e0
-4o1
-5so0
+4oso0
 4rave0
-3i2
-4a2
+3ia2
 5chi1
 8s1
 5l1
 6va1
 8s0
 5ma0
-5na2
-7s1
+5nas1
 6inha1
 7ta0
-6o2
-7s1
+6os1
 5s2
 4bondo1
 4ca2=maricá
@@ -58682,8 +58550,7 @@
 6r1
 7a1
 6s1
-5e2
-6la0
+5ela0
 6s2
 6te1
 5ga2=maringá
@@ -58714,7 +58581,6 @@
 7nha1
 7ta1
 4s1
-5a2
 5ca0
 7da0
 6o1
@@ -58837,8 +58703,7 @@
 5gao0=martagão
 5s1
 4e2
-5l1
-6a1
+5la1
 7da1
 9s1
 8o1
@@ -58862,7 +58727,6 @@
 6i0=martíni
 7ano1
 7ca1
-6s2
 5r2=mártir
 6es2=mártires
 6io2=martírio
@@ -58939,7 +58803,8 @@
 9s2
 6o1=másculo
 7s1=másculos
-3eu0
+3er1
+4u0
 3morra1
 8s1
 3oquismo1
@@ -58989,8 +58854,7 @@
 6a1
 6oca0
 5s2
-4e1
-5i0
+4ei0
 6ra0
 5s1
 5ter0
@@ -59132,8 +58996,7 @@
 3i1
 4as2
 4co0=mático
-4lda2
-5ha1
+4lha1
 7s1
 4na1
 6is1
@@ -59230,18 +59093,15 @@
 3aense0
 3bere0
 3es1=maués
-3ra2
-4icia1=maurícia
+3ricia1=maurícia
 8s1=maurícias
 7nho1
 5na0
 6o0
 5tana1
-8ia2=mauritânia
 8o1
 9s1
 6ia0
-4o2
 3s2
 4oleu2=mausoléu
 8s1=mausoléus
@@ -59253,8 +59113,7 @@
 6r2
 7es1
 6s1
-4m2
-5a2=máxima
+4ma2=máxima
 6l0
 6s2=máximas
 5e0=máxime
@@ -59271,7 +59130,6 @@
 4s1
 4xe1
 6s0
-3well2
 2z1
 3a1
 4r1
@@ -59420,8 +59278,7 @@
 7l2
 6o1
 4mos1
-4na2
-6s0
+4nas0
 5do2
 5ho1
 4o2=médio
@@ -59507,6 +59364,7 @@
 4fauna1
 5one1
 8s1
+4hertz1
 4igreja0
 4joules0
 4litica0=megalítica
@@ -59568,8 +59426,7 @@
 6olia2
 5do1
 5esia0=melanésia
-5ia1
-6co0=melânico
+5ico0=melânico
 6na2
 5oma1
 8s1
@@ -59639,8 +59496,7 @@
 4fera0=melífera
 8s1=melíferas
 5luo0=melífluo
-4na1
-5dra0
+4ndra0
 8do0
 8r0
 7e0
@@ -59651,8 +59507,7 @@
 4oidose0
 4sma0
 7s1
-5sa2
-7s1
+5sas1
 4ta1
 5o1
 3litus1
@@ -59664,8 +59519,7 @@
 8s1=melódicas
 7o1=melódico
 8s1=melódicos
-6e0
-7s1
+6es1
 6osa1
 9s0
 8o1
@@ -59674,6 +59528,7 @@
 9s1
 4es1=melões
 4mania0
+7o0=melómano
 4peia0
 4sa1
 6s1
@@ -59700,6 +59555,7 @@
 3ora0
 6ndo2
 9s1
+8um1
 6veis2=memoráveis
 8l2=memorável
 5ia2=memória
@@ -59747,7 +59603,6 @@
 4e1
 5levio0=mendelévio
 6iana1
-5s2
 4i1
 5cante0
 5ga1
@@ -60014,7 +59869,6 @@
 9s1
 6onal2
 4na0
-5o1
 4stema0
 9s0
 4ti1
@@ -60332,7 +60186,6 @@
 3lgia1
 7s0
 3m1
-4i2
 3na0
 4do1
 3o1
@@ -60479,8 +60332,7 @@
 4ou1
 3ue0
 5is0=miguéis
-5l2
-6ense0
+5lense0
 6ina0
 7sta0
 2iase0=miíase
@@ -60604,8 +60456,7 @@
 6u1
 4volts0
 4watts0
-3o1
-4ca0
+3oca0
 4nga1
 7s1
 4rde0
@@ -60656,8 +60507,7 @@
 5o1
 6s0
 4u1
-2n2
-3a2
+2na2
 4da1
 6s1
 5o1
@@ -60709,7 +60559,6 @@
 7s2=minérios
 5o1
 6duto0
-5va2
 4s1
 5trone0
 4te1
@@ -60986,6 +60835,7 @@
 4a2
 5is0
 5l1
+5nga0
 5o2=missão
 5s2
 4e0
@@ -61138,8 +60988,7 @@
 7o1
 8s0
 6r0
-5e2
-6s1
+5es1
 5ha0
 5ia2=mobília
 7da1
@@ -61330,8 +61179,7 @@
 5o2=módulo
 6s2=módulos
 4s2
-2e1=moê
-3da2
+2eda2
 5s2
 4eiro0
 8s0
@@ -61385,8 +61233,7 @@
 4s1
 3o1
 4s0
-3ra1
-5s1
+3ras1
 3s0
 4es2=moisés
 3ta2
@@ -61514,8 +61361,7 @@
 6enio1=molibdênio
 4ceiro0
 9s0
-4na2
-6r0
+4nar0
 6s0
 5e0
 6te1
@@ -61541,8 +61387,7 @@
 7s2
 3o1
 4s0
-2na2
-4cal0
+2nacal0
 4da1=mônada
 6s1=mônadas
 4quismo0
@@ -61602,7 +61447,6 @@
 5s0=monhés
 3i1
 4a1
-4ca2=mônica
 4r0
 4s0
 5mo0
@@ -61700,8 +61544,7 @@
 5rilho1
 4volume1
 4xido2=monóxido
-3s1
-4enhor2
+3senhor2
 5rrate1
 4tra1
 7s1
@@ -61726,8 +61569,7 @@
 7ns2
 5m1
 6os1
-5na2
-7s0
+5nas0
 6do2
 6ha2
 8s2
@@ -62490,6 +62332,7 @@
 5toque0
 6ude1
 5uso0=multiúso
+8s1
 5verso1
 4o1
 5u1
@@ -62888,8 +62731,7 @@
 3u1
 2ma1
 3bu0
-3ibia2=namíbia
-7no0
+3ibiano0
 3ora2
 6da2
 8s2
@@ -62962,7 +62804,6 @@
 4lm1
 3oleao2=napoleão
 5itana1
-9o1
 3roxeno1
 2que1
 5la2
@@ -63169,9 +63010,7 @@
 5ha2
 7da1
 7s1
-4rra1
-6o2
-7s0
+4rros0
 4s2
 3e2
 4ga1
@@ -63219,9 +63058,9 @@
 3e0
 3ianzeno0
 4reu1
-4s2
-5mo2
-5tas2
+4s1
+5mo1
+5tas1
 1dongo0
 1eandertal1
 3rco0
@@ -63345,7 +63184,9 @@
 5el0=negável
 3ligente2
 3o2
-4cia2
+4ceia1
+8m1
+5ia2
 7cao2=negociação
 7da2
 9s1
@@ -63488,8 +63329,7 @@
 7o0
 3ssolo0
 2pa0
-4l2
-5es1=nepalês
+4les1=nepalês
 7a1
 8s0
 7es1
@@ -63543,8 +63383,7 @@
 4e2
 5s2
 4o0
-5r2
-6io0=nestório
+5rio0=nestório
 2t2
 3a2
 4s1
@@ -63627,8 +63466,7 @@
 3ralgia1
 9s0
 8co1=nevrálgico
-2wton2
-6iana1
+2wtoniana1
 9o1
 2xo1
 4s1
@@ -63676,8 +63514,7 @@
 8r1
 3o1
 2fedipina0
-2ger1
-5iana2
+2geriana2
 9s1
 8o2
 9s1
@@ -63721,7 +63558,6 @@
 4vitas0
 3ja2
 5s2
-3o2
 2obio1=nióbio
 2po1
 4nica1=nipônica
@@ -63883,7 +63719,9 @@
 2la1
 3ita1
 2ma1
-4de1=nômade
+4da1=nómada
+6s1=nómadas
+5e1=nômade
 6s2=nômades
 5ismo1
 4s0
@@ -64129,8 +63967,7 @@
 6s2
 5o2
 6s2
-2v2
-3a2
+2va2
 4cao1=novação
 4is2
 4l0
@@ -64736,8 +64573,7 @@
 6s1
 5e0
 5o0
-4via1=octávia
-7no1
+4viano1
 3eto1
 6s0
 3ogesima0=octogésima
@@ -65136,7 +64972,6 @@
 6ria0=olfatória
 8o1=olfatório
 9s0=olfatórios
-2ga2
 2ha2
 4da2
 6s1
@@ -65222,15 +65057,13 @@
 3ndense1
 9s0
 4to1
-3va2
-5is1
+3vais1
 5l1
 5r0
 6as1
 6es1
 5s1
-4e2
-5dos0
+4edos0
 5ira2
 8s2
 5s0
@@ -65249,7 +65082,6 @@
 5es0
 5o1
 1ma1
-3ha2
 3ni1
 2bo0
 3reando0
@@ -65371,8 +65203,7 @@
 9o1=onomástico
 3ndaga0
 2s1
-2tario2=ontário
-3em2
+2tem2
 3ico0=ôntico
 3ogenese0=ontogênese
 7ia0
@@ -65850,7 +65681,8 @@
 7l2
 7m1
 8os1
-7ndo2
+7nda0
+9o2
 7r2
 8a0=orientará
 9m1
@@ -65909,7 +65741,6 @@
 3za0
 2la2
 4da0
-4ndo2
 4s1
 3e0
 4anense0
@@ -65992,8 +65823,7 @@
 3na0
 3squense0
 2ca1
-4r2=óscar
-5es1=óscares
+4res1=óscares
 3e1
 3ila1
 6cao2=oscilação
@@ -66131,7 +65961,6 @@
 6ou0
 4o2=ótimo
 5s2=ótimos
-3s1
 3te1
 5s1
 2o1
@@ -66230,6 +66059,8 @@
 7va0
 6ou1
 6ue0
+3put1
+6s1
 3ra2
 5s2
 4em2
@@ -66322,6 +66153,7 @@
 9s1
 3rdose2
 8s1
+4flow1
 2iduto0
 3l0
 3na1
@@ -66522,8 +66354,7 @@
 9r1
 8ou0
 3u0
-4a2=pádua
-5no0
+4ano0
 2elha1
 4la1
 6s0
@@ -66657,8 +66488,7 @@
 4s1=pajés
 4u1=pajeú
 3ucara1=pajuçara
-2l2
-3a1
+2la1
 4ce2
 6s0
 6te1
@@ -66720,7 +66550,6 @@
 7s1
 6ice0
 9s0
-6o2
 4s1
 5ta0
 6ina2
@@ -66885,7 +66714,6 @@
 5o1
 6s1
 4m1
-5a2=panamá
 5enha1
 9s0
 8o1
@@ -66926,8 +66754,7 @@
 6onio1=pandemônio
 4ilha0
 4o1
-5ra2
-7s0
+5ras0
 6ga0
 4ur0
 3e1
@@ -67464,8 +67291,7 @@
 4o0=pário
 4r1
 5am0
-4s2
-5iense2
+4siense2
 6na0
 4taria1=paritária
 8o1=paritário
@@ -67784,6 +67610,8 @@
 4o2
 5s2
 5u2
+4word1
+8s1
 3ta2
 5gem1
 7ns2
@@ -67818,8 +67646,7 @@
 7is2
 7l2
 7s1
-6e1
-7ada0
+6eada0
 9o0
 8r1
 8va0
@@ -67842,8 +67669,7 @@
 7s0
 5u0
 4rana1
-2t2
-3a2
+2ta2
 4ca1
 6o0=patacão
 6s1
@@ -67874,11 +67700,9 @@
 4xo1=pataxó
 6s1=pataxós
 3chuli0
-3e1=patê
-4ira0
+3eira0
 6o0
-4l1
-5a1
+4la1
 6r1
 4nte2
 7a0=patenteá
@@ -67962,8 +67786,7 @@
 9l2
 9s1
 6s1=pátrias
-5cia2=patrícia
-8do0
+5ciado0
 8s0=patrícias
 7dio0=patricídio
 7nha1
@@ -68021,9 +67844,7 @@
 6o0
 2u2
 3is0
-3l2
-4a2
-5da1
+3lada1
 7s1
 5s0
 5tina1
@@ -68033,8 +67854,7 @@
 5nse0
 4iana0
 5ceia1
-5na2
-7s1
+5nas1
 6ia1=paulínia
 6o2
 7s1
@@ -68299,9 +68119,9 @@
 3o1
 4fila1=pedófila
 8s0=pedófilas
-7ia2
-7o2=pedófilo
-8s2=pedófilos
+7ia1
+7o1=pedófilo
+8s1=pedófilos
 4logia1
 8ca0=pedológica
 4metro0=pedômetro
@@ -68335,8 +68155,7 @@
 4inha1
 8s1
 7o2
-4o2
-5sa2
+4osa2
 6o2
 5ucos1=pedrouços
 3unculo1=pedúnculo
@@ -68599,8 +68418,7 @@
 4va0
 3ca1
 5s1
-4e1
-5s1
+4es1
 3da0
 5o1=pendão
 4e1
@@ -68667,7 +68485,6 @@
 6ei0
 8ro0
 4la1
-5ope2=penélope
 4s0
 4tra2
 7cao2=penetração
@@ -68907,8 +68724,7 @@
 4do0
 4fita1
 4l0
-5ta2
-7s0
+5tas0
 6ices0
 4mbula1
 9m1
@@ -68958,6 +68774,8 @@
 9s1
 7vel0=percebível
 6o2
+5cao1=perceção
+6oes0=perceções
 5ntil1
 8s0
 7ual2
@@ -68969,6 +68787,7 @@
 8r0
 7ron0
 7ual1
+5tivel0=percetível
 5vejo1
 9s1
 4ha0
@@ -69159,7 +68978,6 @@
 4re1=pererê
 6ca1
 8s1
-4s2
 3faz1
 6em1
 7ndo1
@@ -69350,8 +69168,7 @@
 4ita1
 6e0
 4o0
-3m1
-4a1
+3ma1
 5neca2=permaneça
 9m2=permaneçam
 9s0=permaneças
@@ -69464,8 +69281,7 @@
 7ou0
 5s0
 4uda0
-3o2
-4a0=peroá
+3oa0=peroá
 4ba1
 6l0
 6s0
@@ -69596,6 +69412,7 @@
 7z0
 6ente2
 6ho2
+5ssimo1=pertíssimo
 4o2
 4ubacao1=pertubação
 5rba2
@@ -69786,9 +69603,9 @@
 5uma0
 4r1
 5do1
+7s1
 4s1
-3e2
-4bista0
+3ebista0
 9s0
 4ca1
 6s0
@@ -69820,8 +69637,7 @@
 4z1
 5es0
 3o1
-3ra2
-5rca1
+3rarca1
 5s1
 4ea1=pétrea
 6s1=pétreas
@@ -69979,6 +69795,7 @@
 4o0
 5rra0
 5u1
+3kles1
 3les1
 3o2
 4as0
@@ -70035,7 +69852,8 @@
 3la0
 3monte1
 8s1=piemontês
-3r1=píer
+3rcing1
+8s1
 4es0=píeres
 4ro0=pierrô
 3s1
@@ -70223,8 +70041,7 @@
 4i0
 4oba1
 5rama1
-3e1
-4al1
+3eal1
 4l1
 4no0
 4s1
@@ -70388,7 +70205,6 @@
 4line1
 8s1
 4rina0
-4s1
 4ta1
 6s0
 3i1
@@ -70606,7 +70422,8 @@
 6inha1
 6oes0=piscinões
 4o2
-5so0
+5s0
+6o0
 5u1
 3e1
 4i2
@@ -70732,7 +70549,6 @@
 8s1
 5s2
 4icato1
-1km1
 1la1=plá
 3ca2
 5do0
@@ -71487,8 +71303,7 @@
 6o1
 7s1
 2na0
-3ce2
-5s0
+3ces0
 4ha1
 5e1
 6s0
@@ -71618,8 +71433,7 @@
 3l2
 2p2
 3a2
-3e1
-4s0
+3es0
 3litea0=poplítea
 7o0=poplíteo
 3o1=popó
@@ -71698,7 +71512,7 @@
 4os1
 3no1=pornô
 5grafo0=pornógrafo
-5s2=pornôs
+5s1=pornôs
 3o1
 4es2=porões
 4ngo0
@@ -71778,6 +71592,7 @@
 6eis0=portáveis
 7l1=portável
 4e2
+5folio1=portefólio
 5i1
 6ra1
 8s1
@@ -71807,7 +71622,6 @@
 8la1
 5sta1
 8s1
-4land2
 4o2
 5es2=portões
 5s2
@@ -71975,6 +71789,7 @@
 9i1
 6o0=póstero
 7s0=pósteros
+6s1
 5s2
 4ica1=postiça
 7s1=postiças
@@ -72155,7 +71970,6 @@
 2zinho1
 7s0
 3olana0
-1pm1
 1ra2
 3ca2=praça
 5s2=praças
@@ -72397,7 +72211,8 @@
 5s2=preços
 4ursor2
 9a1
-3dacao1=predação
+3da1
+5cao1=predação
 5do0
 7r2
 8a1
@@ -72609,6 +72424,8 @@
 4e0
 5ditar0
 8ou0
+5ia1
+7m0
 5m0
 5ncia1=premência
 6te1
@@ -73018,8 +72835,7 @@
 5r1
 6a0
 6es0
-6ia1=pretória
-8na1
+6iana1
 9o1
 7o1=pretório
 5s2
@@ -73448,7 +73264,8 @@
 4mio0=proêmio
 4za2
 6s2
-3fana1
+3f2
+4ana1
 7cao1=profanação
 7da1
 9s0
@@ -73524,6 +73341,7 @@
 6o0
 5ssao2=profissão
 7oes2=profissões
+4s1
 4ugos0=prófugos
 5nda2
 8s2
@@ -73914,7 +73732,8 @@
 4odia1=prosódia
 7ca0=prosódica
 8os0=prosódicos
-4peccao2=prospecção
+4pecao1=prospeção
+7cao2=prospecção
 7tar1
 8o1
 9r1
@@ -74171,8 +73990,7 @@
 7r0
 8ia2=provisória
 9o2=provisório
-4o1
-5ca2
+4oca2
 7cao2=provocação
 7da2
 9s2
@@ -74666,7 +74484,7 @@
 4iro1
 7s1
 3i0
-3o2
+3o1
 4s2
 3refacao1=putrefação
 8ta0
@@ -74790,7 +74608,9 @@
 4e0
 5nta2
 8o1=quarentão
-7ena2
+8s0
+7e0
+8na2
 7oes1=quarentões
 8na1
 5sma2
@@ -74835,6 +74655,7 @@
 4rilhao0=quatrilhão
 8o0
 5o2
+6s1
 2bits0
 2e2
 3bra2
@@ -75151,6 +74972,7 @@
 5s2
 5tons1
 5volt0
+9s0
 5watt1
 9s1
 3mbanda0
@@ -75195,7 +75017,6 @@
 4ta2
 6is1
 6l2
-6na2
 6o1=quintão
 6r0
 6s2
@@ -75274,8 +75095,7 @@
 9s0
 6ete1
 9s0
-4o2
-5sana0
+4osana0
 5u1
 4unde1
 6go0
@@ -75407,8 +75227,7 @@
 3iais2
 5l2
 6ismo0
-4ne1
-5ha1
+4nha1
 4o1=rácio
 5cina1
 9m1
@@ -75511,6 +75330,7 @@
 4a1=ráfia
 4ta0
 3o0
+3ting1
 2ga1
 4s0
 3u1
@@ -75619,8 +75439,7 @@
 4s1
 3bla1
 6s0
-4o2
-5s0
+4os0
 3e1
 4ira1
 7s0
@@ -75636,8 +75455,6 @@
 7s1
 4s1
 3o2
-4na1
-4s2
 3pa2
 5nte0
 5s2
@@ -75671,8 +75488,7 @@
 9s1=randômicos
 3e1
 3ga0
-4e2
-5l2
+4el2
 5m0
 5ndo1
 6te0
@@ -75731,6 +75547,7 @@
 5es2
 5iada2
 6nho1
+9s1
 6to1
 5ola0
 8s0
@@ -75782,7 +75599,6 @@
 5s1
 5u1
 2que0
-5l2
 5ta1
 7da0
 6e2
@@ -76586,6 +76402,8 @@
 8s2
 6veis1=recebíveis
 5o2
+4cao1=receção
+5oes0=receções
 4ei0
 4ia1
 6m1
@@ -76646,6 +76464,9 @@
 6o2
 7es1=recessões
 7s1
+4tivo0
+5or1
+7es1
 3haca1=rechaça
 7da1=rechaçada
 9s1=rechaçadas
@@ -77345,7 +77166,8 @@
 8s1
 5ja1
 7m0
-3mbalado0
+3m1
+4balado0
 8r0
 6rcar0
 5olsa1
@@ -77804,7 +77626,6 @@
 9s1
 6s2
 4na2
-5e1
 5o0
 4o1=régio
 5es2=regiões
@@ -77960,6 +77781,8 @@
 9m0
 9r1
 2i2
+3a1
+4s1
 3chiana0
 3de0
 4ratado0
@@ -78042,6 +77865,7 @@
 8o0
 9u1
 6stir1
+3o0
 3ra0
 3s2
 4ado1
@@ -78577,8 +78401,6 @@
 8o1
 9s1
 6o0=renasço
-4ta2
-5o2
 3da2
 5da0
 7s1
@@ -80521,9 +80343,7 @@
 7a0
 7da0
 8o0
-2x2
 2ye0
-4s2
 2za2
 4da1
 6s0
@@ -80606,11 +80426,9 @@
 4o0=ricão
 4rdiana0
 7na0
-6o2
-7s0
+6os0
 4s2
-3e2
-4rca0
+3erca0
 3ina1
 5o1=rícino
 3o2
@@ -80640,8 +80458,7 @@
 3le2
 5s2
 3te0
-2ga1
-4da0
+2gada0
 3ida2=rígida
 6s2=rígidas
 5ez2
@@ -80692,7 +80509,6 @@
 4oes1=rincões
 3do2
 3ge0
-5r1
 4ue2
 6s1
 3ha1
@@ -80806,8 +80622,7 @@
 5l0
 6e0
 3te1
-2ta2
-4s0
+2tas0
 3inha1
 3mada1
 7s0
@@ -80863,17 +80678,14 @@
 5o1
 6s1
 3e1
-4rta2
-7s0
+4rtas0
 6inha0
 9o1
-6o2
-7s0
+6os0
 5val1
 4s1
 3le0
 5do1
-5s2
 3o2=robô
 4ao0=roboão
 4s2=robôs
@@ -81013,10 +80825,8 @@
 9o2=rodoviário
 7s2
 3rigao1=rodrigão
-6o2
-7s0
+6os0
 6ue1
-8s2
 2edor1
 6a0
 6es2
@@ -81062,7 +80872,6 @@
 3s0=róis
 2ja1
 4o1=rojão
-4s2
 4va1
 3o1
 4es1=rojões
@@ -81081,7 +80890,6 @@
 9s1
 5os0
 4ndia1=rolândia
-6o2
 5te2
 7s1
 4o1=rolão
@@ -81124,8 +80932,7 @@
 3o2
 4s2
 4u2
-2m2
-3a1=romã
+2ma1=romã
 4gem1
 4na2
 6s2
@@ -81144,7 +80951,6 @@
 8o1
 9s0
 5i2
-6a1
 6ca1=românica
 8s1=românicas
 7o1=românico
@@ -81254,8 +81060,7 @@
 7r1
 3s0
 2o1
-2que2
-5ira1
+2queira1
 8s1
 7o2
 8s1
@@ -81280,8 +81085,7 @@
 4is0
 4l1
 5es1
-5ia1=rosália
-6na1
+5ina1
 5va0
 6o1
 4ria1
@@ -81296,8 +81100,7 @@
 6o0
 5s1
 4o0
-3e2
-4a1=rósea
+3ea1=rósea
 5s0=róseas
 4ira1
 7l1
@@ -81499,7 +81302,6 @@
 4s1
 2yalties2
 6y1
-1pm2
 1ua2
 3l0
 3na0
@@ -81528,7 +81330,6 @@
 4dio0=rubídio
 4m1
 4na1
-4o1=rúbio
 4s1
 3lo1
 5s2
@@ -81559,8 +81360,7 @@
 9r2
 8os1
 3o1
-2e2
-3iro0
+2eiro0
 3la1
 5s1
 2fa0
@@ -81636,8 +81436,7 @@
 5s1
 2ja0
 2la0
-3e1
-4s2
+3es2
 3o0
 4te0
 2m2
@@ -81735,8 +81534,7 @@
 6s0
 2z1
 0saariana1
-2ba1=sabá
-4dim0
+2badim0
 5o2=sábado
 6s2=sábados
 4l0
@@ -81797,8 +81595,7 @@
 6s1
 4eis0=sabíeis
 4n1
-5a2
-6da1
+5ada1
 6s0
 5o2
 6s0
@@ -81861,6 +81658,7 @@
 5s0
 4e2
 5s1
+4inas0
 3ugal1
 5o1
 5ueiro1
@@ -81915,8 +81713,7 @@
 7tal2
 8e2
 9s2
-3ha2
-5r0
+3har0
 4e1=sachê
 5m0
 5s1=sachês
@@ -81997,7 +81794,6 @@
 6u1
 5o1
 2da1
-3e1
 3i1
 4a2
 5s1
@@ -82065,8 +81861,7 @@
 4s1
 4z1
 5es1
-3e1
-4s1
+3es1
 3ita0
 6l1
 6rio2=sagitário
@@ -82196,8 +81991,7 @@
 3e0=salé
 4iro1
 7s0
-4m1=salém
-5a1
+4ma1
 4ntino1
 4siana1
 9s1
@@ -82352,6 +82146,7 @@
 7m0
 7ndo1
 8te1
+7o1=saltitão
 7r1
 4o2
 5s2
@@ -82416,8 +82211,7 @@
 4mbaia2
 9s1
 4ngo0
-4ra1=sâmara
-5io0=samário
+4rio0=samário
 6tana1
 9o2
 5ra1
@@ -82459,10 +82253,8 @@
 4uco1
 4var1
 3pa2
-4le1
-6ado0
+4leado0
 7r0
-6s1
 4o0
 3ur0
 5ai2
@@ -82598,8 +82390,7 @@
 3ta2
 5l0
 5mente0
-5na2
-7s0
+5nas0
 6ense1
 5o1=santão
 5rem2=santarém
@@ -82613,8 +82404,7 @@
 5lmo0
 5nse1
 8s0
-4iago2
-8s0
+4iagos0
 5dade2
 9s0
 5fica1
@@ -82820,6 +82610,7 @@
 4enta0
 7o1
 8s0
+4ia0
 4o1
 3o1
 4ngue0
@@ -82999,6 +82790,8 @@
 2zonais2
 6l2
 1cabiei0
+3nner1
+7s1
 2heelita0
 4rzo0
 2one1
@@ -83389,8 +83182,7 @@
 5ro1
 7s0
 4m1
-4ne1
-5io1=selênio
+4nio1=selênio
 6ta1
 7o0
 4s1
@@ -83408,8 +83200,7 @@
 4ucida0=selêucida
 3fie2
 3im1
-4na1
-5ho2
+4nho2
 7s1
 5s0
 3jucida0=seljúcida
@@ -83571,8 +83362,7 @@
 4o2
 3e1
 4ca1=sêneca
-4gal2
-7es1=senegalês
+4gales1=senegalês
 9a1
 4scais0
 7l0
@@ -83844,7 +83634,6 @@
 4o2=serão
 4piao1=serapião
 4s2=serás
-3bia0=sérbia
 3dar0
 4es1
 3e1
@@ -84176,14 +83965,14 @@
 3y2
 1hampoo2
 7s1
+3reware1
 2iatsu1
 3gella0
 6ose0
 2op2
 4ping2
 8s2
-3rt2
-5inho1
+3rtinho1
 9s1
 5s2
 3w2
@@ -84316,7 +84105,6 @@
 5o0=sílabo
 4gem1
 4no0
-4s2
 3denafil1
 3e0
 4na0
@@ -84368,8 +84156,7 @@
 3uriano0
 3va2
 5do0
-5na2
-6o1
+5no1
 5o0=silvão
 5r0
 6es1
@@ -84381,8 +84168,7 @@
 5s1
 6tre2
 9s2
-4ia2=sílvia
-6no1
+4iano1
 5cola0=silvícola
 9s1=silvícolas
 5na1
@@ -84842,10 +84628,10 @@
 6s2
 1martfone0
 9s0
-2j1
 1nifa0
 5r1
-2obe0
+2ob1
+4e0
 4ismo0
 1oa2
 3da0
@@ -85049,6 +84835,8 @@
 9s1
 8ia1
 5s2=sócios
+3ket1
+6s1
 3o2
 4brar0=soçobrar
 6ou0=soçobrou
@@ -85101,8 +84889,7 @@
 3m1
 2fa2=sofá
 4s1=sofás
-3ia2
-4sma1
+3isma1
 7s1
 6o0
 5ta1
@@ -85558,8 +85345,7 @@
 4o1
 5s0
 3zinho1
-2o2
-3u1
+2ou1
 2pa2
 4o1=sopão
 4po1
@@ -85720,7 +85506,6 @@
 6inho1
 4o0
 2s2=sós
-3a1
 3ia1=sósia
 5s1=sósias
 3laio1
@@ -85746,6 +85531,7 @@
 5s1=sótãos
 4que2
 7s1
+4vento1
 3e0
 4r1=sóter
 5ra0
@@ -85756,8 +85542,7 @@
 7ndo0
 7r0
 6ou0
-3o2
-4s0
+3os0
 3urna1
 7s0
 6o1
@@ -85779,18 +85564,18 @@
 3ffle0=soufflé
 7s0=soufflés
 3l2
-3sa2
-5fone0
+3safone0
 5o0=sousão
 5s1
 4ense0
 3ta0
-4inho0
+4ien1
+7s1
+5nho0
 4o2
 5s0
 3venir1
 8es1
-3za2
 2va1
 4co1
 6s1
@@ -85822,10 +85607,13 @@
 2lit2
 2onsor1
 2ray2
-1ta2
+1quash1
+1ras1
+1taff2
 3linismo1
 8ta1
-3ndards2
+3nd2
+5ards2
 5s2
 3s1
 3to1
@@ -85833,15 +85621,24 @@
 2eno0
 3p2
 3reo1
-3vens2
 2igma1
-2ops1
+2op2
+4s1
 3ut1
 2ress2
-6es1
+6a0
+7da1
+9s0
+8o1
+9s1
+7r1
+6e1
+7s1
 3icto1
-4ngs1
+4ng2
+6s1
 4pper2
+3ogonoff1
 1ua2
 3bia0=suábia
 5os0=suábios
@@ -86320,7 +86117,6 @@
 3o2
 4s2
 3ralose1
-4e2
 4ose0
 3uarana0=suçuarana
 4bo1=súcubo
@@ -86374,6 +86170,7 @@
 6s2=súditos
 3o1
 4este2
+4ku1
 4rese1
 5ipara0=sudorípara
 4u0
@@ -86493,26 +86290,26 @@
 2i1
 3ca2=suíça
 5s1=suíças
-4ida2
+4ida1
 7do1
 7m1
 7ndo1
-7r2
+7r1
 8a0
 9m1
 8em0
 8ia0
-7s2
+7s1
 8se0
 7va0
-6e2
+6e1
 7i1
 7m0
 7s0
 6io1=suicídio
-8s2=suicídios
+8s1=suicídios
 6o1
-7u2
+7u1
 4o2=suíço
 5s2=suíços
 3deos0=suídeos
@@ -87107,6 +86904,7 @@
 3erano1
 8s0
 3hi2
+5s1
 3o1
 3peicao1=suspeição
 7oes0=suspeições
@@ -87384,6 +87182,7 @@
 7s0
 3jique1
 2eis0=taéis
+3kwondo1
 3l0
 3nia1
 2farel0
@@ -87419,7 +87218,6 @@
 3pa2
 5s1
 4e0
-5i1
 3ra1
 3s2
 3ta0
@@ -87477,8 +87275,7 @@
 5s1
 5u0
 3i1
-4a1=tália
-5o1=talião
+4ao1=talião
 4ba2=talibã
 6s1=talibãs
 4domida1
@@ -87521,8 +87318,7 @@
 6inho0
 6o2
 7s2
-4ra1=tâmara
-6na0
+4rana0
 6s1=tâmaras
 5eira0
 9s0
@@ -87582,8 +87378,7 @@
 5u1
 6co2
 3uz0
-2na1
-4jura1
+2najura1
 4ra0
 4s1
 4tos1=tânatos
@@ -87859,8 +87654,7 @@
 8s0=tataravós
 4s0
 4u1
-3e2
-4ando1
+3eando1
 5r1
 4ia0
 5s1=táteis
@@ -87920,7 +87714,6 @@
 3tologia1
 2va2
 4o0=tavão
-4res2
 4s1
 3erna1
 7s1
@@ -88598,8 +88391,7 @@
 6s1
 4re1=tereré
 4s2
-5a2
-6s0
+5as0
 5iano0
 6nha1
 4u0
@@ -88743,8 +88535,8 @@
 4o1
 5r2
 6es1
-6ismo2
-8ta2
+6ismo1
+8ta1
 5sa0
 7s0
 6o1
@@ -88909,6 +88701,7 @@
 3ugo1
 6s1
 2z1
+1hesaurus1
 1ia2
 3l0
 3mina1
@@ -88949,6 +88742,8 @@
 4r1
 4s1
 3io1=tício
+3ket2
+6s1
 3o2
 4es0=tições
 3una1
@@ -89345,8 +89140,7 @@
 3s1
 2ba1
 4s0
-3in1
-4ra0
+3ira0
 3oagua1=toboágua
 8s1=toboáguas
 4ga1=tobogã
@@ -89449,8 +89243,7 @@
 5s1
 3e0
 4dano0
-5o2
-6s0
+5os0
 4ra2
 6da1
 8s1
@@ -89616,8 +89409,7 @@
 6gem1
 4r1
 4s1
-3ga2
-5nes0=tonganês
+3ganes0=tonganês
 5s0
 4o1
 3ha1
@@ -89788,8 +89580,7 @@
 3ga1
 5l1
 4o1
-3i2
-4ca0=tórica
+3ica0=tórica
 4o1=tório
 4to1
 3menta2
@@ -89853,8 +89644,7 @@
 5u2
 5zelo2
 9s1
-3o2
-4idais0
+3oidais0
 7l0
 4nja0
 4ro1=tororó
@@ -89996,6 +89786,7 @@
 3ta1
 5da1
 7s1
+6eira0
 6inha0
 9o0
 6o1
@@ -90864,7 +90655,6 @@
 3va1
 5s2
 4o2
-5r2
 5s1
 6a0
 7s0
@@ -91026,8 +90816,7 @@
 4estral1
 8e2
 9s1
-3na1
-5do0
+3nado0
 7s1
 5r0
 5s0
@@ -91107,7 +90896,6 @@
 4o0
 5de0=trípode
 5lar1
-6i2=trípoli
 4s1
 5ina1
 4tico1=tríptico
@@ -91620,8 +91408,7 @@
 4e1
 4ra1
 6s0
-3e1
-4is2=túneis
+3eis2=túneis
 4l2=túnel
 4s2
 3ga1
@@ -92120,6 +91907,8 @@
 3s0
 2grade2
 7s1
+2load2
+6s1
 2o1
 3u0
 2silon0
@@ -92371,8 +92160,7 @@
 3da0
 3m0
 3s0
-2e1
-3is2=úteis
+2eis2=úteis
 3na0
 4silio1=utensílio
 9s2=utensílios
@@ -92648,8 +92436,6 @@
 6e2
 7s1
 6ia2
-7na2
-8o2
 6oes1=valentões
 7na1
 4r2
@@ -92764,7 +92550,6 @@
 5r1
 6es0
 5s0
-4erde2
 4ula2=válvula
 7do0
 9s1
@@ -92789,8 +92574,7 @@
 7smo1
 6o2
 7s2
-2n2
-3adio1=vanádio
+2nadio1=vanádio
 3da1
 5la0=vândala
 6ismo2
@@ -92803,7 +92587,6 @@
 4e1
 4o1
 3erao1=vanerão
-4ssa2
 3ga0
 4loria1
 9m1
@@ -92879,13 +92662,11 @@
 9s1
 5o2
 6s0
-4la2
 4s0
 4ta1
 6s1
 3farina1
 3ga1
-5s2
 4em2
 5ns1
 4inha2
@@ -93416,6 +93197,7 @@
 3ia1=vênia
 5is0
 5l0
+5s0=vénias
 4da0
 3ografia0
 4sa1
@@ -93469,8 +93251,7 @@
 6osa1
 8o1
 3ulas0=vênulas
-4s1=vénus
-5iana0
+4siana0
 8o0
 9s0
 2r2
@@ -93629,7 +93410,6 @@
 5z2
 6es1
 4o1
-5n2
 3o1
 4es2=verões
 4nal0
@@ -93939,8 +93719,7 @@
 4ja0
 6m0
 6r0
-4nte2
-7s0
+4ntes0
 6ina1
 9s1
 8ho1
@@ -94117,8 +93896,7 @@
 4o1
 5u0
 3na1
-3o1
-4r2
+3or2
 5a1
 6do0
 6m1
@@ -94264,6 +94042,7 @@
 5l0
 5m2
 6os1=vínhamos
+5o0=vinhão
 5s2
 5teira0
 9o1
@@ -94299,15 +94078,15 @@
 6s1=vinténs
 5s1
 2ola2
-5cao2=violação
+5cao1=violação
 6ea1=violácea
 8s0=violáceas
 7o1=violáceo
 8s0=violáceos
-6oes2=violações
-5da2
+6oes1=violações
+5da1
 7s1
-6o2
+6o1
 7r1
 8a0
 9s0
@@ -94335,18 +94114,18 @@
 7o1
 8s1
 5m1
-5ncia2=violência
-9s2=violências
-6ta2
+5ncia1=violência
+9s1=violências
+6ta1
 8da1
 9o1
 8m0
 8r1
-8s2
+8s1
 8va0
 7e1
-7o2
-8s2
+7o1
+8s1
 8u1
 5s0
 5ta2
@@ -94418,8 +94197,7 @@
 7is0
 7l1
 6dade2
-6ia2=virgínia
-8na1
+6iana1
 9o1
 7o1=virgínio
 4o1
@@ -94613,8 +94391,7 @@
 9m1
 8o1
 9u1
-2ta2
-4e1
+2tae1
 4is2
 4l2
 5icia1=vitalícia
@@ -94796,7 +94573,6 @@
 7s2
 4r1
 5es0
-1ldl0
 1oa2
 3da1
 5s0
@@ -94855,6 +94631,8 @@
 3orocas0=voçorocas
 2da1
 3ca1
+5s1
+3ka2
 5s1
 3u1
 4ns0
@@ -94999,8 +94777,7 @@
 5o2=vômito
 6s1=vômitos
 6u1
-2n2
-3da0
+2nda0
 3goles0=vôngoles
 3tade2
 7s2
@@ -95117,15 +94894,20 @@
 2gneriana0
 9o0
 2tt1
-4s2
 1eb2
-3er2
-5iana0
+3eriana0
 8o0
 3isodios0=webisódios
+3master1
+9s1
 2stern2
 7s1
+1hisky2
 1ifi2
+2ndsurf1
+2reless2
+1orkshop2
+8s2
 0xabregas0
 2cara0=xácara
 2drez2
@@ -95276,7 +95058,7 @@
 3to1
 5s1
 6o0
-2xi2
+2xizinho0
 1oco0=xocó
 2do1=xodó
 4s1=xodós
@@ -95306,8 +95088,7 @@
 2ri0
 2xo0
 0yagi1
-2ng2
-3omami1
+2nomami1
 1in1
 1oga1=yôga
 1uppie1
@@ -95336,8 +95117,7 @@
 2ma1
 3ba0
 4i1
-5a2=zâmbia
-6na0
+5ana0
 7o0
 8s0
 4o0
@@ -95375,7 +95155,6 @@
 3za0
 5ndo1
 5r0
-4ibar1
 2pe0
 4ando1
 5r0
@@ -95480,7 +95259,8 @@
 9o1=zigomático
 4to1
 6s0
-3urate1
+3uezague1
+4rate1
 8s0
 2lhao1=zilhão
 4oes1=zilhões
@@ -95529,13 +95309,11 @@
 7l1
 6o2=zodíaco
 7s0=zodíacos
-2e2
-3i0
+2ei0
 4ra1
 6s0
 3m0
-2la1
-3i1
+2li1
 3pidem1
 2mba1
 5da0
@@ -95588,6 +95366,7 @@
 7s0=zoólogos
 3m2
 4orfica0=zoomórfica
+4s0
 3nose1
 7s1
 3s1
