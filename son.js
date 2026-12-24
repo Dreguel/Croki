@@ -51,6 +51,13 @@ const Son=(()=>{
     fin:jouer(t=>[12,9,5,0].forEach((d,k)=>{marimba(t+k*.17,d,.28);ton(hz(d-24),t+k*.17,.3,.3,'triangle')})),
     record:jouer(t=>[0,4,7,12,16,19,24,28].forEach((d,k)=>{marimba(t+k*.07,d,.24);marimba(t+.62+k*.012,d+(k%2?0:12),.12)})),
     compte:jouer((t,x)=>marimba(t,note(Math.floor(x*14)),.09)),
+    rot:jouer(t=>{const o=ac.createOscillator(),l=ac.createOscillator(),lg=ac.createGain(),f=ac.createBiquadFilter(),g=ac.createGain(),D=.62;o.type='sawtooth';o.frequency.setValueAtTime(82,t);o.frequency.linearRampToValueAtTime(116,t+.16);o.frequency.exponentialRampToValueAtTime(58,t+D);l.type='square';l.frequency.setValueAtTime(31,t);l.frequency.linearRampToValueAtTime(19,t+D);lg.gain.value=26;l.connect(lg);lg.connect(o.frequency);f.type='bandpass';f.Q.value=2.2;f.frequency.setValueAtTime(320,t);f.frequency.linearRampToValueAtTime(760,t+.2);f.frequency.linearRampToValueAtTime(280,t+D);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.95,t+.04);g.gain.setValueAtTime(.95,t+D*.65);g.gain.exponentialRampToValueAtTime(.001,t+D);o.connect(f);f.connect(g);g.connect(busF);o.start(t);l.start(t);o.stop(t+D);l.stop(t+D)}),
+    rire:jouer(t=>{for(let k=0;k<6;k++){const f=620-k*38+(k%2)*50;ton(f,t+k*.105,.085,.26,'triangle',busF,f*1.45);souffle(t+k*.105,.05,.1,1800)}}),
+    trompette:jouer(t=>{[[0,392,.11],[.13,392,.11],[.26,523,.42]].forEach(([d,f,l])=>{ton(f,t+d,l,.16,'sawtooth');ton(f*1.005,t+d,l,.12,'square');ton(f*2,t+d,l*.7,.06,'triangle')})}),
+    piece:jouer((t,i)=>{ton(1568*2**(i/24),t,.07,.12,'square');ton(2093*2**(i/24),t+.05,.16,.13,'square')}),
+    frappe:jouer((t,i,n)=>{ton(150+i*16,t,.13,.55,'sine',busF,60);souffle(t,.05,.4,900+i*220);marimba(t,note(i+3),.2);if(i===n-1){ton(98,t,.55,.6,'sine',busF,38);souffle(t,.3,.35,3500,'lowpass',.7,300);[0,4,7,12].forEach(d=>marimba(t+.03,note(i+3)+d,.16))}}),
+    niveau:jouer(t=>{[0,4,7,12].forEach((d,k)=>{marimba(t+k*.09,d+7,.26);ton(hz(d-5),t+k*.09,.12,.12,'sawtooth')});[7,11,14,19].forEach(d=>{marimba(t+.42,d+7,.2);ton(hz(d-5),t+.42,.5,.07,'sawtooth')})}),
+    pop:jouer(t=>{ton(320,t,.12,.4,'sine',busF,900);souffle(t,.05,.3,1500)}),
     clic:jouer(t=>{marimba(t,7,.2);souffle(t,.02,.12,2500)})
   };
   // Petite boucle qui s'enrichit avec le combo

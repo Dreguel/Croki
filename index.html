@@ -19,12 +19,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 canvas{display:block;width:100%;height:100%;touch-action:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
+<script>/* avant Chrome 123, le contour passait par-dessus les lettres et les rendait illisibles */{const v=/Chrome\/(\d+)/.exec(navigator.userAgent);if(v&&+v[1]<123)document.documentElement.classList.add("vieux")}</script>
 <div id="scene"><canvas id="toile" aria-label="Croki"></canvas></div>
 
 <style>
 .couche{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;transition:opacity .25s}
 .couche>*,.couche button{pointer-events:auto}
-.rond{width:48px;height:48px;border-radius:16px;background:var(--plat);box-shadow:0 4px 0 var(--creux);display:grid;place-items:center;flex:none;position:relative;transition:background .5s,transform .08s}
+.rond{width:48px;height:48px;border-radius:16px;background:var(--plat);box-shadow:0 4px 0 var(--creux);display:flex;align-items:center;justify-content:center;flex:none;position:relative;transition:background .5s,transform .08s}
 .rond:active,.bouton:active{transform:translateY(4px);box-shadow:0 0 0 var(--creux)}
 .rond svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 #hud .haut{position:absolute;top:10px;left:12px;right:12px;left:max(12px,calc(50% - 300px));right:max(12px,calc(50% - 300px));display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
@@ -112,34 +113,83 @@ claude-share{--claude-background:var(--creux);--claude-color:#fff;--claude-radiu
 .choix[aria-pressed=true]{background:var(--encre);color:#fff;box-shadow:0 4px 0 #0c1428}
 .choix .t{width:58px;height:58px;margin:2px auto 8px;border-radius:15px;display:grid;place-items:center;font-size:36px;box-shadow:inset 0 4px 0 rgba(255,255,255,.55),inset 0 -5px 0 rgba(0,0,0,.18),0 3px 5px rgba(0,0,0,.25)}
 .choix small{display:block;font-size:13px;opacity:.8;font-weight:700}.choix:disabled .t{filter:grayscale(1) brightness(.75);opacity:.55}.choix{font-size:15px}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:100%}
-.trio button{background:var(--plat);box-shadow:0 5px 0 var(--creux);border-radius:20px;padding:8px 4px 7px;display:grid;justify-items:center;gap:1px;font-size:14px;font-weight:900}.trio button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--creux)}
+.trio{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;width:100%}
+.trio button{background:var(--plat);box-shadow:0 5px 0 var(--creux);border-radius:20px;padding:8px 0 7px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;font-weight:900}.trio button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--creux)}
 .trio svg{width:30px;height:30px;fill:none;stroke:var(--vif);stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round}
-#bjour{min-width:min(74vw,300px);margin-top:-1px}#bjour.fait{background:var(--plat);color:#fff}
+
 .pieces{display:inline-flex;align-items:center;gap:7px;background:var(--creux);border-radius:16px;height:44px;padding:0 14px 0 10px;font-size:20px}.pieces i{width:22px;height:22px;border-radius:50%;background:#ffc52e;box-shadow:inset 0 0 0 3px #e79a12,inset 0 0 0 5px #ffdf7a}
 .pieces.sombre{display:none;background:var(--encre);color:#fff}.essayage .pieces.sombre{display:inline-flex;margin-left:auto;margin-right:12px}
 .essayage #menu{visibility:hidden}.essayage #feuille{background:none}
-.onglets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.onglets.quatre{grid-template-columns:repeat(4,1fr)}.onglets .choix{min-height:46px;padding:6px 4px}
+.onglets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.onglets.cinq{grid-template-columns:repeat(5,1fr);gap:6px}.onglets.cinq .choix{font-size:14px;padding:6px 1px}.onglets .choix{min-height:46px;padding:6px 4px}
 #feuille .petits{grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:9px}.petits .choix{padding:6px 4px;border-radius:16px}
 .vue{height:62px;width:62px;margin:0 auto 3px;border-radius:14px;background:#fff center/cover;display:grid;place-items:center;font-size:22px;color:#a99f8a}
 .essayage #feuille .corps{max-height:50vh;overflow-y:auto}
-#bachat,#feuille .corps>.bouton{display:block;width:100%;margin-top:12px;font-size:23px;min-height:56px;padding:8px;--vif:#ffcf1f}#bachat:disabled{filter:grayscale(.8);opacity:.7}#bachat{position:sticky;bottom:6px}
+#bachat,#feuille .corps>.bouton{display:block;width:100%;margin-top:12px;font-size:23px;min-height:56px;padding:8px;--vif:#ffcf1f}#bachat:disabled{background:#e9e0cc;color:#6d6650}#bachat{position:sticky;bottom:6px}
 .champ{display:block;width:100%;margin-top:14px;font:700 16px/1.35 Nunito,sans-serif;color:var(--encre);background:#fff;border:2px solid #e6d9bd;border-radius:16px;padding:12px;resize:none;-webkit-user-select:text;user-select:text}.champ:focus{outline:3px solid #2f7df0}
 .ligne{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:9px 14px;margin-top:6px;font-size:17px}.ligne span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ligne.moi{background:#ffe27a}
 #feuille p{margin:10px 2px 0}.avis{font-size:15px;min-height:20px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:100%}
+.modes button{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;min-height:52px;border-radius:18px;background:var(--creme);color:var(--encre);box-shadow:0 5px 0 rgba(0,0,0,.26);font:400 18px/1 "Lilita One",sans-serif;padding:4px 6px}
+.modes button:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.26)}
+.modes svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.modes small{position:absolute;right:-4px;top:-8px;background:#ff5a3c;color:#fff;border-radius:11px;min-width:22px;padding:4px 7px;font:900 13px/1 Nunito,sans-serif}.modes small:empty{display:none}
+#bjour.fait{background:var(--plat);color:#fff}#bjour.fait small{background:var(--vif);color:var(--encre)}
+#bflamme svg,.flgr svg{width:26px;height:26px}#bflamme.eteinte svg,.eteinte svg{filter:grayscale(1) brightness(1.3);opacity:.75}
+.missT{display:flex;justify-content:space-between;font-size:14px;margin-top:9px}.missT b{font-weight:900}.missT span{color:var(--vif);font-weight:900}.missFin{font-size:15px;margin-top:6px}
+.mission.faite{opacity:.62}
+#rate{width:100%;padding-top:16px;display:grid;justify-items:center;gap:6px;font-size:16px;text-shadow:0 2px 0 rgba(0,0,0,.25)}#rate small{font:900 15px/1 Nunito,sans-serif;color:var(--encre);background:var(--vif);border-radius:9px;padding:5px 9px;text-shadow:none}
+#rate .tuiles{display:flex;gap:5px;justify-content:center;width:100%}#rate .tuiles b{width:calc((100% - 40px)/var(--n));max-width:42px;height:38px;border-radius:11px;background:#fffaf0;color:var(--encre);display:grid;place-items:center;font-size:24px;text-shadow:none;box-shadow:0 4px 0 rgba(0,0,0,.25);animation:tombeT .4s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes tombeT{from{transform:translateY(-26px) rotate(-14deg);opacity:0}}
+.flgr{display:flex;align-items:center;justify-content:center;gap:8px;font-size:64px}.flgr svg{width:78px;height:78px}
+#feuille .centre{text-align:center}#feuille .fort{font:400 22px/1.15 "Lilita One",sans-serif}#feuille .sous{font-weight:900;margin-top:16px}
+.paliers{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.paliers>div{background:#fff;border-radius:18px;padding:12px 6px;text-align:center;display:grid;gap:3px;align-content:start;font-size:14px}.paliers b{font-size:20px}.paliers .ok{background:#ffe27a}
+.palier{background:#fff;border-radius:16px;padding:10px 14px 11px;margin-bottom:8px;font-size:15px}.palier>div:first-child{display:flex;justify-content:space-between;gap:10px;margin-bottom:7px}.palier .jauge{background:#eadfc6}.palier .jauge i{background:#ff8a2b}.palier small{display:block;margin-top:6px;font-size:13px}
+.cad{background:#ffe27a;border-radius:16px;padding:10px 14px;margin-bottom:10px;font-weight:900;font-size:15px}
+.mots{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.mots span{background:#fff;border-radius:10px;padding:5px 9px;font-weight:900;font-size:14px}.mots .deux{background:#c9f5d6}.mots .moi{background:#ffe27a}.mots .lui{background:#d9e6ff}.mots .rar{background:#ecdcff}
+.face{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}.carte{background:#fff;border-radius:18px;padding:12px;text-align:center;display:grid;gap:2px}.carte span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.carte b{font-size:34px}.carte.gagne{background:#ffe27a}
+.bareme{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px}.bareme div{background:#fff;border-radius:12px;padding:6px 2px;text-align:center;display:grid}.bareme span{font-size:13px}.bareme b{font-size:17px}
+.duelL{width:100%;display:flex;flex-wrap:wrap;gap:0 8px;text-align:start}.duelL span{flex:1}.duelL small{order:3;width:100%;font-size:13px}.duelL.gagne{background:#d8f7e0}.duelL.perdu{background:#ffe3de}.deuxc{grid-template-columns:1fr auto}
+.evos{grid-template-columns:repeat(3,minmax(0,1fr))!important}.evos .choix{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 3px;font-size:14px;line-height:1.15}.evos .choix:disabled{opacity:.5}
+.sorte{width:30px;height:30px;border-radius:50%;background:#ffd23a;display:grid;place-items:center;font-style:normal}.sorte.g::before{content:"😜"}.sorte.b::before{content:"🔊"}.sorte.c::before{content:"🎨"}
+.zen #barre{display:none}
+.onglets.trois{grid-template-columns:repeat(3,minmax(0,1fr))}.onglets.trois .choix{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.onglets.fins .choix{min-height:40px;font-size:14px;box-shadow:none;background:#f3e8cf}.onglets.fins .choix[aria-pressed=true]{background:#ffcf1f;color:var(--encre);box-shadow:none}
+.ligne.monde{animation:glisse .32s cubic-bezier(.2,1.3,.4,1) backwards;padding:8px 12px}@keyframes glisse{from{transform:translateX(-24px);opacity:0}}
+.pod1{background:#ffedb0}.pod2{background:#edf0f6}.pod3{background:#ffe3cf}.ligne.moi{box-shadow:inset 0 0 0 3px #ff8a2b}
+.ligne.vide{height:43px;opacity:.55;animation:clig .5s infinite alternate}.trou{text-align:center;font-weight:900;letter-spacing:3px}
+.lien{display:block;width:100%;min-height:46px;margin-top:8px;font-weight:900;text-decoration:underline;text-underline-offset:3px}.choix.large{width:100%;margin-top:10px}.inscr .bouton{display:block;width:100%;margin-top:12px;font-size:23px;min-height:56px;padding:8px;--vif:#ffcf1f}select.champ{-webkit-appearance:auto;appearance:auto;min-height:50px}
+.placeM{font-weight:900;color:#fff;white-space:pre-wrap}
+/* effets */
+.volp{position:fixed;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:#ffc52e;box-shadow:inset 0 0 0 3px #e79a12,inset 0 0 0 6px #ffdf7a;z-index:9;pointer-events:none}
+.geant{position:absolute;left:0;right:0;top:33%;display:flex;justify-content:center;pointer-events:none;transition:transform .34s cubic-bezier(.6,-.3,.9,.5),opacity .34s}
+.geant b{font-size:calc(127vw/var(--n));color:var(--vif);-webkit-text-stroke:10px var(--encre);paint-order:stroke fill;animation:frappe .26s cubic-bezier(.3,1.5,.5,1) backwards;transform:rotate(var(--r))}
+@media (min-width:584px){.geant b{font-size:calc(740px/var(--n))}}
+@keyframes frappe{from{transform:translateY(-60px) scale(3.2) rotate(18deg);opacity:0}}
+.geant.part{transform:translateY(-14vh) scale(.12);opacity:0}
+.niveauSup{position:fixed;left:0;right:0;top:36%;text-align:center;font-size:clamp(46px,15vw,84px);color:var(--vif);-webkit-text-stroke:12px var(--encre);paint-order:stroke fill;pointer-events:none;z-index:8;animation:niveauA 1.9s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes niveauA{0%{transform:scale(0) rotate(-12deg)}16%{transform:scale(1.15) rotate(3deg)}24%,80%{transform:none;opacity:1}100%{transform:scale(1.4);opacity:0}}
+.bouton,.rond,.trio button,.modes button,.choix{transition:transform .28s cubic-bezier(.3,2.4,.5,1),background .3s}
+.bouton:active,.rond:active,.trio button:active,.modes button:active,.choix:active{transform:translateY(4px) scale(.95,.9);transition-duration:.05s}
+/* anciens Android : pas d'espacement automatique entre les éléments d'une ligne */
+html.vieux .pop,html.vieux #fin .record{-webkit-text-stroke:0;text-shadow:3.0px 0.0px 0 var(--encre),2.8px 1.1px 0 var(--encre),2.1px 2.1px 0 var(--encre),1.1px 2.8px 0 var(--encre),-0.0px 3.0px 0 var(--encre),-1.1px 2.8px 0 var(--encre),-2.1px 2.1px 0 var(--encre),-2.8px 1.1px 0 var(--encre),-3.0px -0.0px 0 var(--encre),-2.8px -1.1px 0 var(--encre),-2.1px -2.1px 0 var(--encre),-1.1px -2.8px 0 var(--encre),0.0px -3.0px 0 var(--encre),1.1px -2.8px 0 var(--encre),2.1px -2.1px 0 var(--encre),2.8px -1.1px 0 var(--encre)}
+html.vieux .pop.xl,html.vieux .geant b,html.vieux .niveauSup{-webkit-text-stroke:0;text-shadow:5.0px 0.0px 0 var(--encre),4.6px 1.9px 0 var(--encre),3.5px 3.5px 0 var(--encre),1.9px 4.6px 0 var(--encre),-0.0px 5.0px 0 var(--encre),-1.9px 4.6px 0 var(--encre),-3.5px 3.5px 0 var(--encre),-4.6px 1.9px 0 var(--encre),-5.0px -0.0px 0 var(--encre),-4.6px -1.9px 0 var(--encre),-3.5px -3.5px 0 var(--encre),-1.9px -4.6px 0 var(--encre),0.0px -5.0px 0 var(--encre),1.9px -4.6px 0 var(--encre),3.5px -3.5px 0 var(--encre),4.6px -1.9px 0 var(--encre)}
+@supports not (aspect-ratio:1){.nivl .jauge{margin:0 10px}.modes svg{margin-right:6px}.mots span{margin:0 6px 6px 0}#rate .tuiles b{margin:0 2px}}
 .pop.moyen{font-size:clamp(30px,9vw,50px)}
 .jour #pause{background:rgba(8,20,45,.97)}
-@media (max-height:720px){#menu h1{font-size:64px}#bjouer{min-height:60px;font-size:29px}#bjour{min-height:46px;font-size:19px}.trio svg{width:25px;height:25px}.mission{margin-top:4px;font-size:14px}.bas{gap:9px}}
+@media (max-height:720px){#menu h1{font-size:64px}#bjouer{min-height:60px;font-size:29px}.trio svg{width:25px;height:25px}.mission{margin-top:4px;font-size:14px}.bas{gap:9px}}
 @media (max-height:620px){#menu h1{font-size:54px}.bouton{min-height:56px;font-size:27px}.bouton.doux{min-height:44px;font-size:18px}.mission{margin-top:4px}.bas{gap:7px}#fin .total{font-size:52px}#fin h2{font-size:26px}}
 </style>
 <div class="couche" id="menu">
   <header>
-    <div class="rang"><button class="rond" id="lang">FR</button><span class="pieces"><i></i><b class="gros">0</b></span><claude-share></claude-share><button class="rond" id="bregl"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button></div>
+    <div class="rang"><button class="rond" id="lang">FR</button><button class="pieces" id="bflamme"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2.500-7C10 8 11 9 11.500 10 12.500 8 12.500 5 12 2z" fill="#ff7a1f"/><path d="M12 11c.5 2 3 3 3 5.500a3 3 0 0 1-6 0c0-2 2.500-3 3-5.500z" fill="#ffe04a"/></svg><b class="gros">0</b></button><span class="pieces"><i></i><b class="gros">0</b></span><claude-share></claude-share><button class="rond" id="bregl"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button></div>
     <h1 class="titre">Croki</h1>
   </header>
   <div class="bas">
     <button class="bouton" id="bjouer">Jouer</button>
-    <button class="bouton doux" id="bjour"></button>
+    <div class="modes">
+      <button id="bjour"><svg viewBox="0 0 32 32"><rect x="5" y="7" width="22" height="20" rx="4"/><path d="M5 13h22M11 4v5M21 4v5"/></svg><span></span><small></small></button>
+      <button id="bduel"><svg viewBox="0 0 32 32"><path d="M5 5l15 15M27 5L12 20M17 23l6-6M15 23l-6-6M21 21l5 5M11 21l-5 5"/></svg><span></span><small></small></button>
+      <button id="bzen"><svg viewBox="0 0 32 32"><path d="M16 26c-8 0-12-4-13-10 4 0 7 1 9 3-1-5 1-10 4-13 3 3 5 8 4 13 2-2 5-3 9-3-1 6-5 10-13 10z"/></svg><span></span></button>
+    </div>
     <div class="ombre" id="aide" style="text-align:center"></div>
     <div class="bloc">
       <div class="nivl"><b class="gros" id="mniv" style="font-size:20px"></b><div class="jauge"><i id="mxp"></i></div><span id="mrec"></span></div>
@@ -147,21 +197,23 @@ claude-share{--claude-background:var(--creux);--claude-color:#fff;--claude-radiu
     </div>
     <div class="trio">
       <button id="bdress"><svg viewBox="0 0 32 32"><path d="M6 24h20v4H6zM10 23V9h12v14M10 18h12" /></svg><span></span></button>
+      <button id="balbum"><svg viewBox="0 0 32 32"><path d="M16 8c-3-3-7-3-12-3v20c5 0 9 0 12 3 3-3 7-3 12-3V5c-5 0-9 0-12 3zM16 8v20"/></svg><span></span></button>
+      <button id="bevo"><svg viewBox="0 0 32 32"><path d="M7 14L6 5l6 4h8l6-4-1 9c2 2 2 5 2 6 0 5-5 8-11 8S5 25 5 20c0-1 0-4 2-6zM12 16v1M20 16v1M12 22c2 2 6 2 8 0"/></svg><span>Croki</span></button>
       <button id="brang"><svg viewBox="0 0 32 32"><path d="M4 28V17h8v11M12 28V8h8v20M20 28V13h8v15M2 28h28"/></svg><span></span></button>
-      <button id="bskins"><svg viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" rx="6"/><path d="M12 22l4-12 4 12M13.500 18h5"/></svg><span></span></button>
     </div>
   </div>
 </div>
 
-<div class="couche" id="pause" hidden><div class="boite"><h2 class="titre"></h2><button class="bouton" id="breprendre"></button><button class="bouton doux" id="bregl2"></button><button class="bouton doux" id="bquitter"></button></div></div>
+<div class="couche" id="pause" hidden><div class="boite"><h2 class="titre"></h2><button class="bouton" id="breprendre"></button><button class="bouton doux" id="bfinir" hidden></button><button class="bouton doux" id="bregl2"></button><button class="bouton doux" id="bquitter"></button></div></div>
 
 <div class="couche" id="fin" hidden>
   <div class="ombre"><h2 class="titre"></h2><div class="total gros">0</div><div class="info"></div></div>
   <div></div>
   <div class="bas">
+    <div id="rate" hidden></div>
     <div class="bloc"><div class="stats"><div><b class="gros" id="fmots"></b><span></span></div><div><b class="gros" id="fbest"></b><span></span></div><div><b class="gros" id="fcombo"></b><span></span></div></div>
       <div class="nivl" style="margin-top:10px"><b class="gros" id="fniv" style="font-size:20px"></b><div class="jauge"><i id="fxp"></i></div></div><div class="gains"></div></div>
-    <button class="bouton" id="brejouer"></button><button class="bouton" id="bpartage" hidden></button><button class="bouton doux" id="bmenu"></button>
+    <button class="bouton" id="brejouer"></button><button class="bouton" id="bpartage" hidden></button><button class="bouton doux" id="bcompare" hidden></button><button class="bouton doux" id="bmenu"></button>
   </div>
 </div>
 
@@ -175,5 +227,8 @@ claude-share{--claude-background:var(--creux);--claude-color:#fff;--claude-radiu
 <script src="tenues.js"></script>
 <script src="rendu.js"></script>
 <script src="social.js"></script>
+<script src="modes.js"></script>
+<script src="monde.js"></script>
+<script src="effets.js"></script>
 <script src="jeu.js"></script>
 </body></html>

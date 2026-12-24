@@ -194,7 +194,7 @@ const Rendu=(()=>{
       const f=new T.Group();f.position.set(s*.5,.17,.66);f.rotation.z=-s*.18;g.add(f);poil(f,oeuf(.29,.32,.24,0,0,16),10,.08,9);add(f,sp,rose,0,-.06,.235,.135,.115,.05);for(const x of[-.14,0,.14])add(f,sp,rose,x,.135-Math.abs(x)*.25,.215,.05,.056,.04)}
     // couronne du record
     const co=new T.Group(),or=S('#ffc52e',.2,{metalness:.55});add(co,new T.CylinderGeometry(.36,.32,.19,24,1,true),or,0,0,0).material.side=T.DoubleSide;for(let i=0;i<7;i++){const a=i/7*Math.PI*2;add(co,new T.ConeGeometry(.095,.25,8),or,Math.sin(a)*.35,.19,Math.cos(a)*.35);add(co,sp,langue,Math.sin(a)*.35,.33,Math.cos(a)*.35,.045)}co.visible=false;c.add(co);
-    Object.assign(mon,{yeux,trou,la,dents,bras,co,oreilles,houppe,queue,base:3,ouv:.15,ouvV:0,ouvC:.15,sq:1,sqV:0,cl:2,joie:0,peur:0,peurV:0,rx:0,ry:0,sx:0,saut:0,sautV:0,taille:1,tailleC:1,coY:6,cour:false,dodo:0,mache:0,vx:0});
+    Object.assign(mon,{yeux,trou,la,dents,bras,co,oreilles,houppe,queue,base:3,ouv:.15,ouvV:0,ouvC:.15,sq:1,sqV:0,cl:2,joie:0,peur:0,peurV:0,rx:0,ry:0,sx:0,saut:0,sautV:0,taille:1,tailleC:1,coY:6,cour:false,dodo:0,mache:0,vx:0,gr:null,joues:c});
   }
   function vieMonstre(dt){
     const m=mon;
@@ -209,14 +209,16 @@ const Rendu=(()=>{
     m.c.position.x=m.peurV>.01?Math.sin(t*46)*.02*m.peurV:0;const pen=Math.sin(t*(chaleur>1?9:1.3))*(chaleur>1?.1:.03);m.c.rotation.z=pen;
     let rx=Math.sin(t*.7)*.3,ry=Math.sin(t*.9+1)*.12;if(doigt){rx=Math.max(-1,Math.min(1,(doigt.x-m.sx)/2.8));ry=Math.max(-1,Math.min(.6,(doigt.y-m.base-1)/4.5))}
     const ax=m.rx;m.rx=amorti(m.rx,rx,12,dt);m.ry=amorti(m.ry,ry,12,dt);m.vx=amorti(m.vx,Math.max(-1.6,Math.min(1.6,(m.rx-ax)/Math.max(dt,.008))),8,dt);m.c.rotation.y=m.rx*.26;m.c.rotation.x=-m.ry*.12;
+    // grimace en cours : w monte puis redescend
+    let gk='',gw=0;if(m.gr){m.gr.t+=dt;const u=m.gr.t/m.gr.d;if(u>=1)m.gr=null;else{gk=m.gr.k;gw=Math.min(1,u*6,(1-u)*5);gw=gw*gw*(3-2*gw);if(gk==='toupie')m.c.rotation.y+=(u*u*(3-2*u))*Math.PI*4;if(gk==='gonfle'){const f=Math.min(1,u*1.5);m.c.scale.x*=1+.2*gw*f;m.c.scale.z*=1+.14*gw*f;m.c.scale.y*=1-.05*gw}if(gk==='clin')m.c.rotation.z-=.13*gw;if(gk==='louche')m.c.rotation.z+=Math.sin(t*9)*.05*gw;if(gk==='langue')m.c.rotation.z+=.1*gw}}
     // le poil suit le mouvement et se hérisse quand il a peur
     m.vent.set(-m.vx*.2-pen*2+Math.sin(t*1.7)*.12,Math.max(-.35,Math.min(.35,-m.sautV*.07)),0);m.uPeur.value=m.peurV;
     m.cl-=dt;if(m.cl<-.14)m.cl=1.5+Math.random()*3.5;
     const ferme=m.dodo?.95:m.cl<0?1:Math.min(.22,m.joie*.18);
-    for(const{s,y,pu,ir,no,pa,so}of m.yeux){pu.rotation.y=m.rx*.5;pu.rotation.x=-m.ry*.55;const e=1-m.peurV*.4+ch*.15;no.scale.set(.15*e,.165*e,.09);
-      pa.rotation.x=lerp(-1.2-m.peurV*.25,1,ferme);y.scale.setScalar(1+m.peurV*.13+ch*.05);
+    for(const{s,y,pu,ir,no,pa,so}of m.yeux){pu.rotation.y=m.rx*.5;pu.rotation.x=-m.ry*.55;if(gk==='louche'){pu.rotation.y=lerp(pu.rotation.y,-s*.85,gw);pu.rotation.x=lerp(pu.rotation.x,.12,gw)}const e=1-m.peurV*.4+ch*.15+(gk==='gonfle'?-.3*gw:0);no.scale.set(.15*e,.165*e,.09);
+      pa.rotation.x=lerp(-1.2-m.peurV*.25,1,gk==='clin'&&s>0?Math.max(ferme,gw):gk==='langue'?Math.max(ferme,.42*gw):gk==='clin'?Math.min(ferme,.1):ferme);y.scale.setScalar(1+m.peurV*.13+ch*.05);if(gk==='clin'&&s>0)y.scale.y*=1-.5*gw;
       so.rotation.z=Math.PI/2+s*(.12-m.peurV*.5+m.joie*.1+(m.dodo?-.3:0));so.position.y=1.77+m.peurV*.07+m.joie*.09+ch*.05-(m.dodo?.05:0)}
-    const o=m.ouv+(m.mache>0?.1+.1*Math.sin(t*26):0),oy=.07+o*.5;m.trou.scale.set(.45-o*.05,oy,.13);m.la.scale.y=.03+o*.17;m.la.position.y=-oy*.62;m.la.visible=o>.1;
+    const o=lerp(m.ouv,gk==='langue'?.5:gk==='louche'?.38:gk==='clin'?.34:gk==='gonfle'?.02:m.ouv,gw)+(m.mache>0?.1+.1*Math.sin(t*26):0),oy=.07+o*.5;m.trou.scale.set(.45-o*.05,oy,.13);m.la.scale.y=.03+o*.17;m.la.position.y=-oy*.62;m.la.visible=o>.1;m.la.position.z=.05;m.la.scale.x=.26;m.la.scale.z=.1;m.la.rotation.z=0;if(gk==='langue'||gk==='louche'){const q=gk==='langue'?gw:gw*.6;m.la.position.z=.05+.1*q;m.la.scale.x=lerp(.26,.17,q);m.la.scale.y+=.2*q;m.la.position.y-=.2*q;m.la.rotation.z=.18*q+Math.sin(t*14)*.09*q}
     for(const{o:d,x,k}of m.dents){d.position.y=x*x*1.45*oy+oy*.05-.035;d.scale.setScalar(k*Math.min(1,.55+o))}
     for(const{a,s}of m.bras)a.rotation.z=s*(m.joie*2.1+ch*.6+m.peurV*1.5+Math.sin(t*(3+chaleur*7)+s)*.12*(1+chaleur));
     for(const E of m.oreilles){const c=-E.s*(.38+m.peurV*.75-m.joie*.25-ch*.2+(m.dodo?.8:0))-pen*2-m.vx*.07+E.s*Math.max(-.4,Math.min(.4,m.sautV*.05));E.v+=((c-E.a)*120-E.v*9)*dt;E.a+=E.v*dt;E.o.rotation.z=E.a;E.o.rotation.x=Math.sin(t*1.9+E.s)*.05}
@@ -294,6 +296,12 @@ const Rendu=(()=>{
     liens.forEach((m,k)=>{const a=ch[k],b=ch[k+1];m.visible=!!b;if(b){const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy);m.position.set((a.x+b.x)/2,(a.y+b.y)/2,.85);m.scale.set(1,L,1);m.rotation.z=Math.atan2(dy,dx)-Math.PI/2}});
   }
 
+  // les tuiles voisines s'enfoncent un peu quand on en touche une
+  function onde(u,f=1){if(calme)return;for(const w of tuiles)if(w!==u&&w.pret&&!w.choisi&&Math.abs(w.x-u.x)<PAS*1.5&&Math.abs(w.y-u.y)<PAS*1.5)w.vs-=1.9*f}
+  // et tout le plateau est soufflé autour d'un mot avalé
+  function souffle(u,f=1){if(calme)return;for(const w of tuiles)if(w.pret){const dx=w.x-u.x,d=Math.hypot(dx,w.y-u.y);w.vs-=3.2*f/(1+d*.5);w.vr+=(dx>0?-1:1)*1.6*f/(1+d*.6)}}
+  function confettis(){const p=mon.g.getWorldPosition(V3(0,0,0));p.y+=1.6;['#ff5a5f','#ffd23a','#4ad6a0','#4aa8ff','#c58bff'].forEach((c,i)=>apres(i*.06,()=>eclats(p,C(c),16,1.5)))}
+
   // ---------- effets ----------
   function eclats(p,c,n,f=1){
     if(calme)n=Math.ceil(n/4);
@@ -351,12 +359,12 @@ const Rendu=(()=>{
   }
   function caseA(p,ray2=.45){const c=Math.round(p.x/PAS+2),l=Math.round(2-p.y/PAS);if(c<0||c>4||l<0||l>4)return-1;const i=l*5+c,[x,y]=pos(i);return Math.hypot(p.x-x,p.y-y)<ray2?i:-1}
   const centre=u=>u.g.getWorldPosition(V3(0,0,0));
-  return{tenue,vignette,changer,feu(v){feuV=v;if(!v)mon.ouvC=.15},init,creer,vers,oter,lier,croquer,eclats,brille,anneau,apres,viser,caseA,centre,ecran,poserMonde,habiller:()=>tuiles.forEach(habiller),
+  return{tenue,vignette,changer,onde,souffle,confettis,feu(v){feuV=v;if(!v)mon.ouvC=.15},init,creer,vers,oter,lier,croquer,eclats,brille,anneau,apres,viser,caseA,centre,ecran,poserMonde,habiller:()=>tuiles.forEach(habiller),
     vider(){tuiles.slice().forEach(oter);file=[]},lacher(){doigt=null},surCadre(f){cadreFn=f;larg=0;taille()},
     pos2:i=>{const[x,y]=pos(i);return ecran(x,y+sol,.6)},
     place(a,b){place=[a,b]},skin(i){skin=i;tuiles.forEach(habiller)},chaleur(v){chaleur=v},menu(v){enMenu=v},secouer(v){trauma=Math.min(1,trauma+v)},ralenti(v){if(!calme)lent=v},
     indice(us){us.forEach((u,k)=>apres(k*.13,()=>{u.ph2=.5}))},trembler(us){us.forEach(u=>{u.vr+=(Math.random()<.5?-1:1)*9})},
     vague(){tuiles.forEach(u=>apres((u.i%5+(u.i/5|0))*.045,()=>{u.ph2=.5;u.vs+=4}))},
-    monstre:{joie(v=1){mon.joie=v;mon.sautV=Math.max(mon.sautV,4+v*3);mon.sqV+=2},gueule(v){mon.ouvC=v},peur(v){mon.peur=v},couronne(v){if(v&&!mon.cour)mon.coY=6;mon.cour=v},taille(v){mon.tailleC=v},dodo(v){mon.dodo=v},hoquet(){mon.sqV-=2.5},ou:()=>centre({g:mon.g})},
+    monstre:{joie(v=1){mon.joie=v;if(mon.saut<.35)mon.sautV=Math.max(mon.sautV,4+v*3);mon.sqV+=2},gueule(v){mon.ouvC=v},peur(v){mon.peur=v},couronne(v){if(v&&!mon.cour)mon.coY=6;mon.cour=v},taille(v){mon.tailleC=v},dodo(v){mon.dodo=v},grimace(k){mon.gr={k,t:0,d:k==='toupie'?1.1:1.5};if(k==='toupie'&&mon.saut<.35)mon.sautV=Math.max(mon.sautV,6);if(k==='gonfle')apres(1.42,()=>{Son.pop();mon.sqV-=2.4;brille(bouche(),'#ffffff',8,.9)})},gueuleBref(v){mon.ouvC=v;apres(.55,()=>{mon.ouvC=.15})},hoquet(){mon.sqV-=2.5},ou:()=>centre({g:mon.g})},
     get tuiles(){return tuiles},get repos(){return tuiles.every(u=>u.pret)},ren:()=>ren,etatQ:()=>[niv,ips],fluide(v){auto=!v;qualite(v?0:/Android|iPhone|iPad|Mobile/.test(navigator.userAgent)?1:2)}};
 })();

@@ -7,19 +7,19 @@ function hasard(texte){let h=1779033703;for(const c of texte)h=Math.imul(h^c.cha
 const jourFait=()=>{const j=P.jours[P.lang];return j&&j.d===aujourd()?j:null};
 const jourGarde=()=>{const r=lireLocal('gloup-partie-jour');return r&&r.lang===P.lang&&r.jour===aujourd()?r:null};
 // Les lettres qui tombent dans chaque colonne sont les mêmes pour tout le monde
-function colonnes(){
+function colonnes(graine){
   const tot=T.poids.reduce((a,x)=>a+x[1],0);
-  return[0,1,2,3,4].map(c=>{const r=hasard(aujourd()+P.lang+'col'+c);let suite=0,n=0;const f=()=>{n++;for(let e=0;;e++){let q=r()*tot,l='e';for(const[a,w]of T.poids){q-=w;if(q<=0){l=a;break}}const v=VOY.has(l);if(e<9&&(v&&suite>=1||!v&&suite<=-2))continue;suite=v?Math.max(1,suite+1):Math.min(-1,suite-1);return l}};f.lu=()=>n;return f});
+  return[0,1,2,3,4].map(c=>{const r=hasard(graine+'col'+c);let suite=0,n=0;const f=()=>{n++;for(let e=0;;e++){let q=r()*tot,l='e';for(const[a,w]of T.poids){q-=w;if(q<=0){l=a;break}}const v=VOY.has(l);if(e<9&&(v&&suite>=1||!v&&suite<=-2))continue;suite=v?Math.max(1,suite+1):Math.min(-1,suite-1);return l}};f.lu=()=>n;return f});
 }
-function grilleJour(){
-  const r=hasard(aujourd()+P.lang);let best=null;
+function grille(graine){
+  const r=hasard(graine);let best=null;
   for(let n=0;n<30;n++){const c={},g=Array.from({length:25},()=>piocher(c,r));let q=0;for(const m of Dico.resoudre(g).keys())q+=m.length>4?3:m.length>3?1.6:.7;if(!best||q>best.q)best={q,g}}
   return best.g;
 }
 function lancerJour(){
   const f=jourFait();if(f){classement('j');return}
   if(!pret)return;const r=jourGarde();if(r){nouvelle(r);return}
-  feuille(dire(T.jourN,numero(aujourd())),(a,c)=>{c.textContent='';const p=document.createElement('p');p.textContent=T.jourAide;const b=bouton(T.jouer,()=>{fermer();nouvelle(null,true)});c.append(p,b)});
+  feuille(dire(T.jourN,numero(aujourd())),(a,c)=>{c.textContent='';const p=document.createElement('p');p.textContent=T.jourAide;const b=bouton(T.jouer,()=>{fermer();nouvelle(null,'j')});c.append(p,b)});
 }
 function bouton(txt,f,cls='bouton'){const b=document.createElement('button');b.className=cls;b.textContent=txt;b.onclick=()=>{Son.demarrer();Son.clic();Son.vibre(12);f(b)};return b}
 
@@ -38,9 +38,10 @@ function message(){
   else L.push('Croki ('+P.lang.toUpperCase()+')',T.record+' : '+nf(P.rec[P.lang]||0)+' pts');
   L.push(LIEN,'CROKI-'+k+'.'+somme(k));return L.join('\n');
 }
-function copier(b){
-  if(self.CrokiApp){CrokiApp.partager(message());return}
-  const t=message(),av=b.textContent,ok=()=>{b.textContent=T.copie;setTimeout(()=>b.textContent=av,1600)};
+const copier=b=>envoyer(message(),b);
+function envoyer(t,b){
+  if(self.CrokiApp){CrokiApp.partager(t);return}
+  const av=b.textContent,ok=()=>{b.textContent=T.copie;setTimeout(()=>b.textContent=av,1600)};
   const secours=()=>{const z=document.createElement('textarea');z.className='champ';z.readOnly=true;z.rows=6;z.value=t;feuille(T.partager,(a,c)=>{c.textContent='';const p=document.createElement('p');p.textContent=T.copieKo;c.append(p,z)});z.focus();z.select()};
   try{navigator.clipboard.writeText(t).then(ok,secours)}catch(e){secours()}
 }
@@ -74,41 +75,41 @@ function rangs(){
   if(!L.length){const p=document.createElement('p');p.textContent=T.vide;z.append(p)}
   L.slice(0,50).forEach((x,i)=>{const d=document.createElement('div');d.className='ligne'+(x.moi?' moi':'');const a=document.createElement('b');a.className='gros';a.textContent=i+1;const n=document.createElement('span');n.textContent=x.n;const s=document.createElement('b');s.className='gros';s.textContent=nf(x.s);d.append(a,n,s);z.append(d)});
 }
-function classement(o){
-  onglet=o||(jourFait()?'j':'r');
-  feuille(T.classement,(a,c)=>{
-    c.textContent='';const ong=document.createElement('div');ong.className='onglets';
-    for(const[k,t]of[['j',T.auj],['r',T.records]]){const b=bouton(t,()=>classement(k),'choix');b.setAttribute('aria-pressed',k===onglet);ong.append(b)}
+function potes(c){
+    const ong=onglets2([['j',T.auj,()=>classement('j')],['r',T.records,()=>classement('r')]],onglet,'fins');
     const r=document.createElement('div');r.id='rangs';c.append(ong,r);
     const n=document.createElement('input');n.id='pseudo';n.className='champ';n.maxLength=14;n.placeholder=T.pseudo;n.setAttribute('aria-label',T.pseudo);n.value=P.pseudo;n.autocomplete='off';n.oninput=()=>{P.pseudo=n.value.trim();sauver();rangs();publier()};
     const ami=document.createElement('textarea');ami.id='ami';ami.className='champ';ami.rows=2;ami.placeholder=T.coller;ami.setAttribute('aria-label',T.coller);
-    const av=document.createElement('p');av.className='avis';ami.oninput=()=>{if(!ami.value.includes('CROKI-'))return;const m=ajouterAmi(ami.value);if(m){av.textContent=dire(T.ajoute,m.n);ami.value='';Son.accord(3);rangs()}else av.textContent=T.codeKo};
+    const av=document.createElement('p');av.className='avis';ami.oninput=()=>{if(/DUEL-/.test(ami.value)&&recevoir(ami.value))return;if(!ami.value.includes('CROKI-'))return;const m=ajouterAmi(ami.value);if(m){av.textContent=dire(T.ajoute,m.n);ami.value='';Son.accord(3);rangs()}else av.textContent=T.codeKo};
     const f=jourFait();if(f&&onglet==='j'){const p=document.createElement('p');p.className='avis';p.textContent=T.demain+(P.serie.n>1?' '+dire(T.serie,P.serie.n):'');c.append(p)}
     c.append(bouton(T.partager,copier),n,ami,av);rangs();
-  });
 }
 function rattrape(mode){const L=liste(mode),i=L.findIndex(x=>x.moi);return i>0?{n:L[i-1].n,e:L[i-1].s-L[i].s+5}:null}
 
 // ---------- dressing ----------
 let essai=null,catD='tete',vues={};
-const aMoi=(c,i)=>!i||!Tenues.L[c][i].p||!!P.achats[c+i];
+const aMoi=(c,i)=>!i||!!P.achats[c+i]||!Tenues.L[c][i].don&&!Tenues.L[c][i].p;
+function onglets(actif){
+  const o=document.createElement('div');o.className='onglets cinq';
+  for(const k of[...Tenues.cats,'tuiles']){const b=bouton(T[k],()=>{essai=null;Rendu.tenue(P.tenue);if(k==='tuiles')fSkins();else{catD=k;dressing()}},'choix');b.setAttribute('aria-pressed',k===actif);o.append(b)}
+  return o;
+}
 function dressing(){
-  essai=null;document.body.classList.add('essayage');
+  essai=null;donnerCouleurs();document.body.classList.add('essayage');
   feuille(T.dressing,(a,c)=>{
-    c.textContent='';const o=document.createElement('div');o.className='onglets quatre';
-    for(const k of Tenues.cats){const b=bouton(T[k],()=>{catD=k;essai=null;Rendu.tenue(P.tenue);dressing()},'choix');b.setAttribute('aria-pressed',k===catD);o.append(b)}
+    c.textContent='';const o=onglets(catD);
     const g=document.createElement('div');g.className='grille petits';
     Tenues.L[catD].forEach((it,i)=>{
       const b=bouton('',()=>{if(aMoi(catD,i)){essai=null;P.tenue={...P.tenue,[catD]:i};sauver();Rendu.tenue(P.tenue)}else{essai=i;Rendu.tenue({...P.tenue,[catD]:i})}Rendu.monstre.joie(.7);maj()},'choix');b.dataset.i=i;
       const t=document.createElement('div');t.className='vue';
-      if(!i)t.textContent='✕';else if(catD==='poil')t.style.background=it.k===3?'conic-gradient(#ff5d6c,#ffb02e,#ffe64a,#5fe08a,#4ab8ff,#a87bff,#ff5d6c)':it.k===1?'repeating-linear-gradient(100deg,#ff8f1f 0 9px,#40210c 9px 14px)':it.k===2?'radial-gradient(circle at 30% 35%,#5a3313 0 13%,transparent 14%),radial-gradient(circle at 70% 60%,#5a3313 0 15%,transparent 16%),radial-gradient(circle at 38% 78%,#5a3313 0 9%,transparent 10%),#f2bd55':it.c;
+      if(!i)t.textContent='✕';else if(catD==='poil')t.style.background=it.k===3?'conic-gradient(#ff5d6c,#ffb02e,#ffe64a,#5fe08a,#4ab8ff,#a87bff,#ff5d6c)':it.k===1?'repeating-linear-gradient(100deg,'+it.c+' 0 9px,#40210c 9px 14px)':it.k===2?'radial-gradient(circle at 30% 35%,#5a3313 0 13%,transparent 14%),radial-gradient(circle at 70% 60%,#5a3313 0 15%,transparent 16%),radial-gradient(circle at 38% 78%,#5a3313 0 9%,transparent 10%),'+it.c:it.c;
       else{const k=catD+i;t.style.backgroundImage='url('+(vues[k]=vues[k]||Rendu.vignette(catD,i))+')'}
       b.setAttribute('aria-label',T[catD]+' '+i);const s=document.createElement('small');b.append(t,s);g.append(b)});
-    const ach=bouton('',()=>{const it=Tenues.L[catD][essai];if(!it||P.pieces<it.p)return;P.pieces-=it.p;P.achats[catD+essai]=1;P.tenue={...P.tenue,[catD]:essai};essai=null;sauver();Son.record();Son.vibre([30,40,60]);Rendu.monstre.joie(1.4);Rendu.brille(Rendu.monstre.ou(),'#ffe27a',30,1.5,.6);maj()});ach.id='bachat';
-    const maj=()=>{pieces();g.querySelectorAll('button').forEach(b=>{const i=+b.dataset.i,m=aMoi(catD,i);b.setAttribute('aria-pressed',essai===null?P.tenue[catD]===i:essai===i);b.querySelector('small').textContent=!i?'':m?'✓':'● '+Tenues.L[catD][i].p});const it=essai!==null&&Tenues.L[catD][essai];ach.style.visibility=it?'visible':'hidden';if(it){ach.disabled=P.pieces<it.p;ach.textContent=ach.disabled?dire(T.manqueP,it.p-P.pieces):dire(T.acheter,it.p)}};
+    const ach=bouton('',()=>{const it=Tenues.L[catD][essai];if(!it||it.don||P.pieces<it.p)return;P.pieces-=it.p;P.achats[catD+essai]=1;P.tenue={...P.tenue,[catD]:essai};essai=null;sauver();Son.record();Son.vibre([30,40,60]);Rendu.monstre.joie(1.4);Rendu.brille(Rendu.monstre.ou(),'#ffe27a',30,1.5,.6);maj()});ach.id='bachat';
+    const maj=()=>{pieces();g.querySelectorAll('button').forEach(b=>{const i=+b.dataset.i,m=aMoi(catD,i);b.setAttribute('aria-pressed',essai===null?P.tenue[catD]===i:essai===i);b.querySelector('small').textContent=!i?'':m?'✓':Tenues.L[catD][i].don?'🔒':'● '+Tenues.L[catD][i].p});const it=essai!==null&&Tenues.L[catD][essai];ach.style.visibility=it?'visible':'hidden';if(it&&it.don){ach.disabled=true;ach.textContent=T.don[it.don]}else if(it){ach.disabled=P.pieces<it.p;ach.textContent=ach.disabled?dire(T.manqueP,it.p-P.pieces):dire(T.acheter,it.p)}};
     c.append(o,g,ach);maj();
   });
   const r=$('#feuille>div').getBoundingClientRect();Rendu.place(70,innerHeight-$('#feuille>div').offsetHeight-2);
 }
 function finDressing(){if(!document.body.classList.contains('essayage'))return;document.body.classList.remove('essayage');Rendu.tenue(P.tenue);essai=null}
-function pieces(){document.querySelectorAll('.pieces b').forEach(b=>b.textContent=nf(P.pieces))}
+function pieces(){piecesVues=P.pieces;tourP++;document.querySelectorAll('.pieces:not(#bflamme) b').forEach(b=>b.textContent=nf(P.pieces))}

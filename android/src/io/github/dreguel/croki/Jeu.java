@@ -19,10 +19,13 @@ import java.util.HashMap;
 
 /** L'écran du jeu : une page web servie depuis le téléphone, donc jouable sans réseau. */
 public class Jeu extends Activity {
-  private static final int APK = 2;
+  private static final int APK = 3;
   private static final String HOTE = "dreguel.github.io", CHEMIN = "/Croki/", PAGE = "https://" + HOTE + CHEMIN;
   private static final String GITHUB = "https://raw.githubusercontent.com/Dreguel/Croki/main/";
   private static final String LIEN_APK = "https://github.com/Dreguel/Croki/raw/main/Croki.apk";
+
+  /** Seule adresse extérieure que la page peut joindre : le classement. */
+  private static final String CLASSEMENT = "lhhuyysxuuiaksvtafbd.supabase.co";
 
   private WebView web;
   private SharedPreferences prefs;
@@ -86,6 +89,7 @@ public class Jeu extends Activity {
   private final class Client extends WebViewClient {
     @Override public WebResourceResponse shouldInterceptRequest(WebView w, WebResourceRequest r) {
       Uri u = r.getUrl();
+      if ("https".equals(u.getScheme()) && CLASSEMENT.equals(u.getHost())) return null;
       String p = u.getPath();
       if (HOTE.equals(u.getHost()) && p != null && p.startsWith(CHEMIN)) {
         String nom = p.substring(CHEMIN.length());
