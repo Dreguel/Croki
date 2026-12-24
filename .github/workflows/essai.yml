@@ -1,0 +1,37 @@
+name: Essai sur Android
+on:
+  push:
+    branches: [essais-android]
+permissions:
+  contents: write
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [29, 34]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Accès KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - run: pip install websocket-client
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          disable-animations: false
+          script: python3 essai.py res-${{ matrix.api }} || true
+      - name: Range les résultats
+        if: always()
+        run: |
+          mkdir -p res-${{ matrix.api }} && cp -r res-${{ matrix.api }} /tmp/r
+          git config user.name essai && git config user.email essai@users.noreply.github.com
+          git checkout --orphan r${{ matrix.api }} && git rm -rfq --cached . && find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r /tmp/r/. . && git add -A && git commit -qm "Résultats Android ${{ matrix.api }}" && git push -f origin HEAD:essais-resultats-${{ matrix.api }}
