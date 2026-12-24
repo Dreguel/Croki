@@ -1,6 +1,6 @@
 // Tous les sons sont fabriqués en direct (aucun fichier audio), plus les vibrations.
 const Son=(()=>{
-  let ac,maitre,busM,busF,bruit,ok=false;const reg={musique:true,sons:true,vibrations:true};
+  let ac,maitre,busM,busF,bruit,ok=false;const reg={musique:true,sons:true,vibrations:true,fluide:false};
   const GAMME=[0,2,4,7,9],hz=n=>261.63*2**(n/12),note=i=>GAMME[((i%5)+5)%5]+12*Math.floor(i/5);
   function demarrer(){
     if(ac){if(ac.state!=='running')ac.resume().catch(()=>{});return}
@@ -77,8 +77,14 @@ const Son=(()=>{
   const peut=typeof navigator.vibrate==='function';let etiq;
   if(!peut){etiq=document.createElement('label');const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;etiq.append(i);etiq.setAttribute('aria-hidden','true');etiq.style.cssText='position:fixed;left:0;top:0;opacity:.001;pointer-events:none;transform:scale(.1)';document.body.append(etiq)}
   const tic=()=>{try{etiq.click()}catch(e){}};
+  // en dessous de 20 ms, la plupart des moteurs de téléphone n'ont pas le temps de démarrer
   function vibre(m){
     if(!reg.vibrations)return;
+    if(peut||self.CrokiApp){
+      const l=Array.isArray(m)?m:[m],max=Math.max(...l.filter((_,i)=>i%2===0)),d=l.map((x,i)=>i%2?Math.max(30,x):Math.round(Math.max(20,x*1.5)));
+      if(self.CrokiApp&&CrokiApp.vibre){CrokiApp.vibre(d.join(','),max<=12?120:max<=25?190:255);return}
+      m=d.map((x,i)=>i%2?x:Math.max(28,x));
+    }
     if(peut){try{navigator.vibrate(m)}catch(e){}return}
     const l=Array.isArray(m)?m:[m];let t=0;
     l.forEach((d,i)=>{if(i%2===0){const n=Math.min(4,Math.ceil(d/22));for(let k=0;k<n;k++){const q=t+k*45;q?setTimeout(tic,q):tic()}}t+=d});

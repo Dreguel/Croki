@@ -19,7 +19,7 @@ async function nuage(){
     if(!window.claude||!claude.use)return;const db=await claude.use('db'),us=await claude.use('user');if(!db||!us)return;const id=await us.id();if(!id)return;
     const d=db.collection('data/users/'+id).doc('gloup'),s=await d.get();
     if(!s.exists&&s.metadata&&s.metadata.fromCache)return;
-    if(s.exists){const q=s.data();if(q&&(q.xp>P.xp||q.xp===P.xp&&q.maj>P.maj)){const l=P.lang;Object.assign(P,JSON.parse(JSON.stringify(q)));if(etat!=='menu')P.lang=l;Object.assign(Son.reg,P.regl);Son.appliquer();ecrireLocal('gloup',P);Rendu.skin(P.skin);Rendu.tenue(P.tenue);if(etat==='menu')P.lang!==l?langue(P.lang):menu()}}
+    if(s.exists){const q=s.data();if(q&&(q.xp>P.xp||q.xp===P.xp&&q.maj>P.maj)){const l=P.lang;Object.assign(P,JSON.parse(JSON.stringify(q)));if(etat!=='menu')P.lang=l;Object.assign(Son.reg,P.regl);Son.appliquer();if(Son.reg.fluide)Rendu.fluide(true);ecrireLocal('gloup',P);Rendu.skin(P.skin);Rendu.tenue(P.tenue);if(etat==='menu')P.lang!==l?langue(P.lang):menu()}}
     dbDoc=d;if(P.xp)sauver();brancher(db,id,us);
   }catch(e){}
 }
@@ -63,7 +63,7 @@ function feuille(titre,remplir){$('#feuille h2').textContent=titre;const c=$('#f
   remplir(aj,c);$('#feuille').hidden=false}
 const fermer=()=>{$('#feuille').hidden=true;finDressing();loger()};
 const fLangue=()=>feuille(T.langue,a=>{for(const l in LANGUES)a(LANGUES[l].nom,l===P.lang,()=>{fermer();if(l!==P.lang){langue(l).then(sauver)}})});
-const fRegl=()=>feuille(T.reglages,(a,c)=>{for(const k of['musique','sons','vibrations'])a(T[k],Son.reg[k],()=>{Son.reg[k]=!Son.reg[k];Son.appliquer();sauver();if(k==='vibrations')Son.vibre(40);fRegl()});if(self.CrokiApp){const p=document.createElement('p');p.className='avis';p.textContent='Croki · version '+CrokiApp.version();c.append(p)}});
+const fRegl=()=>feuille(T.reglages,(a,c)=>{for(const k of['musique','sons','vibrations','fluide'])a(T[k],Son.reg[k],()=>{Son.reg[k]=!Son.reg[k];Son.appliquer();sauver();if(k==='vibrations')Son.vibre([60,60,120]);if(k==='fluide')Rendu.fluide(Son.reg.fluide);fRegl()});{const q=Rendu.etatQ(),p=document.createElement('p');p.className='avis';p.textContent='Croki'+(self.CrokiApp?' · version '+CrokiApp.version():'')+' · '+q[1]+' FPS · Q'+q[0];c.append(p)}});
 const fSkins=()=>feuille(T.tuiles,a=>{const n=niveau(P.xp);SKINS.forEach((s,i)=>{const t=document.createElement('div');t.className='t gros';t.style.background=s.corps[0];t.style.color=s.lettre;t.textContent='G';a(T.skins[i],i===P.skin,()=>{P.skin=i;Rendu.skin(i);sauver();fSkins()},{t,bloque:n<s.niv,sous:n<s.niv?dire(T.niv,s.niv):''})})});
 
 // ---------- grille ----------
@@ -116,7 +116,7 @@ function nouvelle(r,jour){
 function remplirTuto(){let ok=0;for(let n=0;n<40&&!ok;n++){Rendu.vider();G.g.fill(null);G.dTombe=.2;remplir(30,26);ok=[...Dico.resoudre(G.g.map(lue)).keys()].some(m=>m.length===4)}G.dTombe=0}
 function exporter(){return{lang:P.lang,jour:G.jour,col:G.colo&&G.colo.map(f=>f.lu()),g:G.g.map(u=>[u.l,u.type==='vite'?'':u.type]),...Object.fromEntries(['score','faim','vus','motsN','best','monde','mange','mel','chance','t','comboM','xp','recA','battu','lens','or'].map(k=>[k,G[k]]))}}
 function garderJour(){if(G.g.every(Boolean))ecrireLocal('gloup-partie-jour',exporter())}
-const garder=()=>{if(G&&(etat==='jeu'||etat==='pause')&&!G.fini&&G.g.every(Boolean)){if(G.jour)garderJour();else if(G.motsN)ecrireLocal('gloup-partie',exporter())}};
+var garder=()=>{if(G&&(etat==='jeu'||etat==='pause')&&!G.fini&&G.g.every(Boolean)){if(G.jour)garderJour();else if(G.motsN)ecrireLocal('gloup-partie',exporter())}};
 
 function majHud(){$('#nbmel').textContent=G.mel;$('#bmel').style.opacity=G.mel?1:.45;$('#monde b').textContent=G.monde;$('#score span').textContent=G.jour?dire(T.jourN,numero(G.jour)):G.recA?T.record+' '+nf(Math.max(G.recA,G.score)):'';$('#combo b').textContent='×'+G.combo;$('#combo').style.opacity=G.combo>1?1:0}
 function pop(txt,{cls='',x=.5,y=.4,px}={}){const d=document.createElement('div');d.className='pop gros '+cls;d.textContent=txt;d.style.left=px?px[0]+'px':x*100+'%';d.style.top=px?px[1]+'px':y*100+'%';$('#pops').append(d);setTimeout(()=>d.remove(),2700)}
@@ -285,7 +285,7 @@ addEventListener('pagehide',garder);
 
 // ---------- démarrage ----------
 Object.assign(Son.reg,P.regl);
-Rendu.init(toile);const placer=o=>{const r=o.unite;$('#barre').style.top=o.plat+4+'px';$('#barre').style.setProperty('--large',r*5.6+'px');$('#mot').style.top=o.plat-5+'px';$('#combo').style.top=$('#monde').style.top=o.monstre-34+'px';loger()};placer.pas=pas;Rendu.surCadre(placer);
+Rendu.init(toile);if(Son.reg.fluide)Rendu.fluide(true);const placer=o=>{const r=o.unite;$('#barre').style.top=o.plat+4+'px';$('#barre').style.setProperty('--large',r*5.6+'px');$('#mot').style.top=o.plat-5+'px';$('#combo').style.top=$('#monde').style.top=o.monstre-34+'px';loger()};placer.pas=pas;Rendu.surCadre(placer);
 Rendu.skin(P.skin);P.tenue={tete:0,yeux:0,cou:0,poil:0,...P.tenue};Rendu.tenue(P.tenue);
 if(!LANGUES[P.lang])P.lang=(navigator.languages||[navigator.language]).map(x=>x.slice(0,2).toLowerCase()).find(x=>LANGUES[x])||'fr';
 const lancer=langue(P.lang);nuage();

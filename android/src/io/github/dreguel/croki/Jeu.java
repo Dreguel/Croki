@@ -5,8 +5,12 @@ import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
+import android.media.AudioAttributes;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.Vibrator;
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.*;
@@ -15,7 +19,7 @@ import java.util.HashMap;
 
 /** L'écran du jeu : une page web servie depuis le téléphone, donc jouable sans réseau. */
 public class Jeu extends Activity {
-  private static final int APK = 1;
+  private static final int APK = 2;
   private static final String HOTE = "dreguel.github.io", CHEMIN = "/Croki/", PAGE = "https://" + HOTE + CHEMIN;
   private static final String GITHUB = "https://raw.githubusercontent.com/Dreguel/Croki/main/";
   private static final String LIEN_APK = "https://github.com/Dreguel/Croki/raw/main/Croki.apk";
@@ -45,6 +49,8 @@ public class Jeu extends Activity {
     try { livree = Maj.analyser(Maj.lire(getAssets().open("web/version.txt"))).version; } catch (Exception e) { livree = 0; }
     choisir();
 
+    // seulement pour l'APK d'essai (outils/apk.sh avec ESSAI=1), jamais pour celui qu'on distribue
+    if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true);
     web = new WebView(this);
     web.setBackgroundColor(0xff12a0b8);
     web.setOverScrollMode(View.OVER_SCROLL_NEVER);
@@ -115,6 +121,8 @@ public class Jeu extends Activity {
       if (active != 0) prefs.edit().putInt("bonne", active).putInt("essais", 0).apply();
       runOnUiThread(new Runnable() { public void run() { appliquer(); } });
     }
+    /** motif « marche,pause,marche » en ms, force de 1 à 255 */
+    @JavascriptInterface public void vibre(String motif, int force) { vibrer(motif, force); }
     @JavascriptInterface public String version() { return String.valueOf(active == 0 ? livree : active); }
     @JavascriptInterface public void partager(final String t) {
       runOnUiThread(new Runnable() { public void run() {
@@ -122,6 +130,24 @@ public class Jeu extends Activity {
         try { startActivity(Intent.createChooser(i, null)); } catch (RuntimeException e) { /* aucune appli de partage */ }
       } });
     }
+  }
+
+  private void vibrer(String motif, int force) {
+    try {
+      Vibrator v = (Vibrator) getSystemService(VIBRATOR_SERVICE);
+      if (v == null || !v.hasVibrator()) return;
+      String[] m = motif.split(",");
+      int n = Math.min(m.length, 24), f = Math.max(1, Math.min(255, force));
+      long[] t = new long[n + 1];
+      int[] a = new int[n + 1];
+      for (int i = 0; i < n; i++) { t[i + 1] = Math.max(1, Math.min(400, Long.parseLong(m[i].trim()))); a[i + 1] = i % 2 == 0 ? f : 0; }
+      AudioAttributes u = new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build();
+      if (Build.VERSION.SDK_INT >= 26) {
+        Class<?> c = Class.forName("android.os.VibrationEffect");
+        Object e = c.getMethod("createWaveform", long[].class, int[].class, int.class).invoke(null, t, a, -1);
+        Vibrator.class.getMethod("vibrate", c, AudioAttributes.class).invoke(v, e, u);
+      } else v.vibrate(t, -1, u);
+    } catch (Exception e) { /* pas de vibreur utilisable */ }
   }
 
   private void ouvrirLien(String url) {

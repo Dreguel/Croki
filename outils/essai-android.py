@@ -1,0 +1,58 @@
+import subprocess as sp,sys,os,json,time,urllib.request,traceback
+import websocket
+R=sys.argv[1];os.makedirs(R,exist_ok=True);J=open(R+'/journal.txt','w')
+def dit(*a):print(*a,flush=True);print(*a,file=J,flush=True)
+def adb(*a,b=False,t=90):
+    p=sp.run(['adb',*a],capture_output=True,timeout=t);return p.stdout if b else (p.stdout+p.stderr).decode(errors='replace')
+def cap(n):
+    d=adb('exec-out','screencap','-p',b=True);open(f'{R}/{n}.png','wb').write(d);dit('capture',n,len(d))
+P='io.github.dreguel.croki'
+def ouvrir():
+    pid=adb('shell','pidof',P).strip();adb('forward','tcp:9222',f'localabstract:webview_devtools_remote_{pid}')
+    for _ in range(30):
+        try:
+            l=json.load(urllib.request.urlopen('http://127.0.0.1:9222/json',timeout=5));u=[x for x in l if x['type']=='page'][0]['webSocketDebuggerUrl']
+            return websocket.create_connection(u,timeout=60,suppress_origin=True)
+        except Exception as e: err=e;time.sleep(2)
+    raise err
+n=0
+def js(w,e,attend=True):
+    global n;n+=1;w.send(json.dumps(dict(id=n,method='Runtime.evaluate',params=dict(expression=e,returnByValue=True,awaitPromise=True))))
+    while 1:
+        m=json.loads(w.recv())
+        if m.get('id')==n: r=m['result'];return r['result'].get('value') if 'exceptionDetails' not in r else 'ERREUR '+json.dumps(r['exceptionDetails'])[:600]
+try:
+    adb('logcat','-c');dit(adb('install','-r','essai.apk',t=300));dit(adb('shell','wm','size'))
+    adb('shell','settings','put','secure','immersive_mode_confirmations','confirmed')
+    dit(adb('shell','am','start','-W','-n',P+'/.Jeu'));time.sleep(3);cap('01-lancement')
+    w=ouvrir();dit('agent',js(w,'navigator.userAgent'))
+    for _ in range(40):
+        if js(w,'typeof pret!=="undefined"&&pret') is True: break
+        time.sleep(1.5)
+    dit('pret',js(w,'[pret,typeof CrokiApp.vibre,CrokiApp.version(),innerWidth,innerHeight,devicePixelRatio,JSON.stringify(Rendu.etatQ())].join()'))
+    dit('webgl',js(w,'(()=>{const g=Rendu.ren().getContext(),e=g.getExtension("WEBGL_debug_renderer_info");return [e&&g.getParameter(e.UNMASKED_RENDERER_WEBGL),g.getError(),Rendu.ren().info.programs.map(p=>p.diagnostics?JSON.stringify(p.diagnostics).slice(0,400):"").filter(Boolean).join("//")].join(" | ")})()'))
+    time.sleep(1);cap('02-menu');dit('position',js(w,'JSON.stringify(Rendu.monstre.ou())'));time.sleep(3)
+    js(w,'P.tuto=1');d=float(js(w,'devicePixelRatio'))
+    off=js(w,'0') or 0
+    # décalage de la page dans l'écran (barre d'état)
+    import re
+    haut=re.search(r'statusBars[^\n]*?\[0,0\]\[\d+,(\d+)\]',adb('shell','dumpsys','window'));H=int(haut.group(1)) if haut else 0;dit('barre',H)
+    def pt(x,y):return str(int(x*d)),str(int(y*d+H))
+    b=js(w,'(()=>{const r=$("#bjouer").getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]})()');adb('shell','input','tap',*pt(*b));time.sleep(1.2);cap('03-chute');time.sleep(6);cap('04-jeu');dit('etat',js(w,'etat'))
+    for k in range(7):
+        c=js(w,'''(()=>{if(etat!=="jeu")return null;const L=%d;let b=null;for(const[m,c]of Dico.resoudre(G.g.map(lue)))if(!b||Math.abs(m.length-L)<Math.abs(b.m.length-L))b={m,c};return b&&{m:b.m,p:b.c.map(i=>Rendu.pos2(i))}})()'''%(3+k%4))
+        if not isinstance(c,dict): dit('mot?',c);break
+        a=js(w,'G.score');p=[pt(*q) for q in c['p']]
+        cmd=' ; '.join(['input motionevent DOWN %s %s'%p[0]]+['input motionevent MOVE %s %s'%q for q in p[1:]]);adb('shell',cmd)
+        if k==1: cap('05-trace')
+        adb('shell','input motionevent UP %s %s'%p[-1])
+        if k in(2,3): cap('06-croque-%d'%k)
+        time.sleep(4);dit('mot',c['m'],a,'->',js(w,'G.score'),js(w,'JSON.stringify(Rendu.etatQ())'))
+    cap('07-apres')
+    dit('vibrations',adb('shell','dumpsys','vibrator_manager')[-1500:] if '29' not in R else adb('shell','dumpsys','vibrator')[-1500:])
+    js(w,'Rendu.monstre.joie(1.4);Rendu.feu(1)');time.sleep(1);cap('08-feu');js(w,'Rendu.feu(0)')
+    adb('shell','input','keyevent','4');time.sleep(2);cap('09-retour');dit('apres retour',js(w,'etat'))
+    adb('shell','input','keyevent','3');time.sleep(4);adb('shell','am','start','-n',P+'/.Jeu');time.sleep(4);cap('10-reprise')
+    w=ouvrir();dit('reprise',js(w,'etat'));js(w,'$("#bquitter").click()');time.sleep(3);js(w,'$("#bdress").click()');time.sleep(4);cap('11-dressing');js(w,'fermer();fRegl()');time.sleep(2);cap('12-reglages')
+except Exception: dit(traceback.format_exc());cap('99-erreur')
+open(R+'/logcat.txt','w').write('\n'.join(l for l in adb('logcat','-d').splitlines() if any(x in l for x in('chromium','AndroidRuntime','croki','Croki','ibrat','WebView')))[-60000:])

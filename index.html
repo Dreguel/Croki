@@ -15,24 +15,24 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .titre,.gros{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1}
 .ombre{text-shadow:0 3px 0 rgba(0,0,0,.22)}
 [hidden]{display:none!important}
-#scene{position:fixed;inset:0;overflow:hidden}
+#scene{position:fixed;top:0;right:0;bottom:0;left:0;overflow:hidden}
 canvas{display:block;width:100%;height:100%;touch-action:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="scene"><canvas id="toile" aria-label="Croki"></canvas></div>
 
 <style>
-.couche{position:fixed;inset:0;pointer-events:none;transition:opacity .25s}
+.couche{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;transition:opacity .25s}
 .couche>*,.couche button{pointer-events:auto}
 .rond{width:48px;height:48px;border-radius:16px;background:var(--plat);box-shadow:0 4px 0 var(--creux);display:grid;place-items:center;flex:none;position:relative;transition:background .5s,transform .08s}
 .rond:active,.bouton:active{transform:translateY(4px);box-shadow:0 0 0 var(--creux)}
 .rond svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-#hud .haut{position:absolute;top:10px;left:max(12px,calc(50% - 300px));right:max(12px,calc(50% - 300px));display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+#hud .haut{position:absolute;top:10px;left:12px;right:12px;left:max(12px,calc(50% - 300px));right:max(12px,calc(50% - 300px));display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
 #score{text-align:center;pointer-events:none}
 #score b{display:block;font-size:46px;font-variant-numeric:tabular-nums}
 #score span{font-size:15px;opacity:.95}
 #nbmel{position:absolute;right:-5px;top:-6px;min-width:22px;height:22px;border-radius:11px;background:var(--vif);color:var(--encre);font-size:14px;font-weight:900;display:grid;place-items:center}
-#barre{position:absolute;left:50%;transform:translate(-50%,-100%);width:min(86vw,var(--large,360px));height:20px;border-radius:10px;background:var(--creux);padding:4px;pointer-events:none;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+#barre{position:absolute;left:50%;transform:translate(-50%,-100%);width:86vw;max-width:var(--large,360px);height:20px;border-radius:10px;background:var(--creux);padding:4px;pointer-events:none;box-shadow:0 3px 0 rgba(0,0,0,.18)}
 #barre i{display:block;height:100%;width:100%;border-radius:6px;background:var(--vif);transform-origin:left;box-shadow:inset 0 3px 0 rgba(255,255,255,.5)}
 #barre.bas i{background:#ff4b3a;animation:clig .45s infinite alternate}
 #barre.gel i{background:#fff}
@@ -44,17 +44,17 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #mot.oui{background:#5df08a}#mot.non{background:#ff7466;color:#fff;animation:sec .3s}
 #mot small{font:900 17px Nunito,sans-serif;background:var(--encre);color:#fff;border-radius:9px;padding:4px 8px}
 @keyframes sec{25%{margin-left:-14px}50%{margin-left:14px}75%{margin-left:-8px}}
-#combo{position:absolute;right:max(12px,calc(50% - 250px));width:78px;height:78px;pointer-events:none;display:grid;place-items:center;transition:transform .2s cubic-bezier(.3,2,.5,1)}
-#combo svg,#monde svg{position:absolute;inset:0;transform:rotate(-90deg)}
+#combo{position:absolute;right:12px;right:max(12px,calc(50% - 250px));width:78px;height:78px;pointer-events:none;display:grid;place-items:center;transition:transform .2s cubic-bezier(.3,2,.5,1)}
+#combo svg,#monde svg{position:absolute;top:0;right:0;bottom:0;left:0;transform:rotate(-90deg)}
 #combo b{font-size:34px}
-#monde{position:absolute;left:max(12px,calc(50% - 250px));width:78px;height:78px;pointer-events:none;display:grid;place-items:center;text-align:center}
+#monde{position:absolute;left:12px;left:max(12px,calc(50% - 250px));width:78px;height:78px;pointer-events:none;display:grid;place-items:center;text-align:center}
 #monde b{font-size:28px;display:block}#monde span{font-size:13px;display:block}
 .pop{position:absolute;pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap;font-size:30px;animation:monte .95s cubic-bezier(.2,.9,.3,1) forwards;-webkit-text-stroke:6px var(--encre);paint-order:stroke fill}
-.pop.xl{font-size:clamp(40px,12vw,66px);animation:claque 1.15s cubic-bezier(.2,1.5,.4,1) forwards;color:var(--vif);-webkit-text-stroke-width:10px}
+.pop.xl{font-size:48px;font-size:clamp(40px,12vw,66px);animation:claque 1.15s cubic-bezier(.2,1.5,.4,1) forwards;color:var(--vif);-webkit-text-stroke-width:10px}
 .pop.xs{font-size:20px;animation-duration:1.8s}.pop.long{white-space:normal;width:min(88vw,420px);text-align:center;line-height:1.12;font-size:24px;animation-duration:2.6s}
 @keyframes monte{0%{opacity:0;margin-top:20px;scale:.4}18%{opacity:1;scale:1.2}30%{scale:1}70%{opacity:1}100%{opacity:0;margin-top:-64px}}
 @keyframes claque{0%{opacity:0;scale:2.6;rotate:-9deg}22%{opacity:1;scale:1;rotate:-4deg}75%{opacity:1;scale:1.06;rotate:-3deg}100%{opacity:0;scale:.8}}
-#alerte{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 90px 24px #ff2a1a;opacity:0;transition:opacity .3s}
+#alerte{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;box-shadow:inset 0 0 90px 24px #ff2a1a;opacity:0;transition:opacity .3s}
 #doigt{position:absolute;width:54px;height:54px;margin:-10px 0 0 -16px;pointer-events:none;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
 </style>
 <div class="couche" id="hud" hidden>
@@ -68,14 +68,14 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   <div id="combo"><svg viewBox="0 0 78 78"><circle cx="39" cy="39" r="34" fill="var(--creux)" fill-opacity=".55" stroke="var(--creux)" stroke-width="7"/><circle id="acombo" cx="39" cy="39" r="34" fill="none" stroke="var(--vif)" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg><b class="gros" style="position:relative">×1</b></div>
   <div id="barre"><i></i></div>
   <div id="mot" class="gros" hidden><span></span><small></small></div>
-  <div id="pops" style="position:absolute;inset:0;pointer-events:none"></div>
+  <div id="pops" style="position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none"></div>
   <svg id="doigt" viewBox="0 0 54 54" hidden><path d="M17 26V10a5 5 0 0 1 10 0v12l13 3c4 1 6 4 5 8l-2 9c-1 5-4 8-9 8h-7c-4 0-7-2-9-5L8 33c-2-4 3-8 6-5z" fill="#fff" stroke="#1d2a45" stroke-width="3" stroke-linejoin="round"/></svg>
 </div>
 
 <style>
 #menu{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 16px 14px;overflow-y:auto}
 #menu .rang{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:520px;gap:10px}
-#menu h1{font-size:clamp(66px,21vw,112px);margin:0;text-shadow:0 5px 0 var(--creux),0 10px 22px rgba(0,0,0,.25);-webkit-text-stroke:3px var(--creux);paint-order:stroke fill;letter-spacing:.01em}
+#menu h1{font-size:80px;font-size:clamp(66px,21vw,112px);margin:0;text-shadow:0 5px 0 var(--creux),0 10px 22px rgba(0,0,0,.25);-webkit-text-stroke:3px var(--creux);paint-order:stroke fill;letter-spacing:.01em}
 #menu header{width:100%;display:grid;justify-items:center;gap:2px}
 .bouton{font-family:"Lilita One",sans-serif;font-weight:400;font-size:32px;color:var(--encre);background:var(--vif);border-radius:24px;min-height:68px;padding:10px 44px;box-shadow:0 7px 0 rgba(0,0,0,.28),inset 0 3px 0 rgba(255,255,255,.55);transition:transform .08s}
 #bjouer{animation:pouls 1.5s ease-in-out infinite;min-width:min(74vw,300px)}
@@ -94,14 +94,14 @@ claude-share{--claude-background:var(--creux);--claude-color:#fff;--claude-radiu
 #pause{background:rgba(8,20,45,.55)}
 #fin{align-content:space-between;justify-items:center;grid-template-rows:auto 1fr auto}
 #fin h2{font-size:34px;margin:6px 0 0;text-align:center}
-#fin .total{font-size:clamp(64px,20vw,96px);text-align:center;font-variant-numeric:tabular-nums}
+#fin .total{font-size:76px;font-size:clamp(64px,20vw,96px);text-align:center;font-variant-numeric:tabular-nums}
 #fin .info{text-align:center;font-size:17px;min-height:24px}
 #fin .record{color:var(--vif);font-size:25px;-webkit-text-stroke:6px var(--encre);paint-order:stroke fill;animation:pouls .6s infinite}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
 .stats b{display:block;font-size:22px;overflow:hidden;text-overflow:ellipsis}.stats span{font-size:13px;opacity:.9}
 .gains{display:grid;gap:3px;font-size:15px;margin-top:10px;text-align:center}
 .gains .ok{color:#ffe98a}
-.boite{background:var(--creux);border-radius:28px;padding:22px;width:min(100%,360px);display:grid;gap:14px;justify-items:stretch;text-align:center}
+.boite{background:var(--creux);border-radius:28px;padding:22px;width:320px;width:min(100%,360px);display:grid;gap:14px;justify-items:stretch;text-align:center}
 .boite h2{margin:0;font-size:34px}
 #feuille{background:rgba(8,20,45,.55);display:grid;align-items:end;justify-items:center}
 #feuille>div{width:100%;max-width:540px;max-height:86%;overflow-y:auto;background:var(--creme);color:var(--encre);border-radius:28px 28px 0 0;padding:18px 16px 22px;animation:monteF .28s cubic-bezier(.2,1.2,.4,1)}

@@ -64,7 +64,7 @@ const Rendu=(()=>{
     const pm=new T.PMREMGenerator(ren);scene.environment=pm.fromScene(st,.03).texture;pm.dispose();
     scene.add(new T.HemisphereLight('#ffffff','#8a90b4',.6));
     const sol1=new T.DirectionalLight('#fff1d8',1.75);sol1.position.set(-5,8,11);sol1.castShadow=true;sol1.shadow.mapSize.set(1024,1024);
-    Object.assign(sol1.shadow.camera,{left:-6,right:6,top:8,bottom:-8,near:1,far:32});sol1.shadow.bias=-.0006;sol1.shadow.normalBias=.03;sol1.shadow.radius=5;scene.add(sol1);
+    Object.assign(sol1.shadow.camera,{left:-6,right:6,top:8,bottom:-8,near:1,far:32});sol1.shadow.bias=-.0006;sol1.shadow.normalBias=.03;sol1.shadow.radius=5;scene.add(sol1);soleil=sol1;
     // décor : rayons, halo et bulles
     fond=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{a:{value:C(MONDES[0].c1)},b:{value:C(MONDES[0].c2)},t:{value:0},h:{value:0},r:{value:1},cy:{value:.3}},
       vertexShader:'varying vec2 u;void main(){u=position.xy;gl_Position=vec4(position.xy,1.,1.);}',
@@ -104,9 +104,13 @@ const Rendu=(()=>{
     for(let i=0;i<8;i++){const m=new T.Mesh(new T.RingGeometry(.9,1,56),new T.MeshBasicMaterial({color:'#fff',transparent:true,depthWrite:false,opacity:0}));m.visible=false;m.renderOrder=7;scene.add(m);anneaux.push({m,v:0})}
     monstre();poserMonde(0,true);
     new ResizeObserver(taille).observe(canvas.parentNode);taille();
-    let av=performance.now(),lentN=0,nb=0;
-    const boucle=n=>{requestAnimationFrame(boucle);const br=Math.min(.05,(n-av)/1000);av=n;if(document.hidden)return;
-      nb++;lentN+=br;if(nb===90){if(lentN/90>.022){const r=ren.getPixelRatio();if(!leger)alleger();else if(r>1){ren.setPixelRatio(Math.max(1,r-.35));taille(true)}else if(ren.shadowMap.enabled&&lentN/90>.035){ren.shadowMap.type=T.BasicShadowMap;ren.shadowMap.needsUpdate=true}}nb=lentN=0}
+    const mobile=/Android|iPhone|iPad|Mobile/.test(navigator.userAgent);if(mobile){ren.shadowMap.type=T.PCFShadowMap;qualite(1)}
+    // après un long passage en arrière-plan, Android peut vider la mémoire de la carte graphique
+    canvas.addEventListener('webglcontextrestored',()=>{if(self.garder)self.garder();location.reload()});
+    let av=performance.now(),lentN=0,nb=0;document.addEventListener('visibilitychange',()=>{nb=lentN=0;av=performance.now()});
+    const boucle=n=>{requestAnimationFrame(boucle);const br=Math.max(0,Math.min(.05,(n-av)/1000));av=n; // l'heure de l'image peut être en retard sur av après une saccade : jamais de temps négatif
+      if(document.hidden)return;
+      nb++;lentN+=br||.016;if(nb===50){ips=Math.round(50/lentN);if(auto&&niv>0&&lentN/50>.0215)qualite(niv-1);nb=lentN=0}
       image(br)};
     requestAnimationFrame(boucle);
   }
@@ -125,28 +129,36 @@ const Rendu=(()=>{
   // Fourrure : la même forme répétée en couches de plus en plus larges, percées de brins.
   const poils=[];let leger=false;const uMotif={value:0},uTemps={value:0};
   // téléphone lent : deux fois moins de couches de poils
-  function alleger(){leger=true;for(const o of poils){const g=o.geometry,n=Math.max(5,g.instanceCount>>1),h=g.attributes.h;for(let i=0;i<n;i++)h.array[i]=i/(n-1);h.needsUpdate=true;g.instanceCount=n}}
+  let soleil,niv=2,ips=60,auto=true;
+  function qualite(q){
+    niv=q;leger=q<2;const f=[.36,.6,1][q];
+    for(const o of poils){const g=o.geometry,n=Math.max(5,Math.round(g.n0*f)),h=g.attributes.h;h.array.set(couches(n));h.needsUpdate=true;g.instanceCount=n}
+    const dp=devicePixelRatio||1;ren.setPixelRatio(q===2?Math.min(dp,2):q===1?Math.min(dp,1.6):Math.min(dp,1.15));soleil.castShadow=q>0;taille(true);
+  }
+  // couches de la plus longue à la plus courte : le téléphone évite de dessiner ce qui est caché
+  const couches=n=>Float32Array.from({length:n},(_,i)=>1-i/(n-1));
+  let grain;function bruitTex(){if(grain)return grain;const d=new Uint8Array(64*64*4);for(let i=0;i<d.length;i++)d[i]=Math.random()*256;grain=new T.DataTexture(d,64,64);grain.wrapS=grain.wrapT=T.RepeatWrapping;grain.magFilter=grain.minFilter=T.NearestFilter;grain.needsUpdate=true;return grain}
   function poil(p,geo,n,len,dens,visage=0){
     const g=new T.InstancedBufferGeometry();g.index=geo.index;g.setAttribute('position',geo.attributes.position);g.setAttribute('normal',geo.attributes.normal);g.instanceCount=n;
-    g.setAttribute('h',new T.InstancedBufferAttribute(Float32Array.from({length:n},(_,i)=>i/(n-1)),1));
-    const m=new T.ShaderMaterial({uniforms:{c:{value:mon.mc.color},v:{value:mon.mv.color},len:{value:len},d:{value:dens},vi:{value:visage},w:{value:mon.vent},mo:uMotif,tt:uTemps,peur:mon.uPeur,centre:{value:geo.centre||V3(0,0,0)}},
+    g.setAttribute('h',new T.InstancedBufferAttribute(couches(n),1));g.n0=n;
+    const m=new T.ShaderMaterial({uniforms:{c:{value:mon.mc.color},v:{value:mon.mv.color},len:{value:len},d:{value:dens},vi:{value:visage},w:{value:mon.vent},mo:uMotif,tt:uTemps,bx:{value:bruitTex()},peur:mon.uPeur,centre:{value:geo.centre||V3(0,0,0)}},
       vertexShader:`attribute float h;uniform float len,vi,peur;uniform vec3 w,centre;varying vec3 p,n;varying float k,L;
       float trou(vec2 a,vec2 b){return smoothstep(.75,1.35,length(a/b));}
       void main(){p=position-centre;k=h;L=1.;
         if(vi>.5&&position.z>0.){vec2 q=vec2(abs(position.x),position.y);L=trou(q-vec2(.37,1.3),vec2(.4,.42))*trou(q-vec2(0.,.74),vec2(.5,.3))*.85+.15;}
         float l=len*L*(1.+peur*.5);vec3 q=position+normal*h*l;q+=(vec3(0.,-.42,0.)+w)*h*h*l*(1.-peur*.8);
         n=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(q,1.);}`,
-      fragmentShader:`uniform vec3 c,v;uniform float d,vi,mo,tt;varying vec3 p,n;varying float k,L;
-      float al(vec2 q){return fract(sin(dot(q,vec2(41.3,289.1)))*43758.5);}
+      fragmentShader:`uniform vec3 c,v;uniform float d,vi,mo,tt;uniform sampler2D bx;varying vec3 p,n;varying float k,L;
+      vec4 al(vec2 q){return texture2D(bx,(q+.5)/64.);}
       void main(){vec3 a=abs(normalize(p)),s=normalize(p);vec2 u=a.z>=a.x&&a.z>=a.y?s.xy/a.z:a.y>=a.x?s.xz/a.y+7.:s.yz/a.x+13.;
-        vec2 g=u*d,i=floor(g);float r=al(i);vec2 f=fract(g)-.5-(vec2(r,al(i+3.7))-.5)*.5;
+        vec2 g=u*d,i=floor(g);vec4 al0=al(i);float r=al0.x;vec2 f=fract(g)-.5-(al0.yz-.5)*.5;
         if(k>0.&&length(f)>.62*(1.-k/(.45+.55*r)))discard;
         float ve=vi*smoothstep(.62,.42,length((p-vec3(0.,-.42,0.))*vec3(.8,1.05,0.)))*step(0.,p.z);
         vec3 b=mix(c,v,ve);
         if(mo>2.5)b=mix(.55+.45*cos(6.283*(p.y*.42+p.x*.12-tt*.18+vec3(0.,.33,.67))),v,ve*.55);
-        else if(mo>1.5){vec2 z=u*4.2,zi=floor(z);vec2 zf=fract(z)-.5-(vec2(al(zi),al(zi+5.))-.5)*.4;float R=length(zf);b=mix(b,vec3(.16,.06,.02),smoothstep(.34,.28,R)*(1.-.55*smoothstep(.17,.11,R))*(1.-ve));}
+        else if(mo>1.5){vec2 z=u*4.2,zi=floor(z);vec2 zf=fract(z)-.5-(al(zi).xy-.5)*.4;float R=length(zf);b=mix(b,vec3(.16,.06,.02),smoothstep(.34,.28,R)*(1.-.55*smoothstep(.17,.11,R))*(1.-ve));}
         else if(mo>.5)b=mix(b,vec3(.05,.02,.02),smoothstep(.45,.75,sin(p.y*13.+abs(p.x)*4.+sin(p.x*7.)*.7))*(1.-ve));float lu=dot(normalize(n),normalize(vec3(-.4,.65,.7)))*.5+.5;
-        vec3 o=b*mix(.5,1.14,k*.75+.25*(1.-L)+.1)*(.42+.82*lu);o+=b*pow(1.-max(0.,n.z),2.5)*.55*(.4+k);o=mix(o,vec3(1.),.13*k*lu*(.5+r));
+        vec3 o=b*mix(.5,1.14,k*.75+.25*(1.-L)+.1)*(.42+.82*lu);o+=b*pow(clamp(1.-n.z,0.,1.),2.5)*.55*(.4+k);o=mix(o,vec3(1.),.13*k*lu*(.5+r));
         gl_FragColor=vec4(o,1.);
         #include <colorspace_fragment>
         }`});
@@ -187,7 +199,7 @@ const Rendu=(()=>{
   function vieMonstre(dt){
     const m=mon;
     m.ouvV+=((m.ouvC-m.ouv)*260-m.ouvV*20)*dt;m.ouv=Math.max(.03,m.ouv+m.ouvV*dt);
-    m.sqV+=((1-m.sq)*190-m.sqV*11)*dt;m.sq+=m.sqV*dt;
+    m.sqV=Math.max(-3.2,Math.min(2.6,m.sqV));m.sqV+=((1-m.sq)*190-m.sqV*13)*dt;m.sq=Math.max(.78,Math.min(1.2,m.sq+m.sqV*dt));
     m.sautV-=22*dt;m.saut+=m.sautV*dt;if(m.saut<0){if(m.sautV<-2.5)m.sqV-=Math.min(3,-m.sautV*.5);m.saut=0;m.sautV=0}
     m.joie=amorti(m.joie,0,1.1,dt);m.taille=amorti(m.taille,m.tailleC,5,dt);m.peurV=amorti(m.peurV,m.peur,6,dt);m.mache=Math.max(0,m.mache-dt);
     const lu=Math.min(1.25,1+(vh-10.15)*.09),jy=sol+PAS*2.5+.27,meY=place?vh/2-place[1]*vh/haut:-1.25;
@@ -196,18 +208,18 @@ const Rendu=(()=>{
     const ch=Math.min(1,chaleurV),res=Math.sin(t*2.1)*.018*(1+chaleurV),ma=m.mache>0?Math.sin(t*26)*.035:0;m.c.scale.set(1/Math.sqrt(m.sq)-res*.5-ma*.6,m.sq+res+ma,1/Math.sqrt(m.sq)-res*.5);
     m.c.position.x=m.peurV>.01?Math.sin(t*46)*.02*m.peurV:0;const pen=Math.sin(t*(chaleur>1?9:1.3))*(chaleur>1?.1:.03);m.c.rotation.z=pen;
     let rx=Math.sin(t*.7)*.3,ry=Math.sin(t*.9+1)*.12;if(doigt){rx=Math.max(-1,Math.min(1,(doigt.x-m.sx)/2.8));ry=Math.max(-1,Math.min(.6,(doigt.y-m.base-1)/4.5))}
-    const ax=m.rx;m.rx=amorti(m.rx,rx,12,dt);m.ry=amorti(m.ry,ry,12,dt);m.vx=amorti(m.vx,(m.rx-ax)/Math.max(dt,.001),8,dt);m.c.rotation.y=m.rx*.26;m.c.rotation.x=-m.ry*.12;
+    const ax=m.rx;m.rx=amorti(m.rx,rx,12,dt);m.ry=amorti(m.ry,ry,12,dt);m.vx=amorti(m.vx,Math.max(-1.6,Math.min(1.6,(m.rx-ax)/Math.max(dt,.008))),8,dt);m.c.rotation.y=m.rx*.26;m.c.rotation.x=-m.ry*.12;
     // le poil suit le mouvement et se hérisse quand il a peur
-    m.vent.set(-m.vx*.22-pen*3+Math.sin(t*1.7)*.12,-m.sautV*.09,0);m.uPeur.value=m.peurV;
+    m.vent.set(-m.vx*.2-pen*2+Math.sin(t*1.7)*.12,Math.max(-.35,Math.min(.35,-m.sautV*.07)),0);m.uPeur.value=m.peurV;
     m.cl-=dt;if(m.cl<-.14)m.cl=1.5+Math.random()*3.5;
-    const ferme=m.dodo?.95:m.cl<0?1:Math.min(.75,m.joie*.5);
+    const ferme=m.dodo?.95:m.cl<0?1:Math.min(.22,m.joie*.18);
     for(const{s,y,pu,ir,no,pa,so}of m.yeux){pu.rotation.y=m.rx*.5;pu.rotation.x=-m.ry*.55;const e=1-m.peurV*.4+ch*.15;no.scale.set(.15*e,.165*e,.09);
       pa.rotation.x=lerp(-1.2-m.peurV*.25,1,ferme);y.scale.setScalar(1+m.peurV*.13+ch*.05);
       so.rotation.z=Math.PI/2+s*(.12-m.peurV*.5+m.joie*.1+(m.dodo?-.3:0));so.position.y=1.77+m.peurV*.07+m.joie*.09+ch*.05-(m.dodo?.05:0)}
     const o=m.ouv+(m.mache>0?.1+.1*Math.sin(t*26):0),oy=.07+o*.5;m.trou.scale.set(.45-o*.05,oy,.13);m.la.scale.y=.03+o*.17;m.la.position.y=-oy*.62;m.la.visible=o>.1;
     for(const{o:d,x,k}of m.dents){d.position.y=x*x*1.45*oy+oy*.05-.035;d.scale.setScalar(k*Math.min(1,.55+o))}
     for(const{a,s}of m.bras)a.rotation.z=s*(m.joie*2.1+ch*.6+m.peurV*1.5+Math.sin(t*(3+chaleur*7)+s)*.12*(1+chaleur));
-    for(const E of m.oreilles){const c=-E.s*(.38+m.peurV*.75-m.joie*.25-ch*.2+(m.dodo?.8:0))-pen*2-m.vx*.05+E.s*m.sautV*.05;E.v+=((c-E.a)*120-E.v*9)*dt;E.a+=E.v*dt;E.o.rotation.z=E.a;E.o.rotation.x=Math.sin(t*1.9+E.s)*.05}
+    for(const E of m.oreilles){const c=-E.s*(.38+m.peurV*.75-m.joie*.25-ch*.2+(m.dodo?.8:0))-pen*2-m.vx*.07+E.s*Math.max(-.4,Math.min(.4,m.sautV*.05));E.v+=((c-E.a)*120-E.v*9)*dt;E.a+=E.v*dt;E.o.rotation.z=E.a;E.o.rotation.x=Math.sin(t*1.9+E.s)*.05}
     m.houppe.rotation.z=m.oreilles[0].a*.35+.13;m.houppe.visible=!m.cour&&!porte.tete;if(porte.gtete)porte.gtete.visible=!m.cour;m.queue.rotation.z=-.75+Math.sin(t*(2.5+m.joie*9+chaleur*6))*(.16+m.joie*.25);
     if(feuV){feuT-=dt;if(feuT<=0){feuT=.035;const b=bouche(),i=etin.i;for(let k=0;k<2;k++){const i=etin.i;etin.p[i]={x:b.x+(Math.random()-.5)*.3,y:b.y,z:b.z+.3,vx:(Math.random()-.5)*3+m.rx*3,vy:-1.5-Math.random()*3,vz:3,v:.5+Math.random()*.3,ta:.9+Math.random()*.7};etin.p[i].d=etin.p[i].v;C(Math.random()<.5?'#ff5a1f':'#ffc21f').toArray(etin.col,i*3);etin.i=(i+1)%etin.n}etin.g.attributes.color.needsUpdate=true}m.ouvC=Math.max(m.ouvC,.6)}
     m.co.visible=m.cour;if(m.cour){m.coY=amorti(m.coY,1.98,7,dt);m.co.position.y=m.coY;m.co.rotation.y=t*.6}
@@ -302,7 +314,7 @@ const Rendu=(()=>{
     for(const a of anneaux)if(a.v>0){a.v-=dt;const k=1-Math.max(0,a.v/a.d);a.m.scale.setScalar(.3+a.r*(1-(1-k)**3));a.m.material.opacity=(1-k)*.6;a.m.visible=a.v>0}
     for(let k=vols.length;k--;){const v=vols[k];v.t+=dt/v.d;const e=Math.min(1,v.t),q=e*e*(3-2*e),b=bouche(),i=1-q;
       v.m.position.set(i*i*v.a.x+2*i*q*v.c.x+q*q*b.x,i*i*v.a.y+2*i*q*v.c.y+q*q*b.y,i*i*v.a.z+2*i*q*v.c.z+q*q*b.z);v.m.scale.setScalar(v.k*(1.25-.75*q*q));v.m.rotation.set(q*3,q*v.s*5,q*v.s*3);
-      if(e>=1){scene.remove(v.m);v.m.material.dispose();vols.splice(k,1);v.fin&&v.fin();mon.ouv=.12;mon.ouvV=6;mon.sqV+=1.1;mon.mache=.45;brille(b,'#fff2b0',4,.6,.35);if(!vols.length)mon.ouvC=.15}}
+      if(e>=1){scene.remove(v.m);v.m.material.dispose();vols.splice(k,1);v.fin&&v.fin();mon.ouv=.12;mon.ouvV=6;mon.sqV+=.8;mon.mache=.45;brille(b,'#fff2b0',vols.length>5?1:3,.8,.28);if(!vols.length)mon.ouvC=.15}}
   }
   // une tuile éclate, sa lettre file dans la gueule
   function croquer(u,delai,fin,force=1){
@@ -346,5 +358,5 @@ const Rendu=(()=>{
     indice(us){us.forEach((u,k)=>apres(k*.13,()=>{u.ph2=.5}))},trembler(us){us.forEach(u=>{u.vr+=(Math.random()<.5?-1:1)*9})},
     vague(){tuiles.forEach(u=>apres((u.i%5+(u.i/5|0))*.045,()=>{u.ph2=.5;u.vs+=4}))},
     monstre:{joie(v=1){mon.joie=v;mon.sautV=Math.max(mon.sautV,4+v*3);mon.sqV+=2},gueule(v){mon.ouvC=v},peur(v){mon.peur=v},couronne(v){if(v&&!mon.cour)mon.coY=6;mon.cour=v},taille(v){mon.tailleC=v},dodo(v){mon.dodo=v},hoquet(){mon.sqV-=2.5},ou:()=>centre({g:mon.g})},
-    get tuiles(){return tuiles},get repos(){return tuiles.every(u=>u.pret)},ren:()=>ren,alleger};
+    get tuiles(){return tuiles},get repos(){return tuiles.every(u=>u.pret)},ren:()=>ren,etatQ:()=>[niv,ips],fluide(v){auto=!v;qualite(v?0:/Android|iPhone|iPad|Mobile/.test(navigator.userAgent)?1:2)}};
 })();

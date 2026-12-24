@@ -9,8 +9,8 @@ cp version.txt "$T/assets/web/"; tail -n +3 version.txt | while read -r _ n; do 
 aapt package -f -m -J "$T/gen" -M android/AndroidManifest.xml -S android/res -I $J
 javac -nowarn -Xlint:-options -encoding UTF-8 -source 8 -target 8 -bootclasspath $J -d "$T/cls" $(find android/src "$T/gen" -name '*.java')
 dalvik-exchange --dex --min-sdk-version=24 --output="$T/classes.dex" "$T/cls"
-aapt package -f -M android/AndroidManifest.xml -S android/res -A "$T/assets" -I $J -0 arsc -F "$T/a.apk"
+aapt package -f ${ESSAI:+--debug-mode} -M android/AndroidManifest.xml -S android/res -A "$T/assets" -I $J -0 arsc -F "$T/a.apk"
 (cd "$T" && aapt add a.apk classes.dex >/dev/null)
 zipalign -f -p 4 "$T/a.apk" "$T/b.apk"
-apksigner sign --ks "$CLE" --ks-pass env:MDP --min-sdk-version 24 --out "$R/Croki.apk" "$T/b.apk"
-rm -f "$R/Croki.apk.idsig"; ls -la "$R/Croki.apk"
+apksigner sign --ks "$CLE" --ks-pass env:MDP --min-sdk-version 24 --out "${SORTIE:=$R/Croki.apk}" "$T/b.apk"
+rm -f "$SORTIE.idsig"; ls -la "$SORTIE"
