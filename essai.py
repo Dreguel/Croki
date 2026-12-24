@@ -36,7 +36,7 @@ try:
     off=js(w,'0') or 0
     # décalage de la page dans l'écran (barre d'état)
     import re
-    haut=re.search(r'statusBars[^\n]*?\[0,0\]\[\d+,(\d+)\]',adb('shell','dumpsys','window'));H=int(haut.group(1)) if haut else 0;dit('barre',H)
+    haut=re.search(r'statusBars[^\n]*?\[0,0\]\[\d+,(\d+)\]',adb('shell','dumpsys','window'));H=int(haut.group(1)) if haut else round(2400-js(w,'innerHeight')*d);dit('barre',H)
     def pt(x,y):return str(int(x*d)),str(int(y*d+H))
     # ANR du lanceur de l'émulateur : on ferme la boîte
     adb('shell','settings','put','global','hide_error_dialogs','1');adb('shell','am','broadcast','-a','android.intent.action.CLOSE_SYSTEM_DIALOGS')
@@ -64,8 +64,10 @@ try:
     tape('#bflamme');cap('20-serie');tape('#bfermer');tape('#balbum');cap('21-album');tape('#bfermer');js(w,'P.mange=25000');tape('#bevo');cap('22-croki');tape('=Langue tirée',.5);cap('23-langue');tape('#bfermer')
     tape('#brang',5);cap('24-classement');js(w,"$('#nomM').value='Test Android';$('#paysM').value='FR'");tape('=C’est parti',5);cap('25-inscrit');dit('places',js(w,'JSON.stringify(P.monde.places)'),js(w,"document.querySelectorAll('.ligne.moi').length"))
     tape('=Monde',4);cap('26-monde');tape('=Cette semaine',4);cap('27-semaine');tape('=Mon profil');tape('=Quitter le class');tape('=Sûr',5);dit('parti',js(w,'!P.monde.id'));tape('#bfermer')
-    tape('#bduel');cap('28-duel');tape('=Lancer un duel',5);js(w,"motGeant('delicieux')");time.sleep(.35);cap('29-geant');dit('duel',js(w,"[etat,!!G.duel,G.t].join()"));js(w,'G.t=89.5');time.sleep(6);cap('30-fin-duel');tape('#bmenu',2);cap('31-menu')
-    tape('#bzen');js(w,"$('#feuille').hidden||$('#feuille .corps .bouton').click()");time.sleep(5);cap('32-zen');dit('zen',js(w,'[etat,G&&G.zen].join()'));js(w,"pauser();$('#bquitter').click()");time.sleep(2);js(w,'feteNiveau(5);P.pieces+=120;gainPieces()');time.sleep(.7);cap('33-fete');dit('ERREURS JS',js(w,'JSON.stringify(ERR)'))
+    tape('#bduel');cap('28-duel');tape('=Lancer un duel',5);js(w,"motGeant('delicieux')");time.sleep(.35);cap('29-geant');dit('duel',js(w,"[etat,!!G.duel,G.t].join()"));
+    for _ in range(3): js(w,"(()=>{const c=[...Dico.resoudre(G.g.map(lue))].sort((a,b)=>b[0].length-a[0].length)[0],u=c[1].map(i=>G.g[i]);manger(u,Dico.lire(u.map(lue)))})()");time.sleep(1.2)
+    cap('29b-mots');js(w,"pop(T.duel,{cls:'xl',y:.45})");js(w,'G.t=89.5');time.sleep(9);cap('30-fin-duel');tape('#bmenu',2);cap('31-menu')
+    tape('#bzen');js(w,"$('#feuille').hidden||$('#feuille .corps .bouton').click()");time.sleep(5);cap('32-zen');dit('zen',js(w,'[etat,G&&G.zen].join()'));js(w,"pauser();$('#bquitter').click()");time.sleep(2);js(w,'feteNiveau(5);P.pieces+=120;gainPieces()');time.sleep(.3);cap('33-fete');dit('ERREURS JS',js(w,'JSON.stringify(ERR)'))
     js(w,'$("#bdress").click()');time.sleep(4);cap('11-dressing');js(w,'fermer();fRegl()');time.sleep(2);cap('12-reglages')
 except Exception: dit(traceback.format_exc());cap('99-erreur')
 open(R+'/logcat.txt','w').write('\n'.join(l for l in adb('logcat','-d').splitlines() if any(x in l for x in('chromium','AndroidRuntime','croki','Croki','ibrat','WebView')))[-60000:])
