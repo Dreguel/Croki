@@ -31,7 +31,7 @@ try:
         time.sleep(1.5)
     dit('pret',js(w,'[pret,typeof CrokiApp.vibre,CrokiApp.version(),innerWidth,innerHeight,devicePixelRatio,JSON.stringify(Rendu.etatQ())].join()'))
     dit('webgl',js(w,'(()=>{const g=Rendu.ren().getContext(),e=g.getExtension("WEBGL_debug_renderer_info");return [e&&g.getParameter(e.UNMASKED_RENDERER_WEBGL),g.getError(),Rendu.ren().info.programs.map(p=>p.diagnostics?JSON.stringify(p.diagnostics).slice(0,400):"").filter(Boolean).join("//")].join(" | ")})()'))
-    time.sleep(6);cap('02-menu')
+    time.sleep(1);cap('02-menu');dit('position',js(w,'JSON.stringify(Rendu.monstre.ou())'));time.sleep(3)
     js(w,'P.tuto=1');d=float(js(w,'devicePixelRatio'))
     off=js(w,'0') or 0
     # décalage de la page dans l'écran (barre d'état)
@@ -49,7 +49,7 @@ try:
         if k in(2,3): cap('06-croque-%d'%k)
         time.sleep(4);dit('mot',c['m'],a,'->',js(w,'G.score'),js(w,'JSON.stringify(Rendu.etatQ())'))
     cap('07-apres')
-    dit('vibrations',adb('shell','dumpsys','vibrator_manager')[-6000:] if '29' not in R else adb('shell','dumpsys','vibrator')[-6000:])
+    dit('vibrations',adb('shell','dumpsys','vibrator_manager')[-1500:] if '29' not in R else adb('shell','dumpsys','vibrator')[-1500:])
     js(w,'Rendu.monstre.joie(1.4);Rendu.feu(1)');time.sleep(1);cap('08-feu');js(w,'Rendu.feu(0)')
     adb('shell','input','keyevent','4');time.sleep(2);cap('09-retour');dit('apres retour',js(w,'etat'))
     adb('shell','input','keyevent','3');time.sleep(4);adb('shell','am','start','-n',P+'/.Jeu');time.sleep(4);cap('10-reprise')
