@@ -35,7 +35,7 @@ async function langue(l){
   const tot=T.poids.reduce((a,x)=>a+x[1],0);rare={};T.poids.forEach(([c,f])=>rare[c]=Math.min(60,Math.max(0,Math.round((3/(f/tot*100)-.7)*2)*5)));
   textes();menu();ecrireLocal('gloup',P);connus=Object.fromEntries((lireLocal('gloup-mots-'+l)||'').split(' ').filter(Boolean).map(m=>[m,1]));
   const b=$('#bjouer');b.disabled=true;b.style.fontSize='19px';b.textContent=T.charge;
-  try{await Dico.charger(l,n=>{if(P.lang===l)b.textContent=T.charge+' · '+Math.round(n/1024)+(P.lang==='fr'?' Ko':' KB')});if(P.lang!==l)return;pret=true;b.disabled=false;b.style.fontSize='';b.textContent=sauvee()?T.reprendre:T.jouer}
+  try{await Dico.charger(l,n=>{if(P.lang===l)b.textContent=T.charge+' · '+Math.round(n/1024)+(P.lang==='fr'?' Ko':' KB')});if(P.lang!==l)return;pret=true;b.disabled=false;b.style.fontSize='';b.textContent=sauvee()?T.reprendre:T.jouer;if(self.CrokiApp)CrokiApp.pret()}
   catch(e){if(P.lang===l){b.disabled=false;b.textContent=T.reessayer;$('#aide').textContent=T.erreur;$('#aide').hidden=false}}
 }
 function textes(){
@@ -63,7 +63,7 @@ function feuille(titre,remplir){$('#feuille h2').textContent=titre;const c=$('#f
   remplir(aj,c);$('#feuille').hidden=false}
 const fermer=()=>{$('#feuille').hidden=true;finDressing();loger()};
 const fLangue=()=>feuille(T.langue,a=>{for(const l in LANGUES)a(LANGUES[l].nom,l===P.lang,()=>{fermer();if(l!==P.lang){langue(l).then(sauver)}})});
-const fRegl=()=>feuille(T.reglages,a=>{for(const k of['musique','sons','vibrations'])a(T[k],Son.reg[k],()=>{Son.reg[k]=!Son.reg[k];Son.appliquer();sauver();if(k==='vibrations')Son.vibre(40);fRegl()})});
+const fRegl=()=>feuille(T.reglages,(a,c)=>{for(const k of['musique','sons','vibrations'])a(T[k],Son.reg[k],()=>{Son.reg[k]=!Son.reg[k];Son.appliquer();sauver();if(k==='vibrations')Son.vibre(40);fRegl()});if(self.CrokiApp){const p=document.createElement('p');p.className='avis';p.textContent='Croki · version '+CrokiApp.version();c.append(p)}});
 const fSkins=()=>feuille(T.tuiles,a=>{const n=niveau(P.xp);SKINS.forEach((s,i)=>{const t=document.createElement('div');t.className='t gros';t.style.background=s.corps[0];t.style.color=s.lettre;t.textContent='G';a(T.skins[i],i===P.skin,()=>{P.skin=i;Rendu.skin(i);sauver();fSkins()},{t,bloque:n<s.niv,sous:n<s.niv?dire(T.niv,s.niv):''})})});
 
 // ---------- grille ----------

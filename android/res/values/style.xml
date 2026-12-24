@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="fond">#ff12a0b8</color>
+  <style name="Croki" parent="@android:style/Theme.Material.NoActionBar">
+    <item name="android:windowBackground">@color/fond</item>
+    <item name="android:statusBarColor">#ff0f8fae</item>
+    <item name="android:navigationBarColor">#ff0f8fae</item>
+  </style>
+</resources>

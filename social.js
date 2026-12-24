@@ -23,6 +23,11 @@ function lancerJour(){
 }
 function bouton(txt,f,cls='bouton'){const b=document.createElement('button');b.className=cls;b.textContent=txt;b.onclick=()=>{Son.demarrer();Son.clic();Son.vibre(12);f(b)};return b}
 
+// ---------- appli Android ----------
+// Appelées par l'appli : bouton retour, et « puis-je recharger la page pour une mise à jour ? »
+function retour(){if(!$('#feuille').hidden){fermer();return true}if(etat==='jeu'){pauser();return true}if(etat==='pause'){$('#breprendre').click();return true}if(etat==='fin'){$('#bmenu').click();return true}return false}
+const rechargeable=()=>etat==='menu'&&$('#feuille').hidden&&pret;
+
 // ---------- partage ----------
 const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
@@ -34,6 +39,7 @@ function message(){
   L.push(LIEN,'CROKI-'+k+'.'+somme(k));return L.join('\n');
 }
 function copier(b){
+  if(self.CrokiApp){CrokiApp.partager(message());return}
   const t=message(),av=b.textContent,ok=()=>{b.textContent=T.copie;setTimeout(()=>b.textContent=av,1600)};
   const secours=()=>{const z=document.createElement('textarea');z.className='champ';z.readOnly=true;z.rows=6;z.value=t;feuille(T.partager,(a,c)=>{c.textContent='';const p=document.createElement('p');p.textContent=T.copieKo;c.append(p,z)});z.focus();z.select()};
   try{navigator.clipboard.writeText(t).then(ok,secours)}catch(e){secours()}

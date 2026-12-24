@@ -8,6 +8,15 @@ Dans GitHub : Settings → Pages → Source « Deploy from a branch » → branc
 
 Pour l'essayer sur un PC : `python -m http.server` dans ce dossier, puis http://localhost:8000
 
+## Appli Android
+
+`Croki.apk` s'installe sur Android 7 ou plus récent : https://github.com/Dreguel/Croki/raw/main/Croki.apk
+
+Le jeu est dans l'APK, donc jouable hors ligne. À l'ouverture, l'appli lit `version.txt` ici, sur la branche `main`, télécharge les fichiers qui ont changé, vérifie leur empreinte et passe à la nouvelle version. **Le dépôt doit rester public pour que ça marche.**
+
+- Mettre à jour le jeu : modifier les fichiers, lancer `python3 outils/publier.py`, puis commit et push. Sans `publier.py`, l'appli ne voit pas le changement.
+- Refaire l'APK (seulement si on touche au dossier `android/`) : augmenter `versionCode` dans le manifeste, `APK` dans `Jeu.java` et la ligne `apk` de `version.txt`, puis lancer `outils/apk.sh` avec la même clé de signature. La clé n'est pas dans ce dépôt et ne doit pas y être mise.
+
 ## Les fichiers
 
 | Fichier | Rôle |

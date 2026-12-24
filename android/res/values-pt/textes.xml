@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="maj_titre">Nova versão da app</string>
+  <string name="maj_texte">O teu progresso fica guardado.</string>
+  <string name="maj_oui">Transferir</string>
+  <string name="maj_non">Mais tarde</string>
+</resources>
