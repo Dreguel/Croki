@@ -31,6 +31,7 @@ try:
         time.sleep(1.5)
     time.sleep(5);dit('pret',js(w,'[pret,typeof CrokiApp.vibre,CrokiApp.version(),innerWidth,innerHeight,devicePixelRatio,JSON.stringify(Rendu.etatQ())].join()'))
     dit('webgl',js(w,'(()=>{const g=Rendu.ren().getContext(),e=g.getExtension("WEBGL_debug_renderer_info");return [e&&g.getParameter(e.UNMASKED_RENDERER_WEBGL),g.getError(),Rendu.ren().info.programs.map(p=>p.diagnostics?JSON.stringify(p.diagnostics).slice(0,400):"").filter(Boolean).join("//")].join(" | ")})()'))
+    time.sleep(3);dit('maj proposee',js(w,"[CrokiApp.apkDispo(),$('#maj').hidden].join()"));js(w,"$('#maj').hidden||majFermer()")
     time.sleep(1);cap('02-menu');dit('position',js(w,'JSON.stringify(Rendu.monstre.ou())'));time.sleep(3)
     js(w,'P.tuto=1');d=float(js(w,'devicePixelRatio'))
     off=js(w,'0') or 0
@@ -69,5 +70,31 @@ try:
     cap('29b-mots');js(w,"pop(T.duel,{cls:'xl',y:.45})");js(w,'G.t=89.5');time.sleep(9);cap('30-fin-duel');tape('#bmenu',2);cap('31-menu')
     tape('#bzen');js(w,"$('#feuille').hidden||$('#feuille .corps .bouton').click()");time.sleep(5);cap('32-zen');dit('zen',js(w,'[etat,G&&G.zen].join()'));js(w,"pauser();$('#bquitter').click()");time.sleep(2);js(w,'feteNiveau(5);P.pieces+=120;gainPieces()');time.sleep(.3);cap('33-fete');dit('ERREURS JS',js(w,'JSON.stringify(ERR)'))
     js(w,'$("#bdress").click()');time.sleep(4);cap('11-dressing');js(w,'fermer();fRegl()');time.sleep(2);cap('12-reglages')
+    # mise à jour de l'appli depuis l'appli
+    def ver(): return re.search(r'versionCode=(\d+)',adb('shell','dumpsys','package',P)).group(1)
+    def ecran():
+        adb('shell','uiautomator','dump','/sdcard/u.xml');return adb('shell','cat','/sdcard/u.xml')
+    def appuie(rx):
+        x=ecran();m=re.search(r'text="(?:%s)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"'%rx,x,re.I)
+        if not m: dit('pas de bouton',rx,re.findall(r'text="([^"]+)"',x)[:12]);return False
+        a=list(map(int,m.groups()));adb('shell','input','tap',str((a[0]+a[2])//2),str((a[1]+a[3])//2));return True
+    js(w,"localStorage.temoin='garde';P.pieces=777;sauver();menu();majOuvrir()");time.sleep(2);cap('40-maj');dit('avant',ver())
+    tape('#maj .bouton',2);dit('sans droit',js(w,'majE'));cap('41-droit');tape('#maj .bouton',3);cap('42-reglage')
+    adb('shell','appops','set',P,'REQUEST_INSTALL_PACKAGES','allow');adb('shell','input','keyevent','4');time.sleep(.6);cap('43-dl')
+    for k in range(20):
+        x=ecran()
+        if re.search(r'text="(Update|Install)"',x,re.I): break
+        time.sleep(2)
+    cap('44-android');dit('refus',appuie('Cancel'));time.sleep(3);w=ouvrir();dit('apres refus',js(w,'majE'));cap('45-refus')
+    tape('#maj .bouton',4)
+    for k in range(20):
+        if re.search(r'text="(Update|Install)"',ecran(),re.I): break
+        time.sleep(2)
+    dit('accord',appuie('Update|Install'))
+    for k in range(20):
+        time.sleep(2)
+        if ver()=='4': break
+    cap('46-apres');dit('version installee',ver());time.sleep(3);adb('shell','am','start','-n',P+'/.Jeu');time.sleep(12);w=ouvrir();time.sleep(4)
+    dit('relance',js(w,"[typeof pret!=='undefined'&&pret,localStorage.temoin,P.pieces,CrokiApp.apkDispo(),$('#maj').hidden].join()"));cap('47-relance')
 except Exception: dit(traceback.format_exc());cap('99-erreur')
 open(R+'/logcat.txt','w').write('\n'.join(l for l in adb('logcat','-d').splitlines() if any(x in l for x in('chromium','AndroidRuntime','croki','Croki','ibrat','WebView')))[-60000:])
