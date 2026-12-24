@@ -25,8 +25,8 @@ function bouton(txt,f,cls='bouton'){const b=document.createElement('button');b.c
 
 // ---------- appli Android ----------
 // Appelées par l'appli : bouton retour, et « puis-je recharger la page pour une mise à jour ? »
-function retour(){if(!$('#feuille').hidden){fermer();return true}if(etat==='jeu'){pauser();return true}if(etat==='pause'){$('#breprendre').click();return true}if(etat==='fin'){$('#bmenu').click();return true}return false}
-const rechargeable=()=>etat==='menu'&&$('#feuille').hidden&&pret;
+function retour(){if(!$('#maj').hidden){if(!$('#maj .doux').hidden)majFermer();return true}if(!$('#feuille').hidden){fermer();return true}if(etat==='jeu'){pauser();return true}if(etat==='pause'){$('#breprendre').click();return true}if(etat==='fin'){$('#bmenu').click();return true}return false}
+const rechargeable=()=>etat==='menu'&&$('#feuille').hidden&&$('#maj').hidden&&pret;
 
 // ---------- partage ----------
 const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');

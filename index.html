@@ -158,6 +158,18 @@ claude-share{--claude-background:var(--creux);--claude-color:#fff;--claude-radiu
 .ligne.vide{height:43px;opacity:.55;animation:clig .5s infinite alternate}.trou{text-align:center;font-weight:900;letter-spacing:3px}
 .lien{display:block;width:100%;min-height:46px;margin-top:8px;font-weight:900;text-decoration:underline;text-underline-offset:3px}.choix.large{width:100%;margin-top:10px}.inscr .bouton{display:block;width:100%;margin-top:12px;font-size:23px;min-height:56px;padding:8px;--vif:#ffcf1f}select.champ{-webkit-appearance:auto;appearance:auto;min-height:50px}
 .placeM{font-weight:900;color:#fff;white-space:pre-wrap}
+/* nouvelle version de l'appli */
+#maj{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:26px 16px 26px;text-align:center}
+#maj h2{font-size:42px;margin:0;color:var(--vif);-webkit-text-stroke:9px var(--encre);paint-order:stroke fill;animation:claqueM .5s cubic-bezier(.2,1.6,.4,1)}#maj p{margin:12px auto 0;font-size:18px;max-width:330px}
+@keyframes claqueM{from{transform:scale(0) rotate(-14deg)}}
+#maj .bas{justify-items:center;gap:14px}#maj .bouton{min-width:min(74vw,300px)}#maj>.bas>.bouton:not(.doux){animation:pouls 1.5s ease-in-out infinite}
+.avale{position:relative;width:100%;max-width:340px;height:44px;border-radius:22px;background:var(--creux);padding:6px;box-shadow:0 5px 0 rgba(0,0,0,.25);overflow:hidden}
+.avale i{display:block;height:100%;width:0;min-width:32px;border-radius:16px;background:repeating-linear-gradient(115deg,#ffcf1f 0 16px,#ffb01f 16px 32px);background-size:35.3px 100%;box-shadow:inset 0 4px 0 rgba(255,255,255,.5);transition:width .3s;animation:defile .6s linear infinite}
+@keyframes defile{to{background-position:35.3px 0}}
+.avale b{position:absolute;left:0;right:0;top:11px;font-size:22px;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.majA #menu{visibility:hidden}
+.volt{position:fixed;left:-24px;top:-24px;width:48px;height:48px;border-radius:13px;background:#fffaf0;color:var(--encre);display:flex;align-items:center;justify-content:center;font-size:29px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.14),0 4px 8px rgba(0,0,0,.2);z-index:7;pointer-events:none}
+#bregl.neuf::after{content:"";position:absolute;right:-4px;top:-4px;width:16px;height:16px;border-radius:50%;background:#ff4b3a;border:3px solid #fff}
 /* effets */
 .volp{position:fixed;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:#ffc52e;box-shadow:inset 0 0 0 3px #e79a12,inset 0 0 0 6px #ffdf7a;z-index:9;pointer-events:none}
 .geant{position:absolute;left:0;right:0;top:33%;display:flex;justify-content:center;pointer-events:none;transition:transform .34s cubic-bezier(.6,-.3,.9,.5),opacity .34s}
@@ -171,7 +183,7 @@ claude-share{--claude-background:var(--creux);--claude-color:#fff;--claude-radiu
 .bouton:active,.rond:active,.trio button:active,.modes button:active,.choix:active{transform:translateY(4px) scale(.95,.9);transition-duration:.05s}
 /* anciens Android : pas d'espacement automatique entre les éléments d'une ligne */
 html.vieux .pop,html.vieux #fin .record{-webkit-text-stroke:0;text-shadow:3.0px 0.0px 0 var(--encre),2.8px 1.1px 0 var(--encre),2.1px 2.1px 0 var(--encre),1.1px 2.8px 0 var(--encre),-0.0px 3.0px 0 var(--encre),-1.1px 2.8px 0 var(--encre),-2.1px 2.1px 0 var(--encre),-2.8px 1.1px 0 var(--encre),-3.0px -0.0px 0 var(--encre),-2.8px -1.1px 0 var(--encre),-2.1px -2.1px 0 var(--encre),-1.1px -2.8px 0 var(--encre),0.0px -3.0px 0 var(--encre),1.1px -2.8px 0 var(--encre),2.1px -2.1px 0 var(--encre),2.8px -1.1px 0 var(--encre)}
-html.vieux .pop.xl,html.vieux .geant b,html.vieux .niveauSup{-webkit-text-stroke:0;text-shadow:5.0px 0.0px 0 var(--encre),4.6px 1.9px 0 var(--encre),3.5px 3.5px 0 var(--encre),1.9px 4.6px 0 var(--encre),-0.0px 5.0px 0 var(--encre),-1.9px 4.6px 0 var(--encre),-3.5px 3.5px 0 var(--encre),-4.6px 1.9px 0 var(--encre),-5.0px -0.0px 0 var(--encre),-4.6px -1.9px 0 var(--encre),-3.5px -3.5px 0 var(--encre),-1.9px -4.6px 0 var(--encre),0.0px -5.0px 0 var(--encre),1.9px -4.6px 0 var(--encre),3.5px -3.5px 0 var(--encre),4.6px -1.9px 0 var(--encre)}
+html.vieux #maj h2,html.vieux .pop.xl,html.vieux .geant b,html.vieux .niveauSup{-webkit-text-stroke:0;text-shadow:5.0px 0.0px 0 var(--encre),4.6px 1.9px 0 var(--encre),3.5px 3.5px 0 var(--encre),1.9px 4.6px 0 var(--encre),-0.0px 5.0px 0 var(--encre),-1.9px 4.6px 0 var(--encre),-3.5px 3.5px 0 var(--encre),-4.6px 1.9px 0 var(--encre),-5.0px -0.0px 0 var(--encre),-4.6px -1.9px 0 var(--encre),-3.5px -3.5px 0 var(--encre),-1.9px -4.6px 0 var(--encre),0.0px -5.0px 0 var(--encre),1.9px -4.6px 0 var(--encre),3.5px -3.5px 0 var(--encre),4.6px -1.9px 0 var(--encre)}
 @supports not (aspect-ratio:1){.nivl .jauge{margin:0 10px}.modes svg{margin-right:6px}.mots span{margin:0 6px 6px 0}#rate .tuiles b{margin:0 2px}}
 .pop.moyen{font-size:clamp(30px,9vw,50px)}
 .jour #pause{background:rgba(8,20,45,.97)}
@@ -219,6 +231,11 @@ html.vieux .pop.xl,html.vieux .geant b,html.vieux .niveauSup{-webkit-text-stroke
 
 <div class="couche" id="feuille" hidden><div role="dialog" aria-modal="true"><header><h2 class="titre"></h2><span class="pieces sombre"><i></i><b class="gros">0</b></span><button class="rond" id="bfermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div class="corps"></div></div></div>
 
+<div class="couche" id="maj" hidden>
+  <div class="ombre"><h2 class="titre"></h2><p></p></div><div></div>
+  <div class="bas"><div class="avale"><i></i><b class="gros"></b></div><button class="bouton"></button><button class="bouton doux"></button></div>
+</div>
+
 <script src="langues.js"></script>
 <script src="three.min.js"></script>
 <script src="lettres.js"></script>
@@ -230,5 +247,6 @@ html.vieux .pop.xl,html.vieux .geant b,html.vieux .niveauSup{-webkit-text-stroke
 <script src="modes.js"></script>
 <script src="monde.js"></script>
 <script src="effets.js"></script>
+<script src="maj.js"></script>
 <script src="jeu.js"></script>
 </body></html>

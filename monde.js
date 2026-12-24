@@ -1,7 +1,9 @@
 // Classement en ligne (monde et pays). Rien ne part tant que le joueur n'a pas choisi de participer.
 const SERVEUR={url:'https://lhhuyysxuuiaksvtafbd.supabase.co',cle:'sb_publishable_ODm0Tvz3G0rITXZHL7RI5w_g93rjwt7'};
 const PAYS='FR BE CH CA LU MC PT ES BR IT DE AT GB IE US MA DZ TN SN CI CM CD MG GA BJ TG ML BF GN HT RE GP MQ GF MU NL DK SE NO FI IS PL CZ SK HU RO BG GR HR SI RS BA AL MK ME EE LV LT UA MD TR CY MT AD SM MX AR CL CO PE VE EC BO PY UY CR PA GT HN SV NI DO CU PR AO MZ CV GW ST TL AU NZ ZA NG GH KE EG IL LB AE SA QA IN PK BD LK TH VN ID MY SG PH JP KR CN TW HK'.split(' ');
-const enLigne=()=>!!SERVEUR.url;
+// l'ancienne appli (1.1 et avant) ne laisse pas passer le classement : il faut installer la nouvelle
+const vieilleAppli=()=>!!self.CrokiApp&&!CrokiApp.apkDispo;
+const enLigne=()=>!!SERVEUR.url&&!vieilleAppli();
 const drapeau=c=>/^[A-Z]{2}$/.test(c)?String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0))):'';
 const nomPays=c=>{try{return new Intl.DisplayNames([P.lang],{type:'region'}).of(c)}catch(e){return NOMS[c]||c}};
 // téléphones trop vieux pour connaître les noms de pays
@@ -53,7 +55,7 @@ async function chargerRangs(z){
     const lig=(x,i)=>{const d=el('div','ligne monde'+(x.moi?' moi':'')+(x.k<4?' pod'+x.k:''));d.style.animationDelay=Math.min(i,12)*.035+'s';d.append(el('b','gros',x.k<4?['🥇','🥈','🥉'][x.k-1]:nf(x.k)),el('span','',(ongM==='m'?drapeau(x.p)+' ':'')+x.n),el('b','gros',nf(x.s)));z.append(d)};
     r.top.forEach(lig);if(r.moi&&!r.top.some(x=>x.moi)){z.append(el('div','trou','···'));lig({...r.moi,moi:true},12)}
     z.append(el('p','avis centre',dire(T.nbJoueurs,r.total)));
-  }catch(e){if(!vieux()){z.textContent='';z.append(el('p','centre',enLigne()?T.horsLigne:T.pasServeur));if(enLigne())z.append(bouton(T.reessayer,()=>chargerRangs(z),'choix large'))}}
+  }catch(e){if(!vieux()){z.textContent='';z.append(el('p','centre',vieilleAppli()?T.majT:enLigne()?T.horsLigne:T.pasServeur));if(vieilleAppli())z.append(bouton(T.majOui,()=>{location.href='https://github.com/Dreguel/Croki/raw/main/Croki.apk'},'choix large'));if(enLigne())z.append(bouton(T.reessayer,()=>chargerRangs(z),'choix large'))}}
 }
 function choixPays(){const s=el('select','champ');s.setAttribute('aria-label',T.tonPays);PAYS.map(c=>[c,nomPays(c)]).sort((x,y)=>x[1].localeCompare(y[1],P.lang)).forEach(([c,n])=>{const o=el('option','',drapeau(c)+' '+n);o.value=c;s.append(o)});s.value=monPays();return s}
 function champNom(){const n=el('input','champ');n.maxLength=14;n.placeholder=T.pseudo;n.setAttribute('aria-label',T.pseudo);n.value=P.pseudo;n.autocomplete='off';return n}

@@ -22,6 +22,8 @@ public class Jeu extends Activity {
   private static final int APK = 3;
   private static final String HOTE = "dreguel.github.io", CHEMIN = "/Croki/", PAGE = "https://" + HOTE + CHEMIN;
   private static final String GITHUB = "https://raw.githubusercontent.com/Dreguel/Croki/main/";
+  /** L'APK d'essai se met à jour depuis la branche d'essai, pour vérifier le vrai trajet sans toucher aux joueurs. */
+  private static final String GITHUB_ESSAI = "https://raw.githubusercontent.com/Dreguel/Croki/essais-android/";
   private static final String LIEN_APK = "https://github.com/Dreguel/Croki/raw/main/Croki.apk";
 
   /** Seule adresse extérieure que la page peut joindre : le classement. */
@@ -33,7 +35,9 @@ public class Jeu extends Activity {
   private volatile int active;       // 0 = version livrée avec l'appli
   private volatile int prete;        // téléchargée, pas encore affichée
   private volatile boolean enCours;
-  private boolean apkPropose;
+  private boolean apkPropose, attendDroit, pagePrete;
+  private volatile int apkDispo;     // numéro de la nouvelle appli à installer, 0 sinon
+  private Installeur inst;
   private long derniereVerif;
   private int livree;
 
@@ -47,13 +51,18 @@ public class Jeu extends Activity {
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
     prefs = getSharedPreferences("maj", MODE_PRIVATE);
-    maj = new Maj(new File(getFilesDir(), "web"), GITHUB);
+    boolean essai = (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+    String base = essai ? GITHUB_ESSAI : GITHUB;
+    maj = new Maj(new File(getFilesDir(), "web"), base);
+    inst = new Installeur(this, base + "Croki.apk", new Installeur.Suivi() {
+      public void etat(final String e, final int n) { runOnUiThread(new Runnable() { public void run() { dire("typeof majEtat==='function'&&majEtat('" + e + "'," + n + ")"); } }); }
+    });
     new File(getFilesDir(), "web").mkdirs();
     try { livree = Maj.analyser(Maj.lire(getAssets().open("web/version.txt"))).version; } catch (Exception e) { livree = 0; }
     choisir();
 
     // seulement pour l'APK d'essai (outils/apk.sh avec ESSAI=1), jamais pour celui qu'on distribue
-    if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true);
+    if (essai) WebView.setWebContentsDebuggingEnabled(true);
     web = new WebView(this);
     web.setBackgroundColor(0xff12a0b8);
     web.setOverScrollMode(View.OVER_SCROLL_NEVER);
@@ -123,11 +132,15 @@ public class Jeu extends Activity {
   private final class Pont {
     @JavascriptInterface public void pret() {
       if (active != 0) prefs.edit().putInt("bonne", active).putInt("essais", 0).apply();
-      runOnUiThread(new Runnable() { public void run() { appliquer(); } });
+      runOnUiThread(new Runnable() { public void run() { pagePrete = true; appliquer(); proposerApk(); } });
     }
     /** motif « marche,pause,marche » en ms, force de 1 à 255 */
     @JavascriptInterface public void vibre(String motif, int force) { vibrer(motif, force); }
     @JavascriptInterface public String version() { return String.valueOf(active == 0 ? livree : active); }
+    /** nouvelle version de l'appli : son numéro (0 s'il n'y en a pas), l'installer, donner le droit d'installer */
+    @JavascriptInterface public int apkDispo() { return apkDispo; }
+    @JavascriptInterface public void majApk() { if (apkDispo > 0) inst.lancer(apkDispo); }
+    @JavascriptInterface public void majDroit() { runOnUiThread(new Runnable() { public void run() { attendDroit = true; inst.demanderDroit(); } }); }
     @JavascriptInterface public void partager(final String t) {
       runOnUiThread(new Runnable() { public void run() {
         Intent i = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, t);
@@ -172,7 +185,7 @@ public class Jeu extends Activity {
           prefs.edit().putInt("active", l.version).putInt("essais", 0).commit();
           prete = l.version;
         }
-        runOnUiThread(new Runnable() { public void run() { appliquer(); if (l.apk > APK) proposerApk(); } });
+        runOnUiThread(new Runnable() { public void run() { appliquer(); if (l.apk > APK) { apkDispo = l.apk; proposerApk(); } } });
       } catch (Exception e) { /* pas de réseau ou fichiers incomplets : on réessaiera */ }
       enCours = false;
     } }, "maj").start();
@@ -186,17 +199,31 @@ public class Jeu extends Activity {
         if (!"true".equals(v) || prete == 0) return;
         choisir();
         prete = 0;
+        pagePrete = apkPropose = false;
         web.loadUrl(PAGE);
       }
     });
   }
 
+  private void dire(String js) { if (!isFinishing()) web.evaluateJavascript(js, null); }
+
+  /** La page affiche elle-même la nouvelle version ; la petite boîte d'Android ne sert que si elle ne sait pas le faire. */
   private void proposerApk() {
-    if (apkPropose || isFinishing()) return;
+    if (apkDispo == 0 || !pagePrete || apkPropose || isFinishing()) return;   // on attend que le jeu soit chargé
     apkPropose = true;
-    new AlertDialog.Builder(this).setTitle(R.string.maj_titre).setMessage(R.string.maj_texte)
-      .setPositiveButton(R.string.maj_oui, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { ouvrirLien(LIEN_APK); } })
-      .setNegativeButton(R.string.maj_non, null).show();
+    web.evaluateJavascript("typeof majEtat==='function'?(majEtat('dispo'," + apkDispo + "),true):false", new ValueCallback<String>() {
+      public void onReceiveValue(String v) {
+        if ("true".equals(v) || isFinishing()) return;
+        new AlertDialog.Builder(Jeu.this).setTitle(R.string.maj_titre).setMessage(R.string.maj_texte)
+          .setPositiveButton(R.string.maj_oui, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { ouvrirLien(LIEN_APK); } })
+          .setNegativeButton(R.string.maj_non, null).show();
+      }
+    });
+  }
+
+  @Override protected void onNewIntent(Intent i) {
+    super.onNewIntent(i);
+    if (Installeur.ACTION.equals(i.getAction())) inst.reponse(i);
   }
 
   @Override public void onWindowFocusChanged(boolean f) {
@@ -209,6 +236,13 @@ public class Jeu extends Activity {
     getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
     appliquer();
     verifier();
+    if (attendDroit) {
+      attendDroit = false;
+      if (inst.autorise()) inst.lancer(apkDispo); else dire("typeof majEtat==='function'&&majEtat('droit',0)");
+    } else if (inst.chezAndroid) web.postDelayed(new Runnable() { public void run() {
+      // de retour au jeu sans réponse d'Android : on propose de recommencer
+      if (inst.chezAndroid && hasWindowFocus()) { inst.chezAndroid = false; dire("typeof majEtat==='function'&&majEtat('attente',0)"); }
+    } }, 2500);
   }
   @Override protected void onPause() { web.onPause(); super.onPause(); }
   @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); }

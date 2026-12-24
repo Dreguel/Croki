@@ -44,21 +44,21 @@ const sauvee=()=>{const r=lireLocal('gloup-partie');return r&&r.lang===P.lang&&r
 // ---------- écrans ----------
 function voir(e){etat=e;$('#hud').hidden=!(e==='jeu'||e==='pause');$('#menu').hidden=e!=='menu';$('#pause').hidden=e!=='pause';$('#fin').hidden=e!=='fin'}
 // le monstre se met dans l'espace libre entre le titre et le bas de l'écran
-function loger(){const a=etat==='menu'?['#menu h1','#bjouer']:etat==='fin'?['#fin .info','#fin .bas']:null;if(a)Rendu.place($(a[0]).getBoundingClientRect().bottom+4,$(a[1]).getBoundingClientRect().top-4)}
+function loger(){if(majPlace())return;const a=etat==='menu'?['#menu h1','#bjouer']:etat==='fin'?['#fin .info','#fin .bas']:null;if(a)Rendu.place($(a[0]).getBoundingClientRect().bottom+4,$(a[1]).getBoundingClientRect().top-4)}
 function barreXP(b,n,xp){const l=niveau(xp);n.textContent=dire(T.niv,l);b.style.width=100*(xp-seuil(l))/(seuil(l+1)-seuil(l))+'%'}
 function menu(){
   voir('menu');Rendu.menu(1);Rendu.chaleur(0);Rendu.poserMonde(0);Rendu.monstre.peur(0);Rendu.monstre.dodo(0);Rendu.monstre.taille(grandeur());Rendu.monstre.couronne(false);Son.musique(false);document.body.classList.remove('zen','duel');
   $('#aide').textContent=T.aide;$('#aide').hidden=P.mots>10;gainPieces();const jf=jourFait();$('#bjour span').textContent=T.jourC;$('#bjour small').textContent=jf?nf(jf.s):'';$('#bjour').classList.toggle('fait',!!jf);$('#bduel small').textContent=Object.values(duels()).filter(d=>!d.moi).length||'';{const n=flamme();$('#bflamme b').textContent=n;$('#bflamme').classList.toggle('eteinte',!(P.flamme&&P.flamme.d===aujourd()))}barreXP($('#mxp'),$('#mniv'),P.xp);$('#mrec').textContent=T.record+' '+nf(P.rec[P.lang]||0);
-  dessinerMissions();
+  dessinerMissions();$('#bregl').classList.toggle('neuf',!!apkNeuf());if(majAttend){majAttend=false;setTimeout(majOuvrir,500)}
   if(pret)$('#bjouer').textContent=sauvee()?T.reprendre:T.jouer;
   loger();
 }
 function feuille(titre,remplir){$('#feuille h2').textContent=titre;const c=$('#feuille .corps');c.textContent='';const g=document.createElement('div');g.className='grille';c.append(g);
   const aj=(txt,actif,f,o={})=>{const b=document.createElement('button');b.className='choix';if(actif!=null)b.setAttribute('aria-pressed',!!actif);if(o.t)b.append(o.t);b.append(txt);if(o.sous){const s=document.createElement('small');s.textContent=o.sous;b.append(s)}b.disabled=!!o.bloque;b.onclick=()=>{Son.demarrer();Son.clic();Son.vibre(12);f()};g.append(b)};
   remplir(aj,c);$('#feuille').hidden=false}
-const fermer=()=>{$('#feuille').hidden=true;finDressing();loger()};
+const fermer=()=>{$('#feuille').hidden=true;finDressing();loger();if(majAttend&&etat==='menu'){majAttend=false;setTimeout(majOuvrir,400)}};
 const fLangue=()=>feuille(T.langue,a=>{for(const l in LANGUES)a(LANGUES[l].nom,l===P.lang,()=>{fermer();if(l!==P.lang){langue(l).then(sauver)}})});
-const fRegl=()=>feuille(T.reglages,(a,c)=>{for(const k of['musique','sons','vibrations','fluide'])a(T[k],Son.reg[k],()=>{Son.reg[k]=!Son.reg[k];Son.appliquer();sauver();if(k==='vibrations')Son.vibre([60,60,120]);if(k==='fluide')Rendu.fluide(Son.reg.fluide);fRegl()});{const q=Rendu.etatQ(),p=document.createElement('p');p.className='avis';p.textContent='Croki'+(self.CrokiApp?' · version '+CrokiApp.version():'')+' · '+q[1]+' FPS · Q'+q[0];c.append(p)}});
+const fRegl=()=>feuille(T.reglages,(a,c)=>{for(const k of['musique','sons','vibrations','fluide'])a(T[k],Son.reg[k],()=>{Son.reg[k]=!Son.reg[k];Son.appliquer();sauver();if(k==='vibrations')Son.vibre([60,60,120]);if(k==='fluide')Rendu.fluide(Son.reg.fluide);fRegl()});if(apkNeuf())a(T.majT,null,()=>{fermer();majOuvrir()});{const q=Rendu.etatQ(),p=document.createElement('p');p.className='avis';p.textContent='Croki'+(self.CrokiApp?' · version '+CrokiApp.version():'')+' · '+q[1]+' FPS · Q'+q[0];c.append(p)}});
 const fSkins=()=>feuille(T.dressing,(a,c)=>{c.prepend(onglets('tuiles'));const n=niveau(P.xp);SKINS.forEach((s,i)=>{const t=document.createElement('div');t.className='t gros';t.style.background=s.corps[0];t.style.color=s.lettre;t.textContent='G';a(T.skins[i],i===P.skin,()=>{P.skin=i;Rendu.skin(i);sauver();fSkins()},{t,bloque:n<s.niv,sous:n<s.niv?dire(T.niv,s.niv):''})})});
 
 // ---------- grille ----------
@@ -292,5 +292,5 @@ Rendu.init(toile);if(Son.reg.fluide)Rendu.fluide(true);const placer=o=>{const r=
 Rendu.skin(P.skin);P.tenue={tete:0,yeux:0,cou:0,poil:0,...P.tenue};Rendu.tenue(P.tenue);
 if(!LANGUES[P.lang])P.lang=(navigator.languages||[navigator.language]).map(x=>x.slice(0,2).toLowerCase()).find(x=>LANGUES[x])||'fr';
 if(!P.flamme&&P.serie.n)P.flamme={d:P.serie.d,n:P.serie.n,max:P.serie.n};
-const lancer=langue(P.lang);nuage();lancer.then(()=>{if(pret)lienRecu();relance()});addEventListener('hashchange',()=>{if(pret)lienRecu()});
+const lancer=langue(P.lang);nuage();lancer.then(()=>{if(pret)lienRecu();relance();if(apkNeuf()&&etat==='menu')majOuvrir()});addEventListener('hashchange',()=>{if(pret)lienRecu()});
 if(window.claude&&claude.hot){claude.hot.snapshot&&claude.hot.snapshot(()=>{garder();return{r:G&&!G.fini&&etat!=='menu'&&G.g.every(Boolean)?exporter():null}});claude.hot.ready&&claude.hot.ready(async d=>{if(d&&d.r){await lancer;if(d.r.lang===P.lang&&pret&&etat==='menu'){nouvelle(d.r);voir('pause')}}})}
