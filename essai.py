@@ -3,7 +3,11 @@ import websocket
 R=sys.argv[1];os.makedirs(R,exist_ok=True);J=open(R+'/journal.txt','w')
 def dit(*a):print(*a,flush=True);print(*a,file=J,flush=True)
 def adb(*a,b=False,t=90):
-    p=sp.run(['adb',*a],capture_output=True,timeout=t);return p.stdout if b else (p.stdout+p.stderr).decode(errors='replace')
+    try: p=sp.run(['adb',*a],capture_output=True,timeout=t)
+    except sp.TimeoutExpired:
+        if a[0]=='install': raise
+        dit('adb lent',a[:4]);return b'' if b else ''
+    return p.stdout if b else (p.stdout+p.stderr).decode(errors='replace')
 def cap(n):
     d=adb('exec-out','screencap','-p',b=True);open(f'{R}/{n}.png','wb').write(d);dit('capture',n,len(d))
 P='io.github.dreguel.croki'
