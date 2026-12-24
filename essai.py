@@ -22,14 +22,14 @@ def js(w,e,attend=True):
         m=json.loads(w.recv())
         if m.get('id')==n: r=m['result'];return r['result'].get('value') if 'exceptionDetails' not in r else 'ERREUR '+json.dumps(r['exceptionDetails'])[:600]
 try:
-    adb('logcat','-c');dit(adb('install','-r','essai.apk',t=300));dit(adb('shell','wm','size'))
+    adb('shell','settings','put','global','hide_error_dialogs','1');adb('logcat','-c');dit(adb('install','-r','essai.apk',t=300));dit(adb('shell','wm','size'))
     adb('shell','settings','put','secure','immersive_mode_confirmations','confirmed')
-    dit(adb('shell','am','start','-W','-n',P+'/.Jeu'));time.sleep(3);cap('01-lancement')
+    dit(adb('shell','am','start','-W','-n',P+'/.Jeu'));time.sleep(1.5);cap('01-lancement')
     w=ouvrir();dit('agent',js(w,'navigator.userAgent'))
     for _ in range(40):
         if js(w,'typeof pret!=="undefined"&&pret') is True: break
         time.sleep(1.5)
-    dit('pret',js(w,'[pret,typeof CrokiApp.vibre,CrokiApp.version(),innerWidth,innerHeight,devicePixelRatio,JSON.stringify(Rendu.etatQ())].join()'))
+    time.sleep(5);dit('pret',js(w,'[pret,typeof CrokiApp.vibre,CrokiApp.version(),innerWidth,innerHeight,devicePixelRatio,JSON.stringify(Rendu.etatQ())].join()'))
     dit('webgl',js(w,'(()=>{const g=Rendu.ren().getContext(),e=g.getExtension("WEBGL_debug_renderer_info");return [e&&g.getParameter(e.UNMASKED_RENDERER_WEBGL),g.getError(),Rendu.ren().info.programs.map(p=>p.diagnostics?JSON.stringify(p.diagnostics).slice(0,400):"").filter(Boolean).join("//")].join(" | ")})()'))
     time.sleep(1);cap('02-menu');dit('position',js(w,'JSON.stringify(Rendu.monstre.ou())'));time.sleep(3)
     js(w,'P.tuto=1');d=float(js(w,'devicePixelRatio'))
@@ -38,6 +38,8 @@ try:
     import re
     haut=re.search(r'statusBars[^\n]*?\[0,0\]\[\d+,(\d+)\]',adb('shell','dumpsys','window'));H=int(haut.group(1)) if haut else 0;dit('barre',H)
     def pt(x,y):return str(int(x*d)),str(int(y*d+H))
+    # ANR du lanceur de l'émulateur : on ferme la boîte
+    adb('shell','settings','put','global','hide_error_dialogs','1');adb('shell','am','broadcast','-a','android.intent.action.CLOSE_SYSTEM_DIALOGS')
     b=js(w,'(()=>{const r=$("#bjouer").getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]})()');adb('shell','input','tap',*pt(*b));time.sleep(1.2);cap('03-chute');time.sleep(6);cap('04-jeu');dit('etat',js(w,'etat'))
     for k in range(7):
         c=js(w,'''(()=>{if(etat!=="jeu")return null;const L=%d;let b=null;for(const[m,c]of Dico.resoudre(G.g.map(lue)))if(!b||Math.abs(m.length-L)<Math.abs(b.m.length-L))b={m,c};return b&&{m:b.m,p:b.c.map(i=>Rendu.pos2(i))}})()'''%(3+k%4))
