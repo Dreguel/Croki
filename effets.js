@@ -13,10 +13,10 @@ function gainPieces(){
   }
 }
 // Un mot de 6 lettres ou plus s'abat lettre par lettre au milieu de l'écran, puis file vers Croki
-function motGeant(mot){
-  const t=Dico.joli(mot),z=el('div','geant');z.style.setProperty('--n',Math.max(6,t.length));
-  [...t].forEach((c,i)=>{const b=el('b','gros',c);b.style.animationDelay=i*.05+'s';b.style.setProperty('--r',(Math.random()*14-7).toFixed(1)+'deg');z.append(b);Rendu.apres(i*.05+.1,()=>{Son.frappe(i,t.length);Son.vibre(i===t.length-1?[45,20,60]:14)})});
-  $('#pops').append(z);Rendu.apres(t.length*.05+.1,()=>Rendu.secouer(.35+t.length*.04));setTimeout(()=>z.classList.add('part'),t.length*50+620);setTimeout(()=>z.remove(),t.length*50+1000);
+function motGeant(mot,pas=.065){
+  const t=Dico.joli(mot),z=el('div','geant'),fin=t.length*pas;z.style.setProperty('--n',Math.max(6,t.length));
+  [...t].forEach((c,i)=>{const b=el('b','gros',c);b.style.animationDelay=i*pas+'s';b.style.setProperty('--r',(Math.random()*14-7).toFixed(1)+'deg');z.append(b);Rendu.apres(i*pas+.1,()=>Son.frappe(i,t.length))});
+  $('#pops').append(z);Rendu.apres(fin+.1,()=>{Rendu.secouer(.35+t.length*.04);Son.vibre([45,25,60])});setTimeout(()=>z.classList.add('part'),fin*1000+620);setTimeout(()=>z.remove(),fin*1000+1000);
 }
 function rebond(q,f=1.18){const e=$(q);if(!doux.matches&&e.animate)e.animate([{transform:'scale(1)'},{transform:`scale(${f})`,offset:.3},{transform:'scale(.95)',offset:.65},{transform:'scale(1)'}],{duration:330,easing:'ease-out'})}
 function feteNiveau(n){

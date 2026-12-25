@@ -19,7 +19,7 @@ import java.util.HashMap;
 
 /** L'écran du jeu : une page web servie depuis le téléphone, donc jouable sans réseau. */
 public class Jeu extends Activity {
-  private static final int APK = 3;
+  private static final int APK = 4;
   private static final String HOTE = "dreguel.github.io", CHEMIN = "/Croki/", PAGE = "https://" + HOTE + CHEMIN;
   private static final String GITHUB = "https://raw.githubusercontent.com/Dreguel/Croki/main/";
   /** L'APK d'essai se met à jour depuis la branche d'essai, pour vérifier le vrai trajet sans toucher aux joueurs. */
@@ -136,6 +136,8 @@ public class Jeu extends Activity {
     }
     /** motif « marche,pause,marche » en ms, force de 1 à 255 */
     @JavascriptInterface public void vibre(String motif, int force) { vibrer(motif, force); }
+    /** un coup sec, de 1 à 100 : à chaque lettre touchée ou croquée */
+    @JavascriptInterface public void tac(int force) { coup(force); }
     @JavascriptInterface public String version() { return String.valueOf(active == 0 ? livree : active); }
     /** nouvelle version de l'appli : son numéro (0 s'il n'y en a pas), l'installer, donner le droit d'installer */
     @JavascriptInterface public int apkDispo() { return apkDispo; }
@@ -149,6 +151,31 @@ public class Jeu extends Activity {
     }
   }
 
+  private Boolean clics;   // le moteur sait-il faire de vrais clics (Android 11 et plus) ?
+
+  private void coup(int force) {
+    int f = Math.max(1, Math.min(100, force));
+    try {
+      Vibrator v = (Vibrator) getSystemService(VIBRATOR_SERVICE);
+      if (v == null || !v.hasVibrator()) return;
+      if (Build.VERSION.SDK_INT >= 30) {
+        if (clics == null) clics = (Boolean) Vibrator.class.getMethod("areAllPrimitivesSupported", int[].class).invoke(v, new int[] { 1 });
+        if (clics) {
+          Class<?> e = Class.forName("android.os.VibrationEffect"), k = Class.forName("android.os.VibrationEffect$Composition");
+          Object c = e.getMethod("startComposition").invoke(null);
+          k.getMethod("addPrimitive", int.class, float.class).invoke(c, 1, 0.4f + 0.6f * f / 100f);   // 1 : PRIMITIVE_CLICK
+          Vibrator.class.getMethod("vibrate", e, AudioAttributes.class).invoke(v, k.getMethod("compose").invoke(c), jeu());
+          return;
+        }
+      }
+    } catch (Exception e) { clics = false; }
+    vibrer(String.valueOf(22 + f / 5), 125 + f * 13 / 10);
+  }
+
+  private static AudioAttributes jeu() {
+    return new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build();
+  }
+
   private void vibrer(String motif, int force) {
     try {
       Vibrator v = (Vibrator) getSystemService(VIBRATOR_SERVICE);
@@ -158,7 +185,7 @@ public class Jeu extends Activity {
       long[] t = new long[n + 1];
       int[] a = new int[n + 1];
       for (int i = 0; i < n; i++) { t[i + 1] = Math.max(1, Math.min(400, Long.parseLong(m[i].trim()))); a[i + 1] = i % 2 == 0 ? f : 0; }
-      AudioAttributes u = new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build();
+      AudioAttributes u = jeu();
       if (Build.VERSION.SDK_INT >= 26) {
         Class<?> c = Class.forName("android.os.VibrationEffect");
         Object e = c.getMethod("createWaveform", long[].class, int[].class, int.class).invoke(null, t, a, -1);

@@ -96,7 +96,14 @@ const Son=(()=>{
     const l=Array.isArray(m)?m:[m];let t=0;
     l.forEach((d,i)=>{if(i%2===0){const n=Math.min(4,Math.ceil(d/22));for(let k=0;k<n;k++){const q=t+k*45;q?setTimeout(tic,q):tic()}}t+=d});
   }
-  return{...fx,demarrer,vibre,reg,appliquer,
+  // un coup sec par lettre, f de 0 à 100 : l'appli 1.3 a de vrais clics, ailleurs on joue sur la durée et la force
+  function tac(f){
+    if(!reg.vibrations)return;f=Math.max(1,Math.min(100,Math.round(f)));const ms=Math.round(22+f*.2);
+    if(self.CrokiApp&&CrokiApp.tac)CrokiApp.tac(f);
+    else if(self.CrokiApp&&CrokiApp.vibre)CrokiApp.vibre(''+ms,Math.round(125+f*1.3));
+    else if(peut){try{navigator.vibrate(ms)}catch(e){}}else tic();
+  }
+  return{...fx,demarrer,vibre,tac,reg,appliquer,
     musique(on){actif=on;if(on)pas=0},energie(e){energie=e},transpo(n){transpo=n},
     sourdine(x){if(ok)busM.frequency.setTargetAtTime(x?380:9000,ac.currentTime,.12)},
     dodo(){ac&&ac.state==='running'&&ac.suspend().catch(()=>{})},reveil(){ac&&ac.resume().catch(()=>{})}};

@@ -138,10 +138,10 @@ function toucher(i){
   const u=G.g[i],ch=G.ch;if(!u||!u.g.visible||u.mange)return;
   if(u.type==='gel'){if(G.tg!==u){G.tg=u;Rendu.trembler([u]);Son.tinte();Son.vibre(20);if(!ch.length)pop(T.gelAide,{cls:'xs long',y:.27})}return}G.tg=null;
   const k=ch.indexOf(u);
-  if(k>=0){if(k===ch.length-2){ch.pop();Son.retour(ch.length);Son.vibre(6);evaluer()}return}
+  if(k>=0){if(k===ch.length-2){ch.pop();Son.retour(ch.length);Son.tac(25);evaluer()}return}
   if(ch.length&&!Dico.V[ch[ch.length-1].i].includes(i))return;
   if(ch.length&&!u.pret&&Math.abs(u.y-u.ty)>.5)return;
-  ch.push(u);u.vs+=3.5;const av=G.val;evaluer();Son.lettre(ch.length);Son.vibre(G.val?18:9);if(G.val&&!av)Son.valide(ch.length);
+  ch.push(u);u.vs+=3.5;const av=G.val;evaluer();Son.lettre(ch.length);Son.tac(38+ch.length*7+(G.val?20:0));if(G.val&&!av)Son.valide(ch.length);
   Rendu.onde(u,G.val?1.5:1);Rendu.brille(Rendu.centre(u),G.val?'#7dffa8':'#ffffff',G.val?6:3,.55,.32);Rendu.monstre.gueule(Math.min(.9,.15+ch.length*.13));G.oisif=0;
 }
 function relacher(){
@@ -172,8 +172,9 @@ function manger(ch,r){
   const spe=ch.filter(u=>u.type&&!['or','vite','gele'].includes(u.type)).length;if(spe)avance('spe',spe);
   const ptsB=bonus.size*20*multi(),dern=ch[ch.length-1];
   const px=Rendu.pos2(dern.i);
-  ch.forEach((u,k)=>{G.g[u.i]=null;Rendu.croquer(u,k*.05,()=>{Son.glou(k);Son.vibre(11)},L>4?1.25:1);Rendu.apres(k*.05,()=>Son.crac(k))});
-  const d0=ch.length*.05;
+  // chaque lettre éclate à son tour avec son coup, de plus en plus fort ; la dernière avalée fait un dernier « gloup »
+  const N=ch.length,PAS_L=N>7?.065:.078,d0=N*PAS_L;
+  ch.forEach((u,k)=>{G.g[u.i]=null;Rendu.croquer(u,k*PAS_L,()=>{Son.glou(k);if(k===N-1)Son.tac(70)},L>4?1.25:1);Rendu.apres(k*PAS_L,()=>{Son.crac(k);Son.tac(N>1?50+50*k/(N-1):60)})});
   if(boum||zap)Rendu.apres(d0,()=>{boum?Son.boum():Son.zap();Son.vibre([60,30,40]);Rendu.secouer(.75);pop(boum?T.bombe:T.eclair,{cls:'xl',y:.36})});
   let q=0;for(const u of bonus){G.g[u.i]=null;Rendu.anneau(Rendu.centre(u),boum||brule?'#ff8a2b':'#8feaff',1.3,.35);Rendu.croquer(u,d0+.04+q++*.018,q%3===0?()=>Son.glou(q%6):null,1.4)}
   // tuile gagnée : elle prend la place de la dernière lettre
@@ -185,11 +186,11 @@ function manger(ch,r){
   if(G.chT>0){G.chT=0;G.faim=38;$('#alerte').style.opacity=0;Son.sourdine(false);Rendu.monstre.peur(0);pop(T.sauve,{cls:'xl',y:.36});Son.record()}
   else G.faim=Math.min(REGLES.faim,G.faim+REGLES.repas[Math.min(10,L)]+bonus.size*1.5);
   const ba=$('#barre');ba.classList.remove('plein');void ba.offsetWidth;ba.classList.add('plein');clearTimeout(G.tb);G.tb=setTimeout(()=>ba.classList.remove('plein'),500);
-  Son.accord(Math.min(9,G.combo-1));Son.vibre(L>4?[25,30,35]:22);Son.energie(Math.min(6,G.combo-1));
-  Rendu.anneau(Rendu.centre(dern),'#ffffff',1.6+L*.25);Rendu.secouer(.12+L*.045);if(L>5)Rendu.ralenti(.32);
+  Son.accord(Math.min(9,G.combo-1));Son.energie(Math.min(6,G.combo-1));
+  Rendu.anneau(Rendu.centre(dern),'#ffffff',1.6+L*.25);Rendu.secouer(.12+L*.045);if(L>5)Rendu.apres(d0,()=>Rendu.ralenti(.26));
   Rendu.apres(d0+.42,()=>Rendu.monstre.joie(Math.min(1.4,.5+L*.12)));
   pop('+'+nf(pts),{px:[Math.min(innerWidth-60,Math.max(60,px[0])),px[1]]});if(ptsB)Rendu.apres(.25,()=>pop('+'+nf(ptsB),{px:[innerWidth/2,px[1]-50]}));
-  if(L>=6)motGeant(mot);else if(L===5&&!boum&&!zap)Rendu.apres(.1,()=>pop(T.bravo[0],{cls:'xl',y:.36}));
+  if(L>=6)motGeant(mot,PAS_L);else if(L===5&&!boum&&!zap)Rendu.apres(.1,()=>pop(T.bravo[0],{cls:'xl',y:.36}));
   Rendu.apres(d0,()=>Rendu.souffle(dern,1+L*.35));rebond('#score b',1.08+Math.min(.3,L*.035));
   if(r.rang===0&&L>3){if(!G.duel)G.score+=50;avance('rare');Rendu.apres(.3,()=>pop(T.rare+(G.duel?'':' +50'),{cls:'xs',y:.29}))}
   if(!connus[mot]){connus[mot]=1;P.mots++;G.xp+=4;avance('neuf')}
