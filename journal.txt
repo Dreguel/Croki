@@ -1,0 +1,42 @@
+Performing Streamed Install
+Success
+
+Physical size: 1080x2400
+
+Starting: Intent { cmp=io.github.dreguel.croki/.Jeu }
+Status: ok
+LaunchState: WARM
+Activity: com.google.android.apps.nexuslauncher/.NexusLauncherActivity
+TotalTime: 2604
+WaitTime: 1328
+Complete
+
+capture 01-lancement 25829
+agent Mozilla/5.0 (Linux; Android 10; Android SDK built for x86_64 Build/QSR1.211112.011; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/74.0.3729.185 Mobile Safari/537.36
+pret true,function,9,412,891,2.625,[1,60]
+webgl Android Emulator OpenGL ES Translator (Google SwiftShader) | 0 | 
+maj proposee 0,true
+capture 02-menu 1135500
+position {"x":0,"y":-0.5036148145360846,"z":0}
+barre 61
+rotation 0 412,891,false,1,menu
+capture 60-menu 1131370
+capture 70-jeu 881715
+mots 1
+rotation 1 412,891,false,1,menu
+capture 61-menu 1123563
+capture 71-jeu 856475
+mots 1
+rotation 2 412,891,false,1,menu
+capture 62-menu 1138326
+capture 72-jeu 856070
+mots 1
+rotation 3 412,891,false,1,menu
+capture 63-menu 1152471
+capture 73-jeu 848189
+mots 1
+rotation 0 412,891,false,1,menu
+capture 60-menu 1128561
+capture 70-jeu 873747
+mots 1
+ERR []

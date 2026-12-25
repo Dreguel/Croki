@@ -1,0 +1,172 @@
+12-25 22:23:04.171  2783  2783 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:23:04.191  2783  2783 I AndroidRuntime: Using default boot image
+12-25 22:23:04.191  2783  2783 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:23:05.095  2783  2783 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 22:23:05.189  2783  2783 D AndroidRuntime: Shutting down VM
+12-25 22:23:08.327  1874  1913 I PackageManager: Un-granting permission android.permission.REQUEST_INSTALL_PACKAGES from package io.github.dreguel.croki (protectionLevel=66 flags=0x3008be46)
+12-25 22:23:08.499  1874  1913 V BackupManagerService: restoreAtInstall pkg=io.github.dreguel.croki token=1 restoreSet=0
+12-25 22:23:09.700  1874  2620 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.dreguel.croki/.Jeu} from uid 2000
+12-25 22:23:10.182  1874  1901 I ActivityManager: Start proc 3377:io.github.dreguel.croki/u0a146 for activity {io.github.dreguel.croki/io.github.dreguel.croki.Jeu}
+12-25 22:23:10.575  3377  3377 I WebViewFactory: Loading com.google.android.webview version 74.0.3729.185 (code 373018568)
+12-25 22:23:11.183  3377  3377 I chromium: [INFO:library_loader_hooks.cc(50)] Chromium logging enabled: level = 0, default verbosity = 0
+12-25 22:23:11.201  3377  3377 I cr_BrowserStartup: Initializing chromium process, singleProcess=false
+12-25 22:23:11.202  1874  1901 I ActivityManager: Start proc 3481:com.google.android.webview:webview_service/u0a130 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-25 22:23:11.212  1874  1901 I ActivityManager: Start proc 3489:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0/u0ai9000 for  {io.github.dreguel.croki/org.chromium.content.app.SandboxedProcessService0}
+12-25 22:23:11.228  3377  3377 E chromium: [ERROR:filesystem_posix.cc(89)] stat /data/user/0/io.github.dreguel.croki/cache/WebView/Crashpad: No such file or directory (2)
+12-25 22:23:11.228  3377  3377 E chromium: [ERROR:filesystem_posix.cc(62)] mkdir /data/user/0/io.github.dreguel.croki/cache/WebView/Crashpad: No such file or directory (2)
+12-25 22:23:10.726  3377  3377 W RenderThread: type=1400 audit(0.0:24): avc: denied { write } for name="property_service" dev="tmpfs" ino=7741 scontext=u:r:untrusted_app:s0:c146,c256,c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=0 app=io.github.dreguel.croki
+12-25 22:23:11.879  3489  3549 I chromium: [INFO:library_loader_hooks.cc(50)] Chromium logging enabled: level = 0, default verbosity = 0
+12-25 22:23:13.200  3377  3621 I chatty  : uid=10146(io.github.dreguel.croki) Chrome_InProcGp identical 2 lines
+12-25 22:23:13.279  3377  3377 I chromium: [INFO:CONSOLE(1)] "Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation", source: https://dreguel.github.io/Croki/three.min.js (1)
+12-25 22:23:14.598  1874  1977 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.dreguel.croki flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-25 22:23:14.598  1874  1900 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.dreguel.croki flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-25 22:23:14.598  1874  1900 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.dreguel.croki flg=0x4000010 (has extras) } to com.google.android.apps.enterprise.dmagent/.AppUpdateReceiver
+12-25 22:23:14.598  1874  1900 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.dreguel.croki flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-25 22:23:14.598  1874  1900 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.dreguel.croki flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-25 22:23:14.598  1874  1900 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.dreguel.croki flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 22:23:14.598  1874  1900 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.dreguel.croki flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-25 22:23:14.598  1874  1900 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.dreguel.croki flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-25 22:23:16.593  2472  3650 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.dreguel.croki flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-25 22:23:16.594  2472  3469 I FontLog : Package io.github.dreguel.croki has no metadata [CONTEXT service_id=132 ]
+12-25 22:23:16.642  2472  3650 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://ZqF6HjLXC2Ehr3fgPgyXEsnMikckx1E1HdJ7KTjvNweiFHk3LyPI2VHd6OgA7r6_IyqjOHbjpYekfuqFMvTgBA==@io.github.dreguel.croki/ was not found. Marking affiliation data as stale...
+12-25 22:23:17.056  1874  1899 I ActivityTaskManager: Displayed io.github.dreguel.croki/.Jeu: +2s604ms
+12-25 22:23:17.108  3929  4040 W android.youtub: Long monitor contention with owner yt-background1-5 (4003) at org.chromium.net.CronetEngine$Builder org.chromium.net.impl.NativeCronetProvider.createBuilder()(PG:2) waiters=0 in java.lang.Object bfyf.get() for 859ms
+12-25 22:23:18.404  2054  3894 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.dreguel.croki flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-25 22:23:18.406  2054  3912 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.dreguel.croki flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-25 22:23:28.370  3028  4465 I WebViewFactory: Loading com.google.android.webview version 74.0.3729.185 (code 373018568)
+12-25 22:23:28.999  3028  4465 I chromium: [INFO:library_loader_hooks.cc(50)] Chromium logging enabled: level = 0, default verbosity = 0
+12-25 22:23:56.107  1874  1901 I ActivityManager: Start proc 5508:com.android.chrome/u0a133 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-25 22:23:59.040  1874  5713 I PackageManager.DexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/io.github.dreguel.croki--L_Pe5Nxhns_s3QWxU_u0w==/base.apk pkg=io.github.dreguel.croki isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/io.github.dreguel.croki--L_Pe5Nxhns_s3QWxU_u0w==/oat classLoaderContext=PCL[]
+12-25 22:23:59.049  1822  1981 V installd: DexInv: --- BEGIN '/data/app/io.github.dreguel.croki--L_Pe5Nxhns_s3QWxU_u0w==/base.apk' ---
+12-25 22:23:59.526  5715  5715 I dex2oat : /apex/com.android.runtime/bin/dex2oat --input-vdex-fd=-1 --output-vdex-fd=10 --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --debuggable --classpath-dir=/data/app/io.github.dreguel.croki--L_Pe5Nxhns_s3QWxU_u0w== --class-loader-context=PCL[] --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+12-25 22:24:01.462  5715  5715 W dex2oat : Verification of void io.github.dreguel.croki.Installeur.remettre(java.io.File) took 125.852ms
+12-25 22:24:01.679  1822  1981 V installd: DexInv: --- END '/data/app/io.github.dreguel.croki--L_Pe5Nxhns_s3QWxU_u0w==/base.apk' (success) ---
+12-25 22:24:04.370  1874  5713 I BackgroundDexOptService: Pinning optimized code {io.github.dreguel.croki}
+12-25 22:24:08.372  3489  3549 I chromium: [INFO:audio_latency.cc(136)] audioHardwareBufferSize = 2116
+12-25 22:24:09.761  2054  3637 I aopq    : Scheduling Phenotype for a PhenotypeSyncImmediately(6, org.chromium.net.cronet) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+12-25 22:24:15.548  6287  6287 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:24:15.576  6287  6287 I AndroidRuntime: Using default boot image
+12-25 22:24:15.576  6287  6287 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:24:16.598  6287  6287 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 22:24:16.810  6287  6287 D AndroidRuntime: Shutting down VM
+12-25 22:24:17.730  6372  6372 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:24:17.855  6372  6372 I AndroidRuntime: Using default boot image
+12-25 22:24:17.855  6372  6372 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:24:18.651  6372  6372 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 22:24:18.815  6372  6372 D AndroidRuntime: Shutting down VM
+12-25 22:24:19.567  6455  6455 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:24:19.582  6455  6455 I AndroidRuntime: Using default boot image
+12-25 22:24:19.582  6455  6455 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:24:19.988  6455  6455 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 22:24:20.043  6455  6455 D AndroidRuntime: Shutting down VM
+12-25 22:24:20.727  6489  6489 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:24:20.729  6489  6489 I AndroidRuntime: Using default boot image
+12-25 22:24:20.729  6489  6489 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:24:20.940  6489  6489 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 22:24:21.710  6489  6489 D AndroidRuntime: Shutting down VM
+12-25 22:24:24.195  6532  6532 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:24:24.239  6532  6532 I AndroidRuntime: Using default boot image
+12-25 22:24:24.239  6532  6532 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:24:24.517  6532  6532 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 22:24:24.575  6532  6532 D AndroidRuntime: Shutting down VM
+12-25 22:24:42.074  6668  6668 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:24:42.090  6668  6668 I AndroidRuntime: Using default boot image
+12-25 22:24:42.090  6668  6668 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:24:42.448  6668  6668 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 22:24:42.533  6668  6668 D AndroidRuntime: Shutting down VM
+12-25 22:24:43.001  6680  6680 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:24:43.007  6680  6680 I AndroidRuntime: Using default boot image
+12-25 22:24:43.007  6680  6680 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:24:43.069  6680  6680 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 22:24:43.350  6680  6680 D AndroidRuntime: Shutting down VM
+12-25 22:24:43.928  6693  6693 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:24:43.932  6693  6693 I AndroidRuntime: Using default boot image
+12-25 22:24:43.932  6693  6693 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:24:44.363  6693  6693 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 22:24:44.379  6693  6693 D AndroidRuntime: Shutting down VM
+12-25 22:24:44.953  6708  6708 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:24:44.963  6708  6708 I AndroidRuntime: Using default boot image
+12-25 22:24:44.964  6708  6708 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:24:45.176  6708  6708 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 22:24:45.200  6708  6708 D AndroidRuntime: Shutting down VM
+12-25 22:24:48.024  6802  6802 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:24:48.028  6802  6802 I AndroidRuntime: Using default boot image
+12-25 22:24:48.028  6802  6802 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:24:48.184  6802  6802 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 22:24:48.275  6802  6802 D AndroidRuntime: Shutting down VM
+12-25 22:25:06.110  7011  7011 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:25:06.185  7011  7011 I AndroidRuntime: Using default boot image
+12-25 22:25:06.185  7011  7011 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:25:06.498  7011  7011 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 22:25:06.530  7011  7011 D AndroidRuntime: Shutting down VM
+12-25 22:25:07.022  7027  7027 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:25:07.055  7027  7027 I AndroidRuntime: Using default boot image
+12-25 22:25:07.055  7027  7027 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:25:07.282  7027  7027 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 22:25:07.355  7027  7027 D AndroidRuntime: Shutting down VM
+12-25 22:25:07.786  7039  7039 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:25:07.789  7039  7039 I AndroidRuntime: Using default boot image
+12-25 22:25:07.789  7039  7039 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:25:08.027  7039  7039 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 22:25:08.126  7039  7039 D AndroidRuntime: Shutting down VM
+12-25 22:25:08.774  7051  7051 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:25:08.786  7051  7051 I AndroidRuntime: Using default boot image
+12-25 22:25:08.786  7051  7051 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:25:08.991  7051  7051 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 22:25:09.100  7051  7051 D AndroidRuntime: Shutting down VM
+12-25 22:25:11.441  7070  7070 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:25:11.444  7070  7070 I AndroidRuntime: Using default boot image
+12-25 22:25:11.444  7070  7070 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:25:11.704  7070  7070 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 22:25:11.757  7070  7070 D AndroidRuntime: Shutting down VM
+12-25 22:25:15.791  1874  1895 I WindowManager: Screen frozen for +868ms due to Window{2b98b56 u0 io.github.dreguel.croki/io.github.dreguel.croki.Jeu}
+12-25 22:25:29.535  7109  7109 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:25:29.568  7109  7109 I AndroidRuntime: Using default boot image
+12-25 22:25:29.568  7109  7109 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:25:29.746  7109  7109 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 22:25:29.916  7109  7109 D AndroidRuntime: Shutting down VM
+12-25 22:25:30.309  7121  7121 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:25:30.321  7121  7121 I AndroidRuntime: Using default boot image
+12-25 22:25:30.331  7121  7121 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:25:30.495  7121  7121 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 22:25:30.548  7121  7121 D AndroidRuntime: Shutting down VM
+12-25 22:25:30.931  7134  7134 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:25:30.932  7134  7134 I AndroidRuntime: Using default boot image
+12-25 22:25:30.933  7134  7134 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:25:31.248  7134  7134 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 22:25:31.349  7134  7134 D AndroidRuntime: Shutting down VM
+12-25 22:25:31.821  7146  7146 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:25:31.823  7146  7146 I AndroidRuntime: Using default boot image
+12-25 22:25:31.823  7146  7146 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:25:32.203  7146  7146 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 22:25:32.363  7146  7146 D AndroidRuntime: Shutting down VM
+12-25 22:25:34.764  7162  7162 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:25:34.769  7162  7162 I AndroidRuntime: Using default boot image
+12-25 22:25:34.769  7162  7162 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:25:34.967  7162  7162 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 22:25:34.987  7162  7162 D AndroidRuntime: Shutting down VM
+12-25 22:25:51.936  7199  7199 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:25:51.938  7199  7199 I AndroidRuntime: Using default boot image
+12-25 22:25:51.938  7199  7199 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:25:52.209  7199  7199 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 22:25:52.268  7199  7199 D AndroidRuntime: Shutting down VM
+12-25 22:25:52.725  7211  7211 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:25:52.739  7211  7211 I AndroidRuntime: Using default boot image
+12-25 22:25:52.739  7211  7211 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:25:52.949  7211  7211 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 22:25:53.081  7211  7211 D AndroidRuntime: Shutting down VM
+12-25 22:25:53.397  7223  7223 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:25:53.398  7223  7223 I AndroidRuntime: Using default boot image
+12-25 22:25:53.398  7223  7223 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:25:53.511  7223  7223 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 22:25:53.685  7223  7223 D AndroidRuntime: Shutting down VM
+12-25 22:25:53.924  7235  7235 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:25:53.926  7235  7235 I AndroidRuntime: Using default boot image
+12-25 22:25:53.926  7235  7235 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:25:54.085  7235  7235 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 22:25:54.284  7235  7235 D AndroidRuntime: Shutting down VM
+12-25 22:25:56.907  7251  7251 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:25:56.909  7251  7251 I AndroidRuntime: Using default boot image
+12-25 22:25:56.909  7251  7251 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:25:57.114  7251  7251 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 22:25:57.140  7251  7251 D AndroidRuntime: Shutting down VM
