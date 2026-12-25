@@ -47,7 +47,7 @@ function envoyer(t,b){
 }
 function lireMessage(t){
   const m=/CROKI-([\w-]+)\.([0-9a-z]{3})/.exec(t.replace(/\s+(?=[\w.-]*$)/g,''))||/CROKI-([\w-]+)\.([0-9a-z]{3})/.exec(t);if(!m||somme(m[1])!==m[2])return null;
-  try{const[v,n,l,d,s,r]=dec(m[1]);if(v!==1||typeof n!=='string'||!LANGUES[l]||!(+s>=0)||!(+r>=0)||s>1e8||r>1e8||!/^(\d{4}-\d\d-\d\d)?$/.test(d))return null;return{n:n.slice(0,14),l,d,s:+s,r:+r}}catch(e){return null}
+  try{const[v,n,l,d,s,r]=dec(m[1]);if(v!==1||typeof n!=='string'||!Object.keys(LANGUES).includes(l)||typeof d!=='string'||!(+s>=0)||!(+r>=0)||s>1e8||r>1e8||!/^(\d{4}-\d\d-\d\d)?$/.test(d))return null;return{n:n.slice(0,14),l,d,s:+s,r:+r}}catch(e){return null}
 }
 
 // ---------- classement ----------

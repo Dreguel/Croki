@@ -19,7 +19,7 @@ import java.util.HashMap;
 
 /** L'écran du jeu : une page web servie depuis le téléphone, donc jouable sans réseau. */
 public class Jeu extends Activity {
-  private static final int APK = 4;
+  private static final int APK = 5;
   private static final String HOTE = "dreguel.github.io", CHEMIN = "/Croki/", PAGE = "https://" + HOTE + CHEMIN;
   private static final String GITHUB = "https://raw.githubusercontent.com/Dreguel/Croki/main/";
   /** L'APK d'essai se met à jour depuis la branche d'essai, pour vérifier le vrai trajet sans toucher aux joueurs. */
@@ -195,6 +195,7 @@ public class Jeu extends Activity {
   }
 
   private void ouvrirLien(String url) {
+    if (url == null || !url.startsWith("https://")) return;   // jamais d'autre appli ouverte par une adresse bizarre
     try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (RuntimeException e) { /* pas de navigateur */ }
   }
 

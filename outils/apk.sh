@@ -7,7 +7,15 @@ J=/usr/lib/android-sdk/platforms/android-23/android.jar
 mkdir -p "$T"/{gen,cls,assets/web}
 cp version.txt "$T/assets/web/"; tail -n +3 version.txt | while read -r _ n; do [ -n "$n" ] && cp "$n" "$T/assets/web/"; done
 aapt package -f -m -J "$T/gen" -M android/AndroidManifest.xml -S android/res -I $J
-javac -nowarn -Xlint:-options -encoding UTF-8 -source 8 -target 8 -bootclasspath $J -d "$T/cls" $(find android/src "$T/gen" -name '*.java')
+cp -r android/src "$T/src"
+if [ -n "${ESSAI:-}" ]; then   # l'APK d'essai vérifie les listes signées avec la clé d'essai
+  P=$(keytool -list -rfc -keystore "$CLE" -storepass:env MDP | openssl x509 -pubkey -noout | grep -v -- ---- | tr -d '\n')
+  python3 - "$T/src/io/github/dreguel/croki/Maj.java" "$P" <<'PY'
+import re,sys
+p=sys.argv[1];s=open(p).read();s,n=re.subn(r'CLE_PUBLIQUE = [^;]*;',lambda m:'CLE_PUBLIQUE = "'+sys.argv[2]+'";',s);assert n==1;open(p,'w').write(s)
+PY
+fi
+javac -nowarn -Xlint:-options -encoding UTF-8 -source 8 -target 8 -bootclasspath $J -d "$T/cls" $(find "$T/src" "$T/gen" -name '*.java')
 dalvik-exchange --dex --min-sdk-version=24 --output="$T/classes.dex" "$T/cls"
 aapt package -f ${ESSAI:+--debug-mode} -M android/AndroidManifest.xml -S android/res -A "$T/assets" -I $J -0 arsc -F "$T/a.apk"
 (cd "$T" && aapt add a.apk classes.dex >/dev/null)

@@ -27,6 +27,8 @@ final class Installeur {
   private volatile boolean occupe;
   /** vrai entre la remise du fichier à Android et sa réponse */
   volatile boolean chezAndroid;
+  /** mot de passe au hasard glissé dans la demande : une autre appli ne peut pas se faire passer pour la réponse d'Android */
+  private volatile String jeton;
 
   Installeur(Activity a, String url, Suivi s) { this.a = a; this.url = url; suivi = s; }
 
@@ -105,7 +107,7 @@ final class Installeur {
         while ((n = in.read(b)) > 0) o.write(b, 0, n);
         s.fsync(o);
       } finally { in.close(); o.close(); }
-      Intent i = new Intent(a, Jeu.class).setAction(ACTION);
+      Intent i = new Intent(a, Jeu.class).setAction(ACTION).putExtra("jeton", jeton = java.util.UUID.randomUUID().toString());
       chezAndroid = true;
       s.commit(PendingIntent.getActivity(a, id, i, PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? MUTABLE : 0)).getIntentSender());
     } finally { s.close(); }
@@ -113,6 +115,7 @@ final class Installeur {
 
   /** Réponse d'Android : il faut l'accord du joueur, il a refusé, ou ça a raté. En cas de réussite, l'appli est relancée neuve. */
   void reponse(Intent i) {
+    if (!chezAndroid || jeton == null || !jeton.equals(i.getStringExtra("jeton"))) return;
     int st = i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
     if (st == PackageInstaller.STATUS_PENDING_USER_ACTION) {
       Intent ok = i.getParcelableExtra(Intent.EXTRA_INTENT);

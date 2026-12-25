@@ -20,6 +20,15 @@ final class Maj {
   }
 
   private static final int MAX = 30 * 1024 * 1024;
+  /** Clé publique de l'éditeur : une liste qui n'est pas signée avec la clé privée (jamais dans ce dépôt) est refusée,
+   *  même si quelqu'un prenait le contrôle du compte GitHub. */
+  private static final String CLE_PUBLIQUE = 
+    "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEArW4c1UNiGPOIR0BjFgtODe0sylhHtugwqMn6hRVN4pb1n4HEOTu740rd" +
+    "tT4MGPEQjubAx3egtYNoqtEj1iQV755if2MiQ1Bo3Zh/qxroMHLi1I5neDIa6o6kTAtPlypiGpJ/a61FDMqLe1lTNFc88gyy63FP" +
+    "2/tRnn3oLiAICg9w4jtsXXYC7LHmJDWePHv2SLNSgGtg9yDUDszznLnoUS3NkxJxm7o5CDEdrm7mERku997wvUvYpAxQ5roLpneV" +
+    "IVBx27XvV1caTIufDqZKDF8bBeGxzRDOCK/Cvz7y9pWLkf7SrHPj36qDMPoDeXFzLUXYUKdsWSRKZsrrNk2BvnXT8/rVEI/CcU8s" +
+    "FDWKYfkc7AdrR3pZrKhRyIJqlhowJypRCpH/i3JmgiMsHuOtVGLBG4QKCvUUiYeJAJe8YRYTTmAphuL2krLiq31+edb+Iia0w8IT" +
+    "SjpEnWfpOdZPIgQFxPyiIe2WX9xiL6kfq5JMqkeEW1GrryY5ZikYYhDNAgMBAAE=";
   private final File dossier;
   private final String base;
 
@@ -70,7 +79,21 @@ final class Maj {
     } finally { c.disconnect(); }
   }
 
-  Liste derniere() throws IOException { return analyser(telecharger("version.txt", String.valueOf(System.currentTimeMillis()))); }
+  static boolean signee(byte[] d, byte[] signature) {
+    try {
+      java.security.Signature s = java.security.Signature.getInstance("SHA256withRSA");
+      s.initVerify(java.security.KeyFactory.getInstance("RSA").generatePublic(new java.security.spec.X509EncodedKeySpec(android.util.Base64.decode(CLE_PUBLIQUE, android.util.Base64.DEFAULT))));
+      s.update(d);
+      return s.verify(android.util.Base64.decode(signature, android.util.Base64.DEFAULT));
+    } catch (Exception e) { return false; }
+  }
+
+  Liste derniere() throws IOException {
+    String t = String.valueOf(System.currentTimeMillis());
+    byte[] d = telecharger("version.txt", t);
+    if (!signee(d, telecharger("version.sig", t))) throw new IOException("signature refusée");
+    return analyser(d);
+  }
 
   File version(int n) { return new File(dossier, "v" + n); }
 

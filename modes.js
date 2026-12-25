@@ -76,7 +76,7 @@ const codeDuel=d=>{const k=enc([1,(P.pseudo||'Croki').slice(0,14),d.l,d.s,d.g,d.
 function messageDuel(d){const c=codeDuel(d);return[dire(T.duelMsg,d.moi.s).replace('{p}',P.pseudo||'Croki'),T.duelCol,LIEN+'#'+c].join('\n')}
 function lireDuel(t){
   const m=/DUEL-([\w-]+)\.([0-9a-z]{3})/.exec(t.replace(/\s+/g,''))||/DUEL-([\w-]+)\.([0-9a-z]{3})/.exec(t);if(!m||somme(m[1])!==m[2])return null;
-  try{const[v,n,l,s,g,p,k,w]=dec(m[1]);if(v!==1||typeof n!=='string'||!Object.keys(LANGUES).includes(l)||!/^[a-z0-9]{6,20}$/.test(s)||!/^[a-zñ]{25}$/.test(g)||!(p>=0&&p<1e6)||!(k>=0&&k<1e3)||typeof w!=='string')return null;
+  try{const[v,n,l,s,g,p,k,w]=dec(m[1]);if(v!==1||typeof n!=='string'||!Object.keys(LANGUES).includes(l)||!/^[a-z0-9]{6,20}$/.test(s)||s in{}||!/^[a-zñ]{25}$/.test(g)||!(p>=0&&p<1e6)||!(k>=0&&k<1e3)||typeof w!=='string')return null;
     return{l,s,g,lui:{n:n.slice(0,14)||'?',s:+p,m:+k,w:w.split(' ').filter(x=>/^[a-zñ]{3,20}$/.test(x)).slice(0,40)}}}catch(e){return null}
 }
 // Un duel arrive par le lien ou par un message collé
