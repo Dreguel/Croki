@@ -54,13 +54,36 @@ try:
         if not isinstance(r,list): dit('ABSENT',q,r);return
         adb('shell','input','tap',*pt(*r));time.sleep(m)
     js(w,"window.ERR=[];addEventListener('error',e=>ERR.push(e.message))");js(w,"langue('fr')");time.sleep(8)
-    def vib():
-        return (adb('shell','dumpsys','vibrator_manager') or '')+(adb('shell','dumpsys','vibrator') or '')
-    dit('tac',js(w,"typeof CrokiApp.tac"));js(w,"P.tuto=1;$('#maj').hidden||majFermer();nouvelle()");time.sleep(4);a=vib()
-    js(w,"window.VB=[];const o=Son.tac;0");p=js(w,"(()=>{const c=[...Dico.resoudre(G.g.map(lue))].filter(x=>x[0].length===5)[0];return c[1].map(i=>Rendu.pos2(i))})()")
-    dit('mot',js(w,"G.motsN"));X=[pt(*q) for q in p]
-    for k,q in enumerate(X): adb('shell','input','motionevent','DOWN' if k==0 else 'MOVE',*q);time.sleep(.1)
-    cap('50-doigt');adb('shell','input','motionevent','UP',*X[-1]);time.sleep(2.5);dit('mot apres',js(w,"G.motsN"));cap('51-apres');b=vib()
-    dit('VIBREUR',"\n".join(l.strip()[:260] for l in b.splitlines() if 'croki' in l)[-5000:]);js(w,"Son.tac(80)");dit('direct',js(w,"'ok'"));dit('ERREURS JS',js(w,'JSON.stringify(ERR)'))
+    # mise à jour de l'appli depuis l'appli
+    def ver(): return re.search(r'versionCode=(\d+)',adb('shell','dumpsys','package',P)).group(1)
+    def ecran():
+        adb('shell','uiautomator','dump','/sdcard/u.xml');return adb('shell','cat','/sdcard/u.xml')
+    def appuie(rx):
+        x=ecran();m=re.search(r'text="(?:%s)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"'%rx,x,re.I)
+        if not m: dit('pas de bouton',rx,re.findall(r'text="([^"]+)"',x)[:12]);return False
+        a=list(map(int,m.groups()));adb('shell','input','tap',str((a[0]+a[2])//2),str((a[1]+a[3])//2));return True
+    js(w,"localStorage.temoin='garde';P.pieces=777;sauver();menu();majOuvrir()");time.sleep(2);cap('40-maj');dit('avant',ver())
+    dit('version web',js(w,'CrokiApp.version()'),'csp',js(w,"!!document.querySelector('meta[http-equiv]')"),'eval bloque',js(w,"fetch('https://example.com').then(()=>'PASSE').catch(()=>'bloque')"),'supabase',js(w,"fetch('https://lhhuyysxuuiaksvtafbd.supabase.co/rest/v1/').then(r=>'joint '+r.status).catch(e=>'echec '+e)"))
+    # une autre appli se fait passer pour la réponse d'Android
+    adb('shell','am','start','-n',P+'/.Jeu','-a','io.github.dreguel.croki.MAJ','--ei','android.content.pm.extra.STATUS','0');time.sleep(2);dit('faux message',js(w,'typeof majE!=="undefined"&&majE'))
+    adb('shell','am','start','-n',P+'/.Jeu','-a','io.github.dreguel.croki.MAJ','--ei','android.content.pm.extra.STATUS','4');time.sleep(2);dit('faux echec',js(w,'typeof majE!=="undefined"&&majE'))
+
+    tape('#maj .bouton',2);dit('sans droit',js(w,'majE'));cap('41-droit');tape('#maj .bouton',3);cap('42-reglage')
+    adb('shell','appops','set',P,'REQUEST_INSTALL_PACKAGES','allow');adb('shell','input','keyevent','4');time.sleep(.6);cap('43-dl')
+    for k in range(20):
+        x=ecran()
+        if re.search(r'text="(Update|Install)"',x,re.I): break
+        time.sleep(2)
+    cap('44-android');dit('refus',appuie('Cancel'));time.sleep(3);w=ouvrir();dit('apres refus',js(w,'majE'));cap('45-refus')
+    tape('#maj .bouton',4)
+    for k in range(20):
+        if re.search(r'text="(Update|Install)"',ecran(),re.I): break
+        time.sleep(2)
+    dit('accord',appuie('Update|Install'))
+    for k in range(20):
+        time.sleep(2)
+        if ver()=='6': break
+    cap('46-apres');dit('version installee',ver());time.sleep(3);adb('shell','am','start','-n',P+'/.Jeu');time.sleep(12);w=ouvrir();time.sleep(4)
+    dit('ERR',js(w,'JSON.stringify(window.ERR||[])'));dit('relance',js(w,"[typeof pret!=='undefined'&&pret,localStorage.temoin,P.pieces,CrokiApp.apkDispo(),$('#maj').hidden].join()"));cap('47-relance')
 except Exception: dit(traceback.format_exc());cap('99-erreur')
 open(R+'/logcat.txt','w').write('\n'.join(l for l in adb('logcat','-d').splitlines() if any(x in l for x in('chromium','AndroidRuntime','croki','Croki','ibrat','WebView')))[-60000:])
