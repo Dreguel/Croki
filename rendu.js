@@ -16,7 +16,7 @@ const SKINS=[
  {niv:16,corps:['#ffbe14','#ffcb33'],lettre:'#5b2b00',r:.12,m:.4}];
 const Rendu=(()=>{
   const T=THREE,PAS=1.09,C=h=>new T.Color(h),calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let ren,scene,cam,plateau,tuiles=[],monde=0,skin=0,t=0,chaleur=0,chaleurV=0,trauma=0,lent=0,file=[],geoL={},geoT,cadreFn,larg=0,haut=0,vh=10,sol=0,penX=0,penY=0,doigt=null,plan,liens=[],anneaux=[],vols=[];
+  let ren,scene,cam,plateau,tuiles=[],monde=0,skin=0,t=0,chaleur=0,chaleurV=0,trauma=0,lent=0,file=[],geoL={},geoT,cadreFn,larg=0,haut=0,vh=10,sol=0,pay=false,plX=0,colX=0,colW=4,penX=0,penY=0,doigt=null,plan,liens=[],anneaux=[],vols=[];
   let place=null,fond,matPlat,matCreux,mon={},sec,etin,couleurs={},enMenu=1,menuV=1;
   const V3=(x,y,z)=>new T.Vector3(x,y,z),lerp=(a,b,k)=>a+(b-a)*k,amorti=(a,b,v,dt)=>a+(b-a)*(1-Math.exp(-v*dt));
 
@@ -117,12 +117,16 @@ const Rendu=(()=>{
   const pos=i=>[(i%5-2)*PAS,(2-(i/5|0))*PAS];
   function taille(force){
     const e=ren.domElement.parentNode,w=e.clientWidth,h=e.clientHeight;if(!w||!h||(!force&&w===larg&&h===haut))return;
-    larg=w;haut=h;ren.setSize(w,h,false);const a=w/h;cam.aspect=a;
-    vh=Math.max(10.15,6.15/a);cam.position.set(0,0,vh/2/Math.tan(13*Math.PI/180));cam.updateProjectionMatrix();cam.updateMatrixWorld();
-    const jeu=vh-10.15;sol=-vh/2+3.12+Math.min(.75,jeu*.42);
+    const saisie=/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')&&w===larg;larg=w;haut=h;ren.setSize(w,h,false);const a=w/h;cam.aspect=a;
+    // couché (tablette tournée) : la grille à droite sur toute la hauteur, Croki à gauche. Le clavier qui s'ouvre ne compte pas.
+    if(!saisie)pay=a>=1.15;
+    vh=pay?Math.max(6.5,10/a):Math.max(10.15,6.15/a);cam.position.set(0,0,vh/2/Math.tan(13*Math.PI/180));cam.updateProjectionMatrix();cam.updateMatrixWorld();
+    if(pay){const B=Math.min(vh*a,13)/2;plX=B-3.1;colW=plX-3+B;colX=-B+colW/2;sol=0}
+    else{const jeu=vh-10.15;sol=-vh/2+3.12+Math.min(.75,jeu*.42);plX=colX=0}
     fond.material.uniforms.r.value=a;etin.m.uniforms.k.value=h*ren.getPixelRatio()*2.17;
-    cadreFn&&cadreFn({plat:ecran(0,sol+PAS*2.5+.3)[1],monstre:ecran(0,mon.base+1.4)[1],unite:h/vh});
+    cadreFn&&cadreFn({plat:ecran(0,sol+PAS*2.5+.3)[1],monstre:ecran(0,sol+PAS*2.5+1.67)[1],unite:h/vh,l:w,h,pay,cx:ecran(colX,0)[0],cw:colW*h/vh,bx:ecran(plX,0)[0],tete:ecran(colX,-vh/2+.8+2.75*tailleP())[1]});
   }
+  const tailleP=()=>Math.min(1.3,colW/3.3,(vh-3)/2.75);
   function ecran(x,y,z=0){const v=V3(x,y,z).project(cam);return[(v.x+1)/2*larg,(1-v.y)/2*haut]}
 
   // ---------- le perso ----------
@@ -202,8 +206,8 @@ const Rendu=(()=>{
     m.sqV=Math.max(-3.2,Math.min(2.6,m.sqV));m.sqV+=((1-m.sq)*190-m.sqV*13)*dt;m.sq=Math.max(.78,Math.min(1.2,m.sq+m.sqV*dt));
     m.sautV-=22*dt;m.saut+=m.sautV*dt;if(m.saut<0){if(m.sautV<-2.5)m.sqV-=Math.min(3,-m.sautV*.5);m.saut=0;m.sautV=0}
     m.joie=amorti(m.joie,0,1.1,dt);m.taille=amorti(m.taille,m.tailleC,5,dt);m.peurV=amorti(m.peurV,m.peur,6,dt);m.mache=Math.max(0,m.mache-dt);
-    const lu=Math.min(1.25,1+(vh-10.15)*.09),jy=sol+PAS*2.5+.27,meY=place?vh/2-place[1]*vh/haut:-1.25;
-    m.base=jy;const k=lerp(.86*lu,place?Math.max(.5,Math.min(1.7,(place[1]-place[0])*vh/haut/2.65,cam.aspect*vh/3.1)):1.3,menuV)*m.taille;
+    const lu=Math.min(1.25,1+(vh-10.15)*.09),jy=pay?-vh/2+.8:sol+PAS*2.5+.27,meY=place?vh/2-place[1]*vh/haut:-1.25;
+    m.base=jy;m.sx=lerp(colX,place&&place[2]!=null?(place[2]/larg-.5)*vh*cam.aspect:0,menuV);const k=lerp(pay?tailleP():.86*lu,place?Math.max(.5,Math.min(1.7,(place[1]-place[0])*vh/haut/2.65,(place[3]?place[3]*vh/haut:cam.aspect*vh)/3.1)):1.3,menuV)*m.taille;
     m.g.position.set(m.sx,lerp(jy,meY,menuV)+m.saut,lerp(-.35,0,menuV));m.g.scale.setScalar(k);
     const ch=Math.min(1,chaleurV),res=Math.sin(t*2.1)*.018*(1+chaleurV),ma=m.mache>0?Math.sin(t*26)*.035:0;m.c.scale.set(1/Math.sqrt(m.sq)-res*.5-ma*.6,m.sq+res+ma,1/Math.sqrt(m.sq)-res*.5);
     m.c.position.x=m.peurV>.01?Math.sin(t*46)*.02*m.peurV:0;const pen=Math.sin(t*(chaleur>1?9:1.3))*(chaleur>1?.1:.03);m.c.rotation.z=pen;
@@ -343,8 +347,8 @@ const Rendu=(()=>{
     chaleurV=amorti(chaleurV,chaleur,4,dr);menuV=amorti(menuV,enMenu,6,dr);u.t.value+=dr*(1+chaleurV*1.6);u.h.value=calme?0:Math.min(1.2,chaleurV);
     vieTuiles(dt);vieMonstre(dt);vieEffets(dt);
     u.cy.value=mon.g.position.y/(vh/2)+.2;
-    penX=amorti(penX,doigt?doigt.x*.022:Math.sin(t*.5)*.012,7,dr);penY=amorti(penY,doigt?(doigt.y-sol)*-.018:0,7,dr);
-    plateau.rotation.set(-.07+penY,penX,0);plateau.position.set(0,sol-menuV*9.5,0);
+    penX=amorti(penX,doigt?(doigt.x-plX)*.022:Math.sin(t*.5)*.012,7,dr);penY=amorti(penY,doigt?(doigt.y-sol)*-.018:0,7,dr);
+    plateau.rotation.set(-.07+penY,penX,0);plateau.position.set(plX,sol-menuV*9.5,0);
     trauma=Math.max(0,trauma-dr*1.9);const s=calme?0:trauma*trauma*.42;cam.position.x=Math.sin(t*61)*s;cam.position.y=Math.sin(t*53+2)*s;cam.rotation.z=Math.sin(t*47)*s*.06;
     ren.render(scene,cam);
   }
@@ -361,10 +365,10 @@ const Rendu=(()=>{
   const centre=u=>u.g.getWorldPosition(V3(0,0,0));
   return{tenue,vignette,changer,onde,souffle,confettis,feu(v){feuV=v;if(!v)mon.ouvC=.15},init,creer,vers,oter,lier,croquer,eclats,brille,anneau,apres,viser,caseA,centre,ecran,poserMonde,habiller:()=>tuiles.forEach(habiller),
     vider(){tuiles.slice().forEach(oter);file=[]},lacher(){doigt=null},surCadre(f){cadreFn=f;larg=0;taille()},
-    pos2:i=>{const[x,y]=pos(i);return ecran(x,y+sol,.6)},
-    place(a,b){place=[a,b]},skin(i){skin=i;tuiles.forEach(habiller)},chaleur(v){chaleur=v},menu(v){enMenu=v},secouer(v){trauma=Math.min(1,trauma+v)},ralenti(v){if(!calme)lent=v},
+    pos2:i=>{const[x,y]=pos(i);return ecran(x+plX,y+sol,.6)},
+    place(a,b,x,l){place=[a,b,x,l]},skin(i){skin=i;tuiles.forEach(habiller)},chaleur(v){chaleur=v},menu(v){enMenu=v},secouer(v){trauma=Math.min(1,trauma+v)},ralenti(v){if(!calme)lent=v},
     indice(us){us.forEach((u,k)=>apres(k*.13,()=>{u.ph2=.5}))},trembler(us){us.forEach(u=>{u.vr+=(Math.random()<.5?-1:1)*9})},
     vague(){tuiles.forEach(u=>apres((u.i%5+(u.i/5|0))*.045,()=>{u.ph2=.5;u.vs+=4}))},
     monstre:{bouche(){const b=bouche();return ecran(b.x,b.y,b.z)},mache(){mon.mache=.4;mon.sqV+=.9;if(!vols.length)mon.ouvC=.35},joie(v=1){mon.joie=v;if(mon.saut<.35)mon.sautV=Math.max(mon.sautV,4+v*3);mon.sqV+=2},gueule(v){mon.ouvC=v},peur(v){mon.peur=v},couronne(v){if(v&&!mon.cour)mon.coY=6;mon.cour=v},taille(v){mon.tailleC=v},dodo(v){mon.dodo=v},grimace(k){mon.gr={k,t:0,d:k==='toupie'?1.1:1.5};if(k==='toupie'&&mon.saut<.35)mon.sautV=Math.max(mon.sautV,6);if(k==='gonfle')apres(1.42,()=>{Son.pop();mon.sqV-=2.4;brille(bouche(),'#ffffff',8,.9)})},gueuleBref(v){mon.ouvC=v;apres(.55,()=>{mon.ouvC=.15})},hoquet(){mon.sqV-=2.5},ou:()=>centre({g:mon.g})},
-    get tuiles(){return tuiles},get repos(){return tuiles.every(u=>u.pret)},ren:()=>ren,etatQ:()=>[niv,ips],fluide(v){auto=!v;qualite(v?0:/Android|iPhone|iPad|Mobile/.test(navigator.userAgent)?1:2)}};
+    get tuiles(){return tuiles},get repos(){return tuiles.every(u=>u.pret)},ren:()=>ren,etatQ:()=>[niv,ips],fluide(v){auto=!v;qualite(v?0:/Android|iPhone|iPad|Mobile/.test(navigator.userAgent)||navigator.maxTouchPoints>1?1:2)}};
 })();

@@ -19,7 +19,7 @@ import java.util.HashMap;
 
 /** L'écran du jeu : une page web servie depuis le téléphone, donc jouable sans réseau. */
 public class Jeu extends Activity {
-  private static final int APK = 5;
+  private static final int APK = 6;
   private static final String HOTE = "dreguel.github.io", CHEMIN = "/Croki/", PAGE = "https://" + HOTE + CHEMIN;
   private static final String GITHUB = "https://raw.githubusercontent.com/Dreguel/Croki/main/";
   /** L'APK d'essai se met à jour depuis la branche d'essai, pour vérifier le vrai trajet sans toucher aux joueurs. */
@@ -50,6 +50,8 @@ public class Jeu extends Activity {
 
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
+    // tablette : on peut la tourner. Téléphone : toujours debout.
+    if (getResources().getConfiguration().smallestScreenWidthDp < 600) setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
     prefs = getSharedPreferences("maj", MODE_PRIVATE);
     boolean essai = (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
     String base = essai ? GITHUB_ESSAI : GITHUB;

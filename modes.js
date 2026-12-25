@@ -169,5 +169,5 @@ function fEvo(){
       if(e[1]==='c'){b.setAttribute('aria-pressed',P.tenue.poil===e[2])}b.append(el('i','sorte '+e[1]),el('span','',nomEvo(i)),el('small','',ok?'✓':nf(e[0])));if(ok&&e[1]==='c')b.firstChild.style.background=Tenues.L.poil[e[2]].c;g.append(b)});
     c.append(g,el('p','avis centre',T.evoAide));
   });
-  Rendu.place(70,innerHeight-$('#feuille>div').offsetHeight-2);
+  logerFeuille();
 }

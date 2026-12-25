@@ -1,7 +1,7 @@
 // Nouvelle version de l'appli Android : Croki l'avale pendant qu'elle se télécharge, puis Android demande l'accord.
 let majAttend=false,majE='',majDer=0;
 const apkNeuf=()=>self.CrokiApp&&CrokiApp.apkDispo?CrokiApp.apkDispo():0;
-function majPlace(){const m=$('#maj');if(!m||m.hidden)return false;Rendu.place(m.firstElementChild.getBoundingClientRect().bottom+6,$('#maj .bas').getBoundingClientRect().top-8);return true}
+function majPlace(){const m=$('#maj');if(!m||m.hidden)return false;if(VUE.pay){const r=m.firstElementChild.getBoundingClientRect();Rendu.place(r.bottom+6,innerHeight-34,r.left+r.width/2,r.width);return true}Rendu.place(m.firstElementChild.getBoundingClientRect().bottom+6,$('#maj .bas').getBoundingClientRect().top-8);return true}
 function majOuvrir(){
   // jamais par-dessus une partie ou une fenêtre ouverte : on attend le menu
   if(etat!=='menu'||!$('#feuille').hidden||!pret){majAttend=true;return}

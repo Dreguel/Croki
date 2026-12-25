@@ -44,7 +44,10 @@ const sauvee=()=>{const r=lireLocal('gloup-partie');return r&&r.lang===P.lang&&r
 // ---------- écrans ----------
 function voir(e){etat=e;$('#hud').hidden=!(e==='jeu'||e==='pause');$('#menu').hidden=e!=='menu';$('#pause').hidden=e!=='pause';$('#fin').hidden=e!=='fin'}
 // le monstre se met dans l'espace libre entre le titre et le bas de l'écran
-function loger(){if(majPlace())return;const a=etat==='menu'?['#menu h1','#bjouer']:etat==='fin'?['#fin .info','#fin .bas']:null;if(a)Rendu.place($(a[0]).getBoundingClientRect().bottom+4,$(a[1]).getBoundingClientRect().top-4)}
+var VUE={z:1,pay:false,bx:innerWidth/2};
+function loger(){if(majPlace())return;const a=etat==='menu'?['#menu h1','#bjouer']:etat==='fin'?['#fin .info','#fin .bas']:null;if(!a)return;if(VUE.pay){const r=$(etat==='menu'?'#menu header':'#fin>div').getBoundingClientRect();Rendu.place($(a[0]).getBoundingClientRect().bottom+4,innerHeight-34,r.left+r.width/2,r.width)}else Rendu.place($(a[0]).getBoundingClientRect().bottom+4,$(a[1]).getBoundingClientRect().top-4)}
+// à côté d'une fenêtre ouverte (dressing, évolution)
+function logerFeuille(){const f=$('#feuille>div');if(VUE.pay){const l=f.offsetLeft*VUE.z;Rendu.place(50,innerHeight-34,l/2,l)}else Rendu.place(70,innerHeight-f.offsetHeight*VUE.z-2)}
 function barreXP(b,n,xp){const l=niveau(xp);n.textContent=dire(T.niv,l);b.style.width=100*(xp-seuil(l))/(seuil(l+1)-seuil(l))+'%'}
 function menu(){
   voir('menu');Rendu.menu(1);Rendu.chaleur(0);Rendu.poserMonde(0);Rendu.monstre.peur(0);Rendu.monstre.dodo(0);Rendu.monstre.taille(grandeur());Rendu.monstre.couronne(false);Son.musique(false);document.body.classList.remove('zen','duel');
@@ -120,7 +123,7 @@ function garderMots(){ecrireLocal('gloup-mots-'+P.lang,Object.keys(connus).slice
 var garder=()=>{if(G&&(etat==='jeu'||etat==='pause')&&!G.fini&&G.g.every(Boolean)){if(G.duree)garderJour();else if(G.motsN)ecrireLocal(CLES[G.mode],exporter());if(G.motsN){garderMots();sauver()}}};
 
 function majHud(){$('#nbmel').textContent=G.mel;$('#bmel').style.opacity=G.mel?1:.45;$('#monde b').textContent=G.duel?G.motsN:G.monde;$('#score span').textContent=G.duel?(e=>e?e.n+' : '+nf(e.s):T.duel)(meilleurEux(G.duel)):G.zen?T.zen:G.jour?dire(T.jourN,numero(G.jour)):G.recA?T.record+' '+nf(Math.max(G.recA,G.score)):'';if(!G.duel)$('#combo b').textContent='×'+G.combo;$('#combo').style.opacity=G.duel||G.combo>1?1:0}
-function pop(txt,{cls='',x=.5,y=.4,px}={}){const d=document.createElement('div');d.className='pop gros '+cls;d.textContent=txt;d.style.left=px?px[0]+'px':x*100+'%';d.style.top=px?px[1]+'px':y*100+'%';$('#pops').append(d);setTimeout(()=>d.remove(),2700)}
+function pop(txt,{cls='',x=.5,y=.4,px}={}){const d=document.createElement('div');d.className='pop gros '+cls;d.textContent=txt;d.style.left=px?px[0]/VUE.z+'px':VUE.pay&&x===.5?VUE.bx/VUE.z+'px':x*100+'%';d.style.top=px?px[1]/VUE.z+'px':y*100+'%';$('#pops').append(d);setTimeout(()=>d.remove(),2700)}
 
 const multi=()=>G.sage?1:Math.min(REGLES.comboMax,G.combo)*(G.fren>0?2:1);
 function valeur(ch,mot){if(G.duel)return PTS_DUEL[Math.min(10,mot.length)];const L=Math.min(10,mot.length);let v=REGLES.points[L];for(const u of ch){v+=rare[u.l]||0;if(u.type==='or')v=v*2;if(u.type==='vite')v=v*3}return Math.round(v/5)*5*multi()}
@@ -189,7 +192,7 @@ function manger(ch,r){
   Son.accord(Math.min(9,G.combo-1));Son.energie(Math.min(6,G.combo-1));
   Rendu.anneau(Rendu.centre(dern),'#ffffff',1.6+L*.25);Rendu.secouer(.12+L*.045);if(L>5)Rendu.apres(d0,()=>Rendu.ralenti(.26));
   Rendu.apres(d0+.42,()=>Rendu.monstre.joie(Math.min(1.4,.5+L*.12)));
-  pop('+'+nf(pts),{px:[Math.min(innerWidth-60,Math.max(60,px[0])),px[1]]});if(ptsB)Rendu.apres(.25,()=>pop('+'+nf(ptsB),{px:[innerWidth/2,px[1]-50]}));
+  pop('+'+nf(pts),{px:[Math.min(innerWidth-60,Math.max(60,px[0])),px[1]]});if(ptsB)Rendu.apres(.25,()=>pop('+'+nf(ptsB),{px:[VUE.bx,px[1]-50*VUE.z]}));
   if(L>=6)motGeant(mot,PAS_L);else if(L===5&&!boum&&!zap)Rendu.apres(.1,()=>pop(T.bravo[0],{cls:'xl',y:.36}));
   Rendu.apres(d0,()=>Rendu.souffle(dern,1+L*.35));rebond('#score b',1.08+Math.min(.3,L*.035));
   if(r.rang===0&&L>3){if(!G.duel)G.score+=50;avance('rare');Rendu.apres(.3,()=>pop(T.rare+(G.duel?'':' +50'),{cls:'xs',y:.29}))}
@@ -264,8 +267,8 @@ function indice(){
   let b=null;const vise=G.tuto?4:G.motsN<8?3.4:4;for(const[m,c]of Dico.resoudre(G.g.map(lue)))if(!G.vus[m]&&(!b||Math.abs(m.length-vise)<Math.abs(b.m.length-vise)))b={m,c};
   if(!b){G.mel=Math.max(1,G.mel);majHud();melanger();return}
   Rendu.indice(b.c.map(i=>G.g[i]));
-  if(G.tuto){const d=$('#doigt'),pts=b.c.map(i=>Rendu.pos2(i)),t0=performance.now(),D=pts.length*330;pop(T.tuto.replace('{m}',Dico.joli(b.m)),{cls:'xs',px:[innerWidth/2,pts.reduce((a,p)=>Math.min(a,p[1]),1e9)-46]});d.toggleAttribute('hidden',false);
-    const va=()=>{const k=Math.min(1,(performance.now()-t0)/D)*(pts.length-1),a=Math.min(pts.length-2,k|0),f=k-a;d.style.left=pts[a][0]+(pts[a+1][0]-pts[a][0])*f+'px';d.style.top=pts[a][1]+(pts[a+1][1]-pts[a][1])*f+'px';if(performance.now()-t0<D+250&&!G.ch.length&&etat==='jeu')requestAnimationFrame(va);else d.toggleAttribute('hidden',true)};va()}
+  if(G.tuto){const d=$('#doigt'),pts=b.c.map(i=>Rendu.pos2(i)),t0=performance.now(),D=pts.length*330;pop(T.tuto.replace('{m}',Dico.joli(b.m)),{cls:'xs',px:[VUE.bx,pts.reduce((a,p)=>Math.min(a,p[1]),1e9)-46*VUE.z]});d.toggleAttribute('hidden',false);
+    const va=()=>{const k=Math.min(1,(performance.now()-t0)/D)*(pts.length-1),a=Math.min(pts.length-2,k|0),f=k-a;d.style.left=(pts[a][0]+(pts[a+1][0]-pts[a][0])*f)/VUE.z+'px';d.style.top=(pts[a][1]+(pts[a+1][1]-pts[a][1])*f)/VUE.z+'px';if(performance.now()-t0<D+250&&!G.ch.length&&etat==='jeu')requestAnimationFrame(va);else d.toggleAttribute('hidden',true)};va()}
 }
 
 // ---------- doigt ----------
@@ -289,7 +292,13 @@ addEventListener('pagehide',garder);
 
 // ---------- démarrage ----------
 Object.assign(Son.reg,P.regl);
-Rendu.init(toile);if(Son.reg.fluide)Rendu.fluide(true);const placer=o=>{const r=o.unite;$('#barre').style.top=o.plat+4+'px';$('#barre').style.setProperty('--large',r*5.6+'px');$('#mot').style.top=o.plat-5+'px';$('#combo').style.top=$('#monde').style.top=o.monstre-34+'px';loger()};placer.pas=pas;Rendu.surCadre(placer);
+Rendu.init(toile);if(Son.reg.fluide)Rendu.fluide(true);const placer=o=>{
+  // tout l'habillage grandit avec la tablette, et passe sur deux colonnes quand elle est couchée
+  const z=VUE.z=o.pay?Math.max(.78,Math.min(1.9,o.l/1000,o.h/640)):Math.max(1,Math.min(2,o.l/560,o.h/820)),h=document.documentElement;VUE.pay=o.pay;VUE.bx=o.pay?o.bx:o.l/2;
+  h.classList.toggle('paysage',o.pay);h.style.setProperty('--z',z);h.style.setProperty('--cx',o.cx/z+'px');h.style.setProperty('--cw',Math.min(o.cw/z,560)+'px');
+  $('#barre').style.setProperty('--large',(o.pay?Math.min(o.cw*.88,460*z):o.unite*5.6)/z+'px');
+  $('#barre').style.top=(o.pay?o.h-12*z:o.plat+4)/z+'px';$('#mot').style.top=(o.pay?Math.max(150*z,o.tete-2):o.plat-5)/z+'px';$('#combo').style.top=$('#monde').style.top=(o.pay?74:(o.monstre-34)/z)+'px';
+  if($('#feuille').hidden||!document.body.classList.contains('essayage'))loger();else logerFeuille()};placer.pas=pas;Rendu.surCadre(placer);
 Rendu.skin(P.skin);P.tenue={tete:0,yeux:0,cou:0,poil:0,...P.tenue};Rendu.tenue(P.tenue);
 if(!LANGUES[P.lang])P.lang=(navigator.languages||[navigator.language]).map(x=>x.slice(0,2).toLowerCase()).find(x=>LANGUES[x])||'fr';
 if(!P.flamme&&P.serie.n)P.flamme={d:P.serie.d,n:P.serie.n,max:P.serie.n};
