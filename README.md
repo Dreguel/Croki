@@ -32,15 +32,11 @@ Le jeu est dans l'APK, donc jouable hors ligne. À l'ouverture, l'appli lit `ver
 | `monde.js` | Classement par pays et mondial (Supabase, base décrite dans `outils/classement.sql`) |
 | `effets.js` | Pièces qui volent, mots géants, fête de niveau |
 | `maj.js` | Écran de mise à jour de l'appli |
+| `legal.js`, `licences.txt` | Vie privée et licences |
 | `langues.js` | Textes et fréquence des lettres par langue |
 | `dico.js`, `mots-*.txt` | Recherche de mots et dictionnaires |
 | `outils/` | Scripts qui ont servi à fabriquer les dictionnaires et les lettres |
 
 ## Licences des éléments utilisés
 
-- Three.js 0.160 : MIT. Police Lilita One : OFL 1.1.
-- Mots français et anglais : an-array-of-french-words et an-array-of-english-words (MIT).
-- Mots espagnols, portugais, allemands et italiens : filtrés avec les dictionnaires Hunspell (allemand GPL 2/3, italien GPL 3, espagnol GPL/LGPL/MPL, portugais LGPL/MPL).
-- Mots courants repérés avec les données de fréquence de wordfreq.
-
-À vérifier avant une sortie payante ou avec des pubs, surtout pour l'allemand et l'italien.
+La liste complète et les textes sont dans `licences.txt`, affichés dans le jeu (Réglages, Infos et vie privée). Les dictionnaires allemand et italien viennent de `outils/mots/libre.py`, à partir de listes CC0, CC BY-SA et MIT.

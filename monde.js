@@ -69,7 +69,7 @@ function formulaire(txt,fait){
   f.append(n,s,b,av);return f;
 }
 function fete(m){Son.record();Son.vibre([30,40,60]);classement(ongM==='a'?'p':ongM)}
-function inscription(){const d=el('div');if(!enLigne())return d;d.append(el('p','sous',T.participer),el('p','',T.visible),formulaire(T.rejoindre,fete));return d}
+function inscription(){const d=el('div');if(!enLigne())return d;d.append(el('p','sous',T.participer),el('p','',T.visible),formulaire(T.rejoindre,fete),bouton(LEGAL[P.lang][0],fLegal,'lien'));return d}
 function profil(){feuille(T.monProfil,(a,c)=>{
   c.textContent='';if(P.monde.places)c.append(el('p','centre fort',phrasePlaces(P.monde.places)));c.append(formulaire(T.enregistrer,fete));
   let sur=false;const q=bouton(T.quitterC,async()=>{if(!sur){sur=true;q.textContent=T.surQuitter;return}q.disabled=true;try{await appel('croki_partir',{p_id:P.monde.id,p_cle:P.monde.cle});P.monde={sem:P.monde.sem,pays:P.monde.pays};sauver();classement('p')}catch(e){q.disabled=false;q.textContent=T.horsLigne;sur=false}},'lien');c.append(q);

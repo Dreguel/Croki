@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Croki</title>
-<meta name="claude:search" content="Croki is a solo 3D word game in six languages (French, English, Spanish, Portuguese, German, Italian). The player slides a finger across touching letters on a 5x5 board to make words, which fly into a hungry fluffy creature's mouth before its hunger bar runs out. Combos, bombs, lightning, wild tiles, frenzy, missions and unlockable tile looks. Bright, glossy, toy-like; similar in spirit to Boggle. Jeu de mots, jeu de lettres.">
+<meta name="claude:search" content="Croki is a solo 3D word game in six languages (French, English, Spanish, Portuguese, German, Italian). The player slides a finger across touching letters on a 5x5 board to make words, which fly into a hungry fluffy creature's mouth before its hunger bar runs out. Combos, bombs, lightning, wild tiles, frenzy, missions and unlockable tile looks. Bright, glossy, toy-like. Jeu de mots, jeu de lettres.">
 <link rel="icon" href="icone-180.png"><link rel="apple-touch-icon" href="icone-180.png"><link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0f8fae">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -170,6 +170,7 @@ claude-share{--claude-background:var(--creux);--claude-color:#fff;--claude-radiu
 .majA #menu{visibility:hidden}
 .volt{position:fixed;left:-24px;top:-24px;width:48px;height:48px;border-radius:13px;background:#fffaf0;color:var(--encre);display:flex;align-items:center;justify-content:center;font-size:29px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.14),0 4px 8px rgba(0,0,0,.2);z-index:7;pointer-events:none}
 #bregl.neuf::after{content:"";position:absolute;right:-4px;top:-4px;width:16px;height:16px;border-radius:50%;background:#ff4b3a;border:3px solid #fff}
+.legal p{margin:0 0 10px;font-size:15px;line-height:1.45}.legal h3{margin:16px 0 6px;font-size:18px}.legal pre{white-space:pre-wrap;font:12px/1.4 ui-monospace,monospace;background:#fff;border-radius:14px;padding:12px}
 /* effets */
 .volp{position:fixed;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:#ffc52e;box-shadow:inset 0 0 0 3px #e79a12,inset 0 0 0 6px #ffdf7a;z-index:9;pointer-events:none}
 .geant{position:absolute;left:0;right:0;top:33%;display:flex;justify-content:center;pointer-events:none;transition:transform .34s cubic-bezier(.6,-.3,.9,.5),opacity .34s}
@@ -248,5 +249,6 @@ html.vieux #maj h2,html.vieux .pop.xl,html.vieux .geant b,html.vieux .niveauSup{
 <script src="monde.js"></script>
 <script src="effets.js"></script>
 <script src="maj.js"></script>
+<script src="legal.js"></script>
 <script src="jeu.js"></script>
 </body></html>
